@@ -343,6 +343,23 @@ const projectLibraryData = [
     comments: []
   },
   {
+    id: "quynh-son",
+    category: "game",
+    genres: ["story", "text"],
+    artStyles: ["2d"],
+    progress: "release",
+    cover: "assets/project-quynh-son.jpg",
+    href: "quynh-son/",
+    created: "2026-11-21",
+    updated: "2026-11-21",
+    text: {
+      zh: { title: "Une semaine à Quynh Son", summary: "在越南北山（Bac Son）山谷的岱依族人家住上七天，每一个选择都决定你能走进这个家多深。", description: "为 Bpifrance 24 小时黑客松项目 ihome 制作的法语文字小游戏。玩家受邀住进凉山省琼山村一栋近百年的高脚屋，在七个时刻里各做一次选择，积累「沉浸」「联结」「影响」三项分数，并收集印章。游戏中的旅行笔记来自真实资料。", log: ["将 Une semaine à Quynh Son 添加到项目库。"] },
+      en: { title: "Une semaine à Quynh Son", summary: "Seven days with a Tày family in Vietnam’s Bac Son valley, where each choice decides how far inside the home you get.", description: "A French-language text game made for ihome, a 24-hour Bpifrance hackathon project. Invited into a century-old stilt house in Quynh Son village, the player makes one choice at each of seven moments, building Immersion, Bond and Impact scores and collecting seals. The travel notes in the game draw on real sources.", log: ["Added Une semaine à Quynh Son to the project library."] },
+      fr: { title: "Une semaine à Quynh Son", summary: "Sept jours chez une famille tay de la vallée de Bac Son, où chaque choix décide jusqu’où l’on entre dans la maison.", description: "Un jeu narratif en français créé pour ihome, projet du hackathon Bpifrance de 24 heures. Invité dans une maison sur pilotis centenaire du village de Quynh Son, le joueur fait un choix à chacun des sept moments, cumule les scores Immersion, Lien et Impact et collectionne des sceaux. Les notes de voyage du jeu s’appuient sur des sources réelles.", log: ["Ajout d’Une semaine à Quynh Son à la bibliothèque de projets."] }
+    },
+    comments: []
+  },
+  {
     id: "building-this-globe",
     category: "tool",
     cover: "assets/travel-globe-preview.png",

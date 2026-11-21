@@ -7,6 +7,22 @@
 - 个人主页本身的功能、结构或重要视觉更新仍记录在 `devlog.js`。
 - 本文件不在网站导航或页面中提供入口。
 
+## 2026-11-21
+
+### Une semaine à Quynh Son / Une semaine à Quynh Son / Une semaine à Quynh Son
+
+**用户决定 / User decisions / Décisions utilisateur**
+
+- 将 ihome 黑客松项目的小游戏放到个人主页的子链接下，用于邀请大家游玩。
+- Host the ihome hackathon mini-game under a sub-link of the personal website so everyone can be invited to play.
+- Héberger le mini-jeu du projet de hackathon ihome sous un sous-lien du site personnel afin d’inviter tout le monde à y jouer.
+
+**AI 实现 / AI implementation / Réalisation IA**
+
+- 新增 `quynh-son/index.html`（游戏原文件，可通过 `/quynh-son/` 访问）与封面 `assets/project-quynh-son.jpg`；在 `projects.js` 中将项目添加到项目库，同步中英法三语；刷新 `projects.html` 与 `project.html` 的脚本缓存。仅新增项目资料，不递增网站版本号，不新增公开开发日志。
+- Added `quynh-son/index.html` (the original game file, served at `/quynh-son/`) and the cover `assets/project-quynh-son.jpg`; added the project to the library in `projects.js` in Chinese, English and French; refreshed the script cache in `projects.html` and `project.html`. Project content only: no site version increment and no public log entry.
+- Ajout de `quynh-son/index.html` (fichier original du jeu, accessible à `/quynh-son/`) et de la couverture `assets/project-quynh-son.jpg` ; ajout du projet à la bibliothèque dans `projects.js` en chinois, anglais et français ; cache du script actualisé dans `projects.html` et `project.html`. Contenu de projet uniquement : ni nouveau numéro de version, ni entrée publique.
+
 ## 2026-11-03
 
 ### v0.5.5 开发日志 / v0.5.5 development log / Journal de développement v0.5.5
