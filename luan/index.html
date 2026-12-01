@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#201722">
+  <meta name="description" content="Un anniversaire, des souvenirs et une petite danse.">
+  <title>Luan · Joyeux anniversaire</title>
+  <link rel="preload" as="image" href="assets/luan-head.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="gif.js" defer></script>
+  <script src="puppet.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="photo-wall" id="photoWall" aria-hidden="true"></div>
+  <div class="veil" aria-hidden="true"></div>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+  <header>
+    <div class="header-actions">
+      <select id="language" aria-label="Langue / Idioma"><option value="fr">FR</option><option value="es">ES</option></select>
+    </div>
+  </header>
+  <main class="birthday">
+    <div class="greeting">
+      <p class="eyebrow" data-i18n="birthday">HAPPY BIRTHDAY</p>
+      <h1>Luan<span class="title-star" aria-hidden="true">✳</span><span class="period">.</span></h1>
+    </div>
+    <div class="dance-stage" id="danceStage">
+      <span class="stage-spark spark-one" aria-hidden="true">✦</span>
+      <span class="stage-spark spark-two" aria-hidden="true">✧</span>
+      <canvas id="dancer" width="640" height="640" role="img" aria-label="Luan dancing"></canvas>
+      <span class="sticker" data-i18n="sticker">birthday boy</span>
+    </div>
+    <div class="sound-area">
+      <button id="start" class="start"><span class="play-icon" aria-hidden="true">▶</span><span data-i18n="start">Press play. It's your day.</span></button>
+      <div class="music" id="music" hidden>
+        <div class="music-heading"><button class="quiet" id="motion" data-i18n="pauseMotion">Pause dancing</button></div>
+        <iframe id="soundcloud" title="SoundCloud — Luan" height="112" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fce-0660011d%2Fminutes-de-musique-ep1-louan&amp;auto_play=false&amp;color=%23efb7d0&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false" loading="eager"></iframe>
+        <p id="soundStatus" role="status" aria-live="polite"></p>
+        <a class="sound-link" href="https://soundcloud.com/ce-0660011d/minutes-de-musique-ep1-louan" target="_blank" rel="noopener" data-i18n="openSoundcloud">Open in SoundCloud</a>
+      </div>
+    </div>
+  </main>
+  <section class="album" id="album" aria-label="Album" hidden>
+    <div id="albumPhotos"></div>
+    <section class="ending" id="ending" aria-labelledby="letterGreeting">
+      <div class="ending-dancer" id="endingDancer"></div>
+      <article class="birthday-letter">
+        <h2 id="letterGreeting" data-i18n="letterGreeting">Cher Luan,</h2>
+        <p data-i18n="letterFirst">Joyeux anniversaire ! Plus les années passent, plus je repense avec nostalgie à tous les moments qu’on a partagés.</p>
+        <p data-i18n="letterWish">Je te souhaite d’aller toujours plus loin dans ce que tu aimes.</p>
+        <p data-i18n="letterGift">J’ai créé ce site dans l’espoir de t’apporter de la joie. C’est mon cadeau pour toi.</p>
+        <p data-i18n="letterJoy">J’espère que tu continueras à transmettre cette joie aux autres, comme tu l’as toujours fait.</p>
+      </article>
+    </section>
+  </section>
+  <dialog id="photoView"><button class="close" id="closePhoto" aria-label="Close">×</button><img id="largePhoto" alt=""><div class="photo-nav"><button id="previousPhoto" data-i18n="previous">Previous</button><button id="nextPhoto" data-i18n="next">Next</button></div></dialog>
+</body>
+</html>

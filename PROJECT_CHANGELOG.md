@@ -7,6 +7,22 @@
 - 个人主页本身的功能、结构或重要视觉更新仍记录在 `devlog.js`。
 - 本文件不在网站导航或页面中提供入口。
 
+## 2026-12-01
+
+### Luan 生日网站 / Luan birthday website / Site d’anniversaire de Luan
+
+**用户决定 / User decisions / Décisions utilisateur**
+
+- 同意将 Luan 生日网站的 22 张照片与生日信上传到现有公开仓库，并发布在个人域名的 `/luan/` 下；页面使用法语和西班牙语。
+- Approved uploading the Luan birthday website’s 22 photos and birthday letter to the existing public repository and publishing it at `/luan/` on the personal domain, in French and Spanish.
+- Accord pour publier les 22 photos et la lettre d’anniversaire de Luan dans le dépôt public existant et sous `/luan/` sur le domaine personnel, en français et en espagnol.
+
+**AI 实现 / AI implementation / Réalisation IA**
+
+- 新增独立的 `luan/` 静态页面与素材，保留 Spaghetti 大头舞步、从 01:30 开始的 SoundCloud 播放、紧凑相簿与末尾双语生日信。添加禁止搜索引擎索引的页面标记，不在主站导航或项目库增加入口。本次为项目内容发布，不递增主站版本号，不新增公开开发日志。
+- Added the standalone `luan/` static page and assets, preserving the Spaghetti dance, SoundCloud playback from 01:30, compact album, and bilingual birthday-letter finale. Added a noindex page directive without adding a main-site navigation or project-library entry. Project content publication only: no homepage version increment or public development-log entry.
+- Ajout de la page statique autonome `luan/` et de ses ressources : danse Spaghetti, lecture SoundCloud à partir de 01:30, album compact et lettre finale bilingue. Ajout d’une directive noindex, sans entrée dans la navigation principale ni dans la bibliothèque de projets. Publication de contenu de projet uniquement : ni nouveau numéro de version du site principal, ni entrée dans le journal public.
+
 ## 2026-11-21
 
 ### Une semaine à Quynh Son / Une semaine à Quynh Son / Une semaine à Quynh Son
