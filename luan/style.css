@@ -50,3 +50,5 @@ body.started.finale-visible #motion{visibility:hidden}
 @media(min-width:900px){.ending-dancer{height:330px}body.started.finale-visible .ending .dance-stage{width:390px;height:350px}.birthday-letter p{font-size:1.125rem}}
 @media(prefers-reduced-motion:reduce){.birthday-letter{transition:none}body.started.finale-visible .ending .dance-stage{animation:none}}
 .music-heading{justify-content:flex-end}
+
+.guitar-link{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:13px 25px;margin-top:8px;border-radius:100px;background:#efb7d0;color:#382935;font-weight:700;font-size:1rem;text-decoration:none;transition:background .2s}.guitar-link:hover{background:#e8a4c3}.guitar-link:focus-visible{outline:3px solid #73506b;outline-offset:5px}

@@ -32,6 +32,16 @@
 - AI implementation: added four photos and updated `luan/photos.json` in current album order, increasing the total from 22 to 26; retained existing behavior, homepage version and the same daily log entry.
 - Réalisation IA : ajout de quatre photos et actualisation de `luan/photos.json` selon l’ordre actuel de l’album, portant le total de 22 à 26 ; conservation du fonctionnement, de la version du site principal et de l’entrée du jour.
 
+
+**小游戏入口 / Mini-game link / Accès au mini-jeu**
+
+- 用户决定：在生日信处添加「Cliquer moi」按钮，点击跳转到 Luan 吉他小游戏。
+- User decision: add a “Cliquer moi” button beside the birthday letter that opens the Luan guitar mini-game.
+- Décision utilisateur : ajouter un bouton « Cliquer moi » près de la lettre d’anniversaire pour ouvrir le mini-jeu de guitare de Luan.
+- AI 实现：将精简版吉他游戏与所需素材放到 `/luan/guitar/`，在信件末尾添加同页跳转按钮，法语和西班牙语均保留用户指定的按钮文字。游戏只显示人偶、重来图标和进度条。保留素材来源记录，不新增主站入口、公开日志或版本号；Luan 项目继续使用当天的 v0.1.0。
+- AI implementation: hosted the minimal guitar game and its assets at `/luan/guitar/`, with a same-tab link at the end of the letter. Both French and Spanish retain the user’s requested button text. The game shows only the puppet, restart icon and progress bar. Retained asset credits in source files; no main-site entry, public log or version increment. The Luan project remains on the day’s v0.1.0.
+- Réalisation IA : ajout du jeu de guitare épuré et de ses ressources sous `/luan/guitar/`, avec un lien dans le même onglet à la fin de la lettre. Le texte du bouton demandé est conservé en français et en espagnol. Le jeu affiche uniquement la marionnette, l’icône de redémarrage et la barre de progression. Sources des images conservées dans les fichiers ; ni entrée sur le site principal, ni journal public, ni nouveau numéro de version. Le projet Luan reste en v0.1.0 pour cette journée.
+
 ## 2026-11-21
 
 ### Une semaine à Quynh Son / Une semaine à Quynh Son / Une semaine à Quynh Son
