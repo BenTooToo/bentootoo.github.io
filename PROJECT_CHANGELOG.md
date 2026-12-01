@@ -23,6 +23,15 @@
 - Added the standalone `luan/` static page and assets, preserving the Spaghetti dance, SoundCloud playback from 01:30, compact album, and bilingual birthday-letter finale. Added a noindex page directive without adding a main-site navigation or project-library entry. Project content publication only: no homepage version increment or public development-log entry.
 - Ajout de la page statique autonome `luan/` et de ses ressources : danse Spaghetti, lecture SoundCloud à partir de 01:30, album compact et lettre finale bilingue. Ajout d’une directive noindex, sans entrée dans la navigation principale ni dans la bibliothèque de projets. Publication de contenu de projet uniquement : ni nouveau numéro de version du site principal, ni entrée dans le journal public.
 
+**后续更新 / Follow-up update / Mise à jour complémentaire**
+
+- 用户决定：将共享相簿中新加入的 4 张照片同步到生日网站。
+- User decision: add the four new shared-album photos to the birthday website.
+- Décision utilisateur : ajouter au site d’anniversaire les quatre nouvelles photos de l’album partagé.
+- AI 实现：按相簿最新顺序新增 4 张照片并更新 `luan/photos.json`，总数由 22 张增加至 26 张；保持现有页面功能、主站版本与当天日志归属。
+- AI implementation: added four photos and updated `luan/photos.json` in current album order, increasing the total from 22 to 26; retained existing behavior, homepage version and the same daily log entry.
+- Réalisation IA : ajout de quatre photos et actualisation de `luan/photos.json` selon l’ordre actuel de l’album, portant le total de 22 à 26 ; conservation du fonctionnement, de la version du site principal et de l’entrée du jour.
+
 ## 2026-11-21
 
 ### Une semaine à Quynh Son / Une semaine à Quynh Son / Une semaine à Quynh Son
