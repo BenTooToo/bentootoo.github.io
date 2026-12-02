@@ -7,6 +7,22 @@
 - 个人主页本身的功能、结构或重要视觉更新仍记录在 `devlog.js`。
 - 本文件不在网站导航或页面中提供入口。
 
+## 2026-12-02
+
+### 思索之屋 / House of Reflection / Maison de réflexion
+
+**用户决定 / User decisions / Décisions utilisateur**
+
+- 将《钩子，技能，记忆，链接，规则》和《理想的未来》两篇文章加入个人博客，均归入“技术”类别；创作日期为 2026-12-01。
+- Add the two posts “Hooks, Skills, Memory, Links, Rules” and “The Ideal Future” to the personal blog, both under Technology; creation date 2026-12-01.
+- Ajouter les deux articles « Hooks, skills, mémoire, liens, règles » et « Le futur idéal » au blog personnel, tous deux dans la catégorie Technologie ; date de création : 2026-12-01.
+
+**AI 实现 / AI implementation / Réalisation IA**
+
+- 在 `blog-map.js` 中新增两篇文章的中文、英文和法文内容及思维导图位置；首页“最新文章”卡片改为这两篇，博客数量由 6 更新为 8。本次为博客内容发布，不递增主站版本号，不新增公开开发日志。
+- Added both posts to `blog-map.js` in Chinese, English, and French with map positions; the homepage latest-post cards now show these two, and the blog count changed from 6 to 8. Blog content only: no homepage version increment or public development-log entry.
+- Ajout des deux articles dans `blog-map.js` en chinois, anglais et français, avec leur position sur la carte ; les cartes « derniers articles » de l’accueil affichent ces deux textes et le compteur passe de 6 à 8. Publication de contenu de blog uniquement : ni nouveau numéro de version, ni entrée dans le journal public.
+
 ## 2026-12-01
 
 ### Luan 生日网站 / Luan birthday website / Site d’anniversaire de Luan
