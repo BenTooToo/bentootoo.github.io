@@ -1122,7 +1122,7 @@
     if (micBtn.classList.contains('live')) { clearTimeout(fakeTimer); duck(false); return give(canned('calm')); }
     hush(); duck(true);
     micBtn.classList.add('live'); hint.textContent = t.listening;
-    fakeTimer = setTimeout(() => { duck(false); give(canned('calm')); }, 1200);
+    fakeTimer = setTimeout(() => { duck(false); give(canned('calm')); }, current === 1 ? 3200 : 1200);
   }
   function listenReal(micBtn, hint) {
     if (!SR) return openKeyboard();
