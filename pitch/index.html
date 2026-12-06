@@ -230,6 +230,18 @@ body.handing .intro .phone { transition: transform .95s cubic-bezier(.65,0,.2,1)
 /* présentation : « prévention » se tape au centre, attend, puis rejoint sa place dans la phrase */
 .intro .say .eyebrow { margin-bottom: 16px; }
 .intro .say h2.fail-t { font-size: 46px; line-height: 1.08; }
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 30px; }
+.vs .card { display: flex; flex-direction: column; padding: 24px 26px 22px; border-radius: 22px; }
+.vs .card h3 { font-size: 36px; font-weight: 800; letter-spacing: -.03em; margin-bottom: 4px; }
+.vs .them h3 { color: var(--mist); }
+.vs .card p { margin-top: 9px; font-size: 19.5px; line-height: 1.3; color: var(--cream); }
+.vs .card p b { font-weight: 700; }
+.vs .them p { opacity: .82; }
+.vs .card small { display: block; margin-top: auto; padding-top: 12px; font-size: 13px; line-height: 1.35; color: var(--mist); }
+.vs .us { border-color: var(--coral); box-shadow: 0 0 0 1px var(--coral), 0 30px 80px -40px rgba(240,138,115,.55); }
+.card.fact { margin-top: 18px; padding: 18px 26px; border-radius: 22px; }
+.card.fact b { display: block; font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
+.card.fact small { display: block; margin-top: 6px; font-size: 13.5px; color: var(--mist); }
 .fails { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 34px; }
 .card.fail { display: flex; flex-direction: column; padding: 22px 24px 20px; border-radius: 22px; }
 .card.fail h3 { font-size: 17px; font-weight: 700; letter-spacing: 0; color: var(--coral); }
@@ -298,13 +310,20 @@ body.handing .intro .phone { transition: transform .95s cubic-bezier(.65,0,.2,1)
   <!-- 1b · présentation -->
   <section class="slide intro" data-chapter="">
     <div class="say">
-      <p class="eyebrow">Ce qui échoue aujourd'hui</p>
-      <h2 class="fail-t">L'individuel, l'appli ou le questionnaire seuls <span class="grad">ne suffisent pas</span>.</h2>
-      <div class="fails">
-        <div class="card fail"><h3>Bien-être individuel</h3><p>Méditation, résilience, applis : aucun bénéfice mesurable chez 46 336 salariés.</p><small>Fleming, Industrial Relations Journal 2024 (étude transversale)</small></div>
-        <div class="card fail"><h3>Appli numérique seule</h3><p>Effet faible sur la dépression et le stress (g ≈ 0,26), meilleur quand un humain accompagne.</p><small>Stratton et al., JMIR 2022 (75 essais) ; Carolan et al., JMIR 2017 (21 essais)</small></div>
-        <div class="card fail"><h3>Dépistage seul</h3><p>Dépister sans faciliter l'accès au soin n'améliore pas la santé mentale des salariés.</p><small>Strudwick et al., Occup Environ Med 2023 (méta-analyse)</small></div>
-        <div class="card fail"><h3>Questionnaire seul</h3><p>Au Japon, le questionnaire de stress n'agit que s'il est suivi d'actions sur le travail.</p><small>Imamura et al., J Occup Health 2018 (2 492 salariés)</small></div>
+      <p class="eyebrow">Notre différence</p>
+      <h2 class="fail-t">La <span class="grad kw">prévention collective</span>, portée par le manager.</h2>
+      <div class="vs">
+        <div class="card them"><h3>Teale</h3>
+          <p><b>Cible :</b> ETI et grands comptes</p>
+          <p><b>Cœur de l'offre :</b> accompagnement individuel (appli, contenus, séances, IA «&nbsp;Joy&nbsp;»)</p>
+          <p><b>Acteur clé :</b> le salarié, avec un psychologue</p>
+          <p><b>Pour l'entreprise :</b> tableau de bord RH anonyme</p>
+          <small>Frenchweb 2025 ; Solutions Numériques ; Culture RH 2026</small></div>
+        <div class="card us"><h3 class="grad">Horizon</h3>
+          <p><b>Cible :</b> PME et TPE</p>
+          <p><b>Cœur de l'offre :</b> prévention collective, sur les conditions de travail de l'équipe</p>
+          <p><b>Acteur clé :</b> le manager, avec un psychologue du travail</p>
+          <p><b>Pour l'entreprise :</b> plan d'action d'équipe, mesuré à 6 mois</p></div>
       </div>
     </div>
     <div class="phone" role="img" aria-label="Écran d'accueil de l'application Horizon">
@@ -364,10 +383,6 @@ body.handing .intro .phone { transition: transform .95s cubic-bezier(.65,0,.2,1)
     <ul class="refs">
       <li>Santé publique France, <i>Baromètre de Santé publique France 2024</i> — publié le 12 novembre 2025.</li>
       <li>OMS, <i>Guidelines on mental health at work</i>, 2022.</li>
-      <li>Fleming W., <i>Industrial Relations Journal</i>, 2024.</li>
-      <li>Stratton E. et al., <i>JMIR</i>, 2022 · Carolan S. et al., <i>JMIR</i>, 2017.</li>
-      <li>Strudwick J. et al., <i>Occupational &amp; Environmental Medicine</i>, 2023.</li>
-      <li>Imamura K. et al., <i>Journal of Occupational Health</i>, 2018.</li>
     </ul>
   </section>
 
