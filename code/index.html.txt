@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Horizon — prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e0e0e;
+    --soft: #9a9a96;
+    --faint: #e4e3df;
+    --serif: "Newsreader", "Iowan Old Style", Georgia, "Songti SC", "SimSun", serif;
+    --sans: -apple-system, "Segoe UI", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: radial-gradient(1300px 800px at 50% 20%, #f8f7f4, #e8e7e2);
+    font-family: var(--sans);
+    color: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+
+  /* ───────── téléphone ───────── */
+  #wrap { position: relative; transform-origin: center center; display: flex; flex-direction: column; align-items: center; flex: none; }
+  #row { display: flex; gap: 56px; }
+  .tag { text-align: center; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: #8f8e89; margin-bottom: 16px; }
+  .device {
+    width: 392px; height: 812px;
+    padding: 11px;
+    border-radius: 58px;
+    background: #0b0b0b;
+    box-shadow: 0 0 0 1px #333 inset, 0 50px 90px -40px rgba(0,0,0,.42), 0 16px 34px -16px rgba(0,0,0,.22);
+  }
+  .screen {
+    position: relative;
+    width: 100%; height: 100%;
+    border-radius: 47px;
+    background: #fff;
+    overflow: hidden;
+  }
+  .island {
+    position: absolute; top: 11px; left: 50%; transform: translateX(-50%);
+    width: 104px; height: 30px; border-radius: 20px; background: #0b0b0b; z-index: 9;
+  }
+  .clock {
+    position: absolute; top: 17px; left: 34px;
+    font-size: 14px; font-weight: 600; letter-spacing: .01em; z-index: 9;
+  }
+  .bar { position: absolute; bottom: 9px; left: 50%; transform: translateX(-50%); width: 128px; height: 5px; border-radius: 3px; background: #0b0b0b; opacity: .9; z-index: 9; }
+
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+  /* langue */
+  #lang {
+    position: absolute; top: 62px; right: 30px; z-index: 3;
+    font-size: 12px; letter-spacing: .04em; color: var(--soft);
+    padding: 6px 2px; opacity: 0; pointer-events: none; transition: opacity .6s;
+  }
+  #lang.on { opacity: 1; pointer-events: auto; }
+
+  /* progression */
+  #dots {
+    position: absolute; top: 72px; left: 0; right: 0;
+    display: flex; justify-content: center; gap: 9px;
+    opacity: 0; transition: opacity .8s;
+  }
+  #dots.on { opacity: 1; }
+  #dots i { width: 4px; height: 4px; border-radius: 50%; background: var(--faint); transition: background .6s, transform .6s; }
+  #dots i.done { background: #b9b8b3; }
+  #dots i.now { background: var(--ink); transform: scale(1.5); }
+
+  /* scène */
+  #stage {
+    position: absolute; left: 0; right: 0; top: 150px; height: 330px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #rings { position: absolute; inset: 0; pointer-events: none; }
+  #rings span {
+    position: absolute; left: 50%; top: 50%;
+    width: 120px; height: 120px; margin: -60px 0 0 -60px;
+    border-radius: 50%;
+    border: 1px solid rgba(14,14,14,.16);
+    opacity: 0;
+    animation: ring 2.8s cubic-bezier(.2,.6,.3,1) forwards;
+  }
+  @keyframes ring {
+    0%   { transform: scale(.15); opacity: 0; }
+    15%  { opacity: .55; }
+    100% { transform: scale(3.6); opacity: 0; }
+  }
+  #line {
+    position: relative;
+    margin: 0; padding: 0 38px;
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: 33px; line-height: 1.22; letter-spacing: -.012em;
+    text-align: center; text-wrap: balance;
+    opacity: 0;
+    will-change: filter, opacity;
+  }
+  #line.small { font-size: 23px; line-height: 1.34; padding: 0 44px; }
+
+  #sub {
+    position: absolute; left: 40px; right: 40px; top: 490px; height: 96px;
+    display: flex; align-items: flex-start; justify-content: center;
+    text-align: center;
+    font-size: 14px; line-height: 1.5; color: var(--soft);
+    opacity: 0; transition: opacity .5s;
+    overflow: hidden;
+  }
+  #sub.on { opacity: 1; }
+  #sub .ok { color: var(--ink); font-size: 18px; }
+  .load { display: inline-flex; gap: 7px; padding-top: 10px; }
+  .load i { width: 5px; height: 5px; border-radius: 50%; background: var(--ink); animation: load 1.2s ease-in-out infinite; }
+  .load i:nth-child(2) { animation-delay: .18s; }
+  .load i:nth-child(3) { animation-delay: .36s; }
+  @keyframes load { 0%, 100% { opacity: .15; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+
+  /* commandes */
+  #controls {
+    position: absolute; left: 0; right: 0; bottom: 54px; height: 130px;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 14px;
+    opacity: 0; transform: translateY(6px);
+    transition: opacity .6s, transform .6s;
+    pointer-events: none;
+  }
+  #controls.on { opacity: 1; transform: none; pointer-events: auto; }
+
+  .mic {
+    position: relative; width: 68px; height: 68px; border-radius: 50%;
+    border: 1px solid var(--ink);
+    display: grid; place-items: center;
+    transition: background .4s, transform .2s;
+  }
+  .mic:active { transform: scale(.96); }
+  .mic::before {
+    content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--ink);
+    transition: transform .4s, background .4s, border-radius .4s;
+  }
+  .mic.live { background: var(--ink); }
+  .mic.live::before { background: #fff; border-radius: 3px; transform: scale(.95); }
+  .mic.live::after {
+    content: ""; position: absolute; inset: -1px; border-radius: 50%;
+    border: 1px solid var(--ink);
+    animation: pulse 1.8s ease-out infinite;
+  }
+  @keyframes pulse { from { transform: scale(1); opacity: .5; } to { transform: scale(1.9); opacity: 0; } }
+
+  .hint { font-size: 12px; color: var(--soft); letter-spacing: .04em; }
+  .link { font-size: 12px; color: var(--soft); letter-spacing: .04em; border-bottom: 1px solid var(--faint); padding-bottom: 1px; }
+
+  .row { display: flex; gap: 10px; }
+  .pill {
+    height: 46px; padding: 0 26px; border-radius: 23px;
+    border: 1px solid var(--ink); font-size: 15px; letter-spacing: .01em;
+    display: inline-flex; align-items: center; text-decoration: none; color: var(--ink);
+    transition: transform .15s; white-space: nowrap;
+  }
+  .pill:active { transform: scale(.97); }
+  .pill.fill { background: var(--ink); color: #fff; }
+  .pill.quiet { border-color: var(--faint); color: #55554f; }
+
+  /* accueil : démarrer au centre, « moi » à droite */
+  .homebar { position: relative; width: 100%; height: 100px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 12px; }
+  .start {
+    width: 76px; height: 76px; border-radius: 50%; background: var(--ink);
+    display: grid; place-items: center; transition: transform .2s;
+  }
+  .start:active { transform: scale(.95); }
+  .start::before { content: ""; width: 0; height: 0; margin-left: 5px; border-left: 15px solid #fff; border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
+  .me {
+    position: absolute; right: 44px; bottom: 42px;
+    width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--faint);
+    display: grid; place-items: center; transition: border-color .3s, transform .2s;
+  }
+  .me:hover { border-color: var(--ink); }
+  .me:active { transform: scale(.95); }
+
+  #typed {
+    width: 250px; border: 0; border-bottom: 1px solid var(--ink);
+    padding: 8px 2px; font: inherit; font-size: 16px; text-align: center; background: none; color: var(--ink);
+    border-radius: 0;
+  }
+  #typed::placeholder { color: #bcbbb6; }
+  #typed:focus { outline: none; }
+
+  /* panneaux : moi (calendrier) et langues */
+  .panel {
+    position: absolute; inset: 0; background: #fff; z-index: 6;
+    opacity: 0; pointer-events: none; transition: opacity .5s;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .panel.on { opacity: 1; pointer-events: auto; }
+  .panel h2 {
+    margin: 132px 0 0; font-family: var(--serif); font-weight: 300; font-size: 33px; letter-spacing: -.012em;
+  }
+  #cal { margin-top: 44px; display: grid; grid-template-columns: repeat(4, 62px); gap: 26px 8px; }
+  #cal div { display: flex; flex-direction: column; align-items: center; gap: 9px; font-size: 11px; color: #b4b3ae; letter-spacing: .03em; }
+  #cal i { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--faint); }
+  #cal .done { color: #6b6b66; }
+  #cal .done i { background: var(--ink); border-color: var(--ink); }
+  #cal .now { color: var(--ink); }
+  #cal .now i { border-color: var(--ink); }
+  #cal .missed i { border-style: dashed; }
+  #next { margin-top: 46px; font-size: 14px; color: var(--soft); }
+  .close {
+    position: absolute; bottom: 96px; left: 50%; margin-left: -23px;
+    width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--faint);
+    display: grid; place-items: center;
+  }
+  .close:hover { border-color: var(--ink); }
+  #langlist { margin-top: 120px; display: flex; flex-direction: column; align-items: center; gap: 15px; }
+  #langlist button { font-family: var(--serif); font-weight: 300; font-size: 26px; color: #b9b8b3; transition: color .3s; }
+  #langlist button:hover, #langlist button.cur { color: var(--ink); }
+  #langmore { margin-top: 22px; font-size: 12px; color: #b4b3ae; letter-spacing: .04em; }
+
+  /* ───────── hors téléphone (démo) ───────── */
+  #demo { margin-top: 26px; font-size: 11.500px; letter-spacing: .03em; color: #a3a29d; text-align: center; }
+  #demo kbd { font: inherit; color: #6b6b66; border: 1px solid #cfcec9; border-radius: 5px; padding: 0 6px; background: #f6f5f2; margin-left: 12px; }
+
+  /* ───────── signal rapide : une question après une tâche ───────── */
+  #toast {
+    position: absolute; top: 54px; left: 50%; transform: translate(-50%, -90px); z-index: 8;
+    background: var(--ink); color: #fff; font-size: 13px; padding: 10px 18px; border-radius: 20px; white-space: nowrap;
+    transition: transform .5s cubic-bezier(.2,.7,.3,1);
+  }
+  #toast.on { transform: translate(-50%, 0); }
+  #veil { position: absolute; inset: 0; background: rgba(14,14,14,.07); z-index: 7; opacity: 0; pointer-events: none; transition: opacity .5s; }
+  #veil.on { opacity: 1; pointer-events: auto; }
+  #pulse {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 8; height: 268px;
+    background: #fff; border-radius: 30px 30px 0 0; box-shadow: 0 -18px 50px -24px rgba(0,0,0,.28);
+    display: flex; flex-direction: column; align-items: center; padding-top: 44px;
+    transform: translateY(105%); transition: transform .6s cubic-bezier(.2,.7,.3,1);
+  }
+  #pulse.on { transform: none; }
+  #pulse p { margin: 0; font-family: var(--serif); font-weight: 300; font-size: 25px; letter-spacing: -.01em; text-align: center; padding: 0 30px; }
+  #moods { display: flex; gap: 14px; margin-top: 30px; height: 42px; align-items: center; }
+  #moods button { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--ink); display: grid; place-items: center; transition: transform .15s, background .3s; }
+  #moods button:active { transform: scale(.92); }
+  #moods button i { border-radius: 50%; background: var(--ink); display: block; }
+  #pulse small { margin-top: 22px; font-size: 11px; letter-spacing: .04em; color: #b4b3ae; }
+  .pl { display: flex; gap: 8px; align-items: center; height: 18px; }
+  .pl i { border-radius: 50%; background: var(--ink); display: block; }
+  #demo a { color: #6b6b66; cursor: pointer; border-bottom: 1px solid #cfcec9; margin-left: 12px; }
+
+  /* ───────── le jeu : météo, bulles, voix, analyse IA, pyramide ───────── */
+  #stage { transition: top .7s cubic-bezier(.2,.7,.3,1), height .7s cubic-bezier(.2,.7,.3,1); }
+  .screen.game #stage { top: 92px; height: 150px; }
+  .screen.game #sub { top: 296px; }
+  .said { font-family: var(--serif); font-weight: 300; font-size: 22px; line-height: 1.32; letter-spacing: -.005em; color: var(--ink); }
+  #play {
+    position: absolute; left: 0; right: 0; top: 250px; bottom: 64px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity .45s;
+  }
+  #play.on { opacity: 1; pointer-events: auto; }
+  .bubhint { margin-top: 16px; height: 46px; display: flex; align-items: center; font-size: 12px; letter-spacing: .06em; color: var(--soft); }
+
+  .meteo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .meteo button {
+    width: 132px; height: 132px; border-radius: 34px; border: 1px solid var(--faint); display: grid; place-items: center;
+    transition: transform .4s cubic-bezier(.3,1.5,.5,1), border-color .3s, background .3s, opacity .4s;
+  }
+  .meteo button:hover { border-color: #bdbcb6; }
+  .meteo button.sel { border-color: var(--ink); transform: scale(1.05); }
+  .meteo.done button:not(.sel) { opacity: .3; }
+  .meteo svg { width: 54px; height: 54px; fill: none; stroke: var(--ink); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+  .meteo .spin { transform-origin: 27px 27px; animation: spin 16s linear infinite; }
+  .meteo .bob { animation: bob 3.6s ease-in-out infinite; }
+  .meteo .drop { animation: drop 1.1s linear infinite; } .meteo .drop.d2 { animation-delay: -.4s; } .meteo .drop.d3 { animation-delay: -.75s; }
+  .meteo .bolt { animation: bolt 2.6s infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes bob { 50% { transform: translateX(3px); } }
+  @keyframes drop { from { transform: translateY(-3px); opacity: 1; } to { transform: translateY(5px); opacity: 0; } }
+  @keyframes bolt { 0%, 70%, 100% { opacity: 1; } 76%, 84% { opacity: .15; } 80% { opacity: 1; } }
+
+  .bubs { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 14px; padding: 0 18px; }
+  .bub {
+    position: relative; width: 100px; height: 100px; border-radius: 50%; border: 1px solid var(--ink); padding: 0 10px;
+    font-family: var(--serif); font-weight: 300; font-size: 15px; line-height: 1.15; text-align: center;
+    display: grid; place-items: center;
+    animation: float 5.5s ease-in-out infinite, wobble 4.2s ease-in-out infinite; transition: opacity .4s;
+  }
+  .bub:nth-child(2n) { animation-delay: -1.7s, -1s; margin-top: 14px; }
+  .bub:nth-child(3n) { animation-delay: -3.1s, -2.2s; width: 92px; height: 92px; }
+  @keyframes float { 50% { translate: 0 -7px; } }
+  @keyframes wobble { 0%, 100% { scale: 1 1; } 50% { scale: 1.03 .97; } }
+  .bub.pop { animation: burst .34s ease-out forwards; pointer-events: none; }
+  @keyframes burst { 40% { scale: 1.22 1.22; opacity: 1; } 100% { scale: 1.5 1.5; opacity: 0; } }
+  .bubs.full .bub:not(.pop) { opacity: .22; pointer-events: none; }
+  .spark { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--ink); pointer-events: none; }
+
+  .opts { display: flex; flex-direction: column; gap: 10px; width: 250px; }
+  .opts .pill { width: 100%; transition: opacity .4s, background .3s, color .3s; }
+  .opts.done .pill.quiet { opacity: .3; pointer-events: none; }
+
+  .pyr { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .pflag { width: 1px; height: 26px; background: var(--ink); position: relative; margin-bottom: -2px; }
+  .pflag::after { content: ""; position: absolute; left: 1px; top: 0; border: 7px solid transparent; border-left: 14px solid var(--ink); border-right: 0; transform-origin: 0 50%; animation: flap 1.8s ease-in-out infinite; }
+  @keyframes flap { 50% { transform: skewY(9deg) scaleX(.86); } }
+  .tier {
+    height: 58px; border: 1px solid var(--ink); border-radius: 20px; display: grid; place-items: center;
+    font-family: var(--serif); font-weight: 300; font-size: 22px; color: #c4c3bd; transition: background .25s;
+  }
+  .tier:nth-child(2) { width: 196px; } .tier:nth-child(3) { width: 250px; } .tier:nth-child(4) { width: 304px; }
+  .tier.over { background: #f3f2ee; }
+  .tier.bump { animation: bump .5s cubic-bezier(.3,1.7,.5,1); }
+  @keyframes bump { 30% { scale: 1.08 .84; } 60% { scale: .96 1.07; } }
+  .tray { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; min-height: 96px; width: 330px; margin-top: 20px; align-content: flex-start; }
+  .chip {
+    position: relative; height: 42px; padding: 0 17px; border: 1px solid var(--ink); border-radius: 21px; background: #fff; color: var(--ink);
+    font-family: var(--serif); font-weight: 300; font-size: 16px; display: grid; place-items: center; white-space: nowrap; touch-action: none; cursor: grab; user-select: none;
+  }
+  .chip.drag { z-index: 9; cursor: grabbing; rotate: -3deg; box-shadow: 0 16px 26px -14px rgba(0,0,0,.45); }
+  .tier .chip { border: 0; background: none; box-shadow: none; height: auto; padding: 0 8px; font-size: 17px; backdrop-filter: none; }
+
+  /* choix du thème (hors téléphone) */
+  #theme { position: fixed; left: 24px; top: 20px; z-index: 20; display: flex; padding: 3px; border-radius: 20px; border: 1px solid #d6d5cf; background: rgba(255,255,255,.7); }
+  #theme button { height: 28px; padding: 0 14px; border-radius: 14px; font-size: 12px; letter-spacing: .04em; color: var(--soft); transition: background .3s, color .3s; }
+  #theme button.on { background: var(--ink); color: #fff; }
+  #sky { position: absolute; inset: 0; display: none; pointer-events: none; }
+
+  /* ───────── thème océan : ciel, mer, verre ───────── */
+  body.ocean { --ink: #0a2740; --soft: #6585a0; --faint: rgba(10,39,64,.13); background: radial-gradient(1300px 800px at 50% 20%, #f4fafd, #d7e8f3); }
+  body.ocean .device { background: #071a2b; box-shadow: 0 0 0 1px #24405a inset, 0 50px 90px -40px rgba(10,39,64,.55), 0 16px 34px -16px rgba(10,39,64,.3); }
+  body.ocean .island, body.ocean .bar { background: #071a2b; }
+  body.ocean .tag { color: #7f9bb1; }
+  body.ocean #theme { border-color: #b5cfe0; }
+  body.ocean .emp .screen { background: linear-gradient(#edf7fd 0%, #d6ebf9 42%, #a3d2ef 76%, #66aedc 100%); }
+  body.ocean .emp .panel, body.ocean #pulse { background: linear-gradient(#f4fafe, #d9ecf8); }
+  body.ocean #sky { display: block; }
+  .veil { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s; }
+  .veil.sun { background: radial-gradient(circle at 80% 14%, rgba(255,246,214,.95) 0, rgba(255,236,170,.45) 12%, rgba(255,255,255,0) 38%); }
+  .veil.grey { background: linear-gradient(rgba(222,229,236,.92), rgba(176,198,216,.7)); }
+  .veil.dark { background: linear-gradient(rgba(170,186,204,.95), rgba(128,160,190,.8)); }
+  .veil.rain { background: repeating-linear-gradient(105deg, rgba(255,255,255,0) 0 13px, rgba(255,255,255,.55) 13px 14px, rgba(255,255,255,0) 14px 27px); background-size: 54px 120px; animation: rain .5s linear infinite; }
+  @keyframes rain { to { background-position: -16px 120px; } }
+  .flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+  .w3 .flash { animation: flash 5s infinite; }
+  @keyframes flash { 0%, 91%, 95%, 100% { opacity: 0; } 92% { opacity: .7; } 94% { opacity: .3; } }
+  .w0 .veil.sun { opacity: 1; } .w1 .veil.grey { opacity: 1; } .w2 .veil.grey { opacity: 1; } .w2 .veil.rain { opacity: .38; } .w3 .veil.dark { opacity: 1; } .w3 .veil.rain { opacity: .45; }
+  .cloud { position: absolute; top: 96px; width: 200px; height: 56px; border-radius: 50%; background: rgba(255,255,255,.7); filter: blur(16px); animation: drift 44s linear infinite; }
+  .cloud.b { top: 210px; width: 140px; height: 42px; opacity: .6; animation-duration: 62s; animation-delay: -24s; }
+  @keyframes drift { from { transform: translateX(-230px); } to { transform: translateX(400px); } }
+  .wave { position: absolute; left: 0; bottom: 0; width: 740px; height: 76px; background-repeat: repeat-x; background-size: 370px 76px; animation: sea 10s linear infinite;
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 70' preserveAspectRatio='none'%3E%3Cpath d='M0 28 Q42.500 8 85 28 T170 28 T255 28 T340 28 V70 H0Z' fill='white' fill-opacity='.36'/%3E%3C/svg%3E"); }
+  .wave.two { bottom: -16px; animation-duration: 15s; animation-direction: reverse; opacity: .7; }
+  @keyframes sea { to { transform: translateX(-370px); } }
+  .rise { position: absolute; bottom: -12px; width: 7px; height: 7px; border-radius: 50%; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.25); animation: rise 9s ease-in infinite; }
+  @keyframes rise { 0% { transform: translate(0,0); opacity: 0; } 12% { opacity: .9; } 100% { transform: translate(14px,-360px); opacity: 0; } }
+
+  body.ocean #rings span { border-color: rgba(255,255,255,.9); }
+  body.ocean #dots i { background: rgba(255,255,255,.85); } body.ocean #dots i.done { background: rgba(10,39,64,.3); } body.ocean #dots i.now { background: var(--ink); }
+  body.ocean .emp .meteo button, body.ocean .emp .mic, body.ocean .emp .pill:not(.fill), body.ocean .emp .me, body.ocean .emp .close, body.ocean .emp .tier, body.ocean .emp .chip {
+    border-color: rgba(255,255,255,.9); background: rgba(255,255,255,.36); backdrop-filter: blur(9px) saturate(1.2); box-shadow: 0 12px 26px -16px rgba(10,39,64,.5), inset 0 1px 0 rgba(255,255,255,.7);
+  }
+  body.ocean .emp .meteo button.sel, body.ocean .emp .tier.over { background: rgba(255,255,255,.85); }
+  body.ocean .emp .chip { background: rgba(255,255,255,.82); }
+  body.ocean .emp .tier { color: rgba(10,39,64,.3); }
+  body.ocean .emp .tier:nth-child(2) { rotate: -1.2deg; } body.ocean .emp .tier:nth-child(3) { rotate: .8deg; } body.ocean .emp .tier:nth-child(4) { rotate: -.5deg; }
+  body.ocean .emp .tier .chip { background: none; box-shadow: none; backdrop-filter: none; border: 0; }
+  body.ocean .pflag::after { border-left-color: #ff8a5b; }
+  body.ocean .emp .mic.live { background: var(--ink); }
+  body.ocean .emp .mic.live::after { border-color: rgba(255,255,255,.95); }
+  body.ocean .start { background: radial-gradient(circle at 34% 28%, #2f6c9c, #0a2740 68%); box-shadow: 0 16px 30px -14px rgba(10,39,64,.7), inset 0 1px 0 rgba(255,255,255,.3); }
+  body.ocean .pill.fill { box-shadow: 0 12px 24px -14px rgba(10,39,64,.7); }
+  body.ocean .bub {
+    border-color: rgba(255,255,255,.92);
+    background: radial-gradient(circle at 32% 26%, rgba(255,255,255,.95) 0 5%, rgba(255,255,255,.42) 13%, rgba(255,255,255,.08) 42%, rgba(120,196,240,.2) 70%, rgba(255,255,255,.55) 100%);
+    box-shadow: inset 0 0 22px rgba(255,255,255,.65), inset -8px -10px 20px rgba(46,134,196,.28), inset 5px 6px 12px rgba(255,255,255,.5), 0 14px 24px -14px rgba(11,60,105,.5);
+    backdrop-filter: blur(3px) saturate(1.3);
+  }
+  body.ocean .bub::before { content: ""; position: absolute; left: 17%; top: 13%; width: 30%; height: 17%; border-radius: 50%; background: rgba(255,255,255,.85); filter: blur(1.500px); transform: rotate(-28deg); }
+  body.ocean .bub::after { content: ""; position: absolute; right: 17%; bottom: 14%; width: 13%; height: 8%; border-radius: 50%; background: rgba(255,255,255,.7); filter: blur(1px); transform: rotate(-28deg); }
+  body.ocean .spark { width: 8px; height: 8px; background: rgba(255,255,255,.9); border: 1px solid rgba(120,196,240,.8); }
+  .close svg path, .me svg * { stroke: var(--ink); }
+  @media (max-width: 480px) { #theme { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .cloud, .wave, .rise, .bub, .veil.rain, .flash { animation: none !important; } }
+
+  .st.enc::before { display: none; }
+
+  /* ───────── manager & médecin ───────── */
+  .app { position: absolute; inset: 0; padding: 92px 32px 0; }
+  .app h2 { margin: 0; font-family: var(--serif); font-weight: 300; font-size: 33px; letter-spacing: -.012em; }
+  .app .cap { font-size: 13px; color: var(--soft); margin-top: 6px; }
+  .big { margin-top: 30px; font-family: var(--serif); font-weight: 300; font-size: 76px; line-height: 1; letter-spacing: -.03em; }
+  .big span { font-size: 30px; color: #b9b8b3; letter-spacing: 0; margin-left: 8px; }
+  .list { list-style: none; margin: 26px 0 0; padding: 0; }
+  .list li {
+    height: 46px; display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid #f0efeb; font-size: 15px; transition: background 1.2s;
+  }
+  .list li.flash { background: #f3f2ee; transition: none; }
+  .list li.wait { color: #b4b3ae; }
+  .list .mark { width: 10px; height: 10px; border-radius: 50%; border: 1px solid #cfcec9; }
+  .list .mark.on { background: var(--ink); border-color: var(--ink); }
+  .teams li { height: 78px; font-family: var(--serif); font-weight: 300; font-size: 22px; }
+  .teams b { font-weight: 300; font-size: 34px; letter-spacing: -.02em; }
+  .teams b i { font-style: normal; font-size: 17px; color: #b9b8b3; margin-left: 6px; letter-spacing: 0; }
+  .teams li { cursor: pointer; }
+  .teams li span { display: flex; flex-direction: column; gap: 5px; }
+  .teams small { font-family: var(--sans); font-size: 12px; letter-spacing: .02em; color: var(--soft); }
+  #dList li { cursor: pointer; }
+  .st { font-size: 12px; letter-spacing: .03em; color: var(--soft); display: inline-flex; align-items: center; gap: 8px; }
+  .st::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1px solid #cfcec9; }
+  .st.watch { color: #55554f; } .st.watch::before { background: #b9b8b3; border-color: #b9b8b3; }
+  .st.alert { color: var(--ink); font-weight: 600; } .st.alert::before { background: var(--ink); border-color: var(--ink); }
+  .st.wait::before { display: none; }
+  #dDetail, #mDetail { align-items: stretch; padding: 92px 32px 0; }
+  #dDetail h2, #mDetail h2 { margin: 0; font-family: var(--serif); font-weight: 300; font-size: 33px; }
+  #dDetail .qa { margin-top: 22px; }
+  #dDetail .qa small, #mDetail .qa small { display: block; font-size: 12px; color: var(--soft); margin-bottom: 5px; }
+  #dDetail .qa p, #mDetail .qa p { margin: 0; font-family: var(--serif); font-weight: 300; font-size: 19px; line-height: 1.3; }
+  #dDetail .flag { margin-top: 14px; font-size: 12px; letter-spacing: .03em; padding: 8px 12px; border: 1px solid var(--ink); border-radius: 10px; display: inline-block; align-self: flex-start; }
+  #dDetail svg { margin-top: 22px; display: block; }
+  #dDetail .close, #mDetail .close { bottom: 60px; left: auto; right: 32px; margin: 0; }
+  #dContact, #mAccept { position: absolute; left: 32px; bottom: 60px; }
+  #dDetail .qa { margin-top: 18px; }
+  #mDetail .qa { margin-top: 30px; }
+  #mDetail .qa p { font-size: 24px; }
+  #mDetail .qa p + small { margin: 7px 0 0; }
+  #mDetail p.th { display: flex; justify-content: space-between; align-items: baseline; margin-top: 4px; }
+  #mDetail p.th i { font-style: normal; font-family: var(--sans); font-size: 14px; color: var(--soft); }
+  .st.seen::after { content: "· RDV proposé"; font-weight: 400; color: var(--soft); }
+
+  @media (max-width: 480px) {
+    body { background: #fff; align-items: stretch; }
+    #wrap { transform: none !important; width: 100%; }
+    #row { display: block; }
+    .unit:not(.emp), .tag, #demo { display: none; }
+    .device { width: 100%; height: 100dvh; padding: 0; border-radius: 0; background: #fff; box-shadow: none; }
+    .screen { border-radius: 0; }
+    .island, .clock, .bar { display: none; }
+    #stage { top: 16vh; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #rings { display: none; }
+    .mic.live::after { animation: none; }
+  }
+
+  /* ───────── finition « produit tech » : une seule famille sans empattement, gris neutres, un seul accent bleu, surfaces pleines ───────── */
+  :root {
+    --ink: #1d1d1f; --soft: #86868b; --faint: #e8e8ed; --fill: #f0f0f3; --blue: #0071e3;
+    --serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", Inter, "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", Inter, "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  }
+  body { background: #f5f5f7; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  body.ocean { --ink: #0b2540; --soft: #5f7f9b; --fill: rgba(255,255,255,.42); --blue: #0a7aff; }
+  .device { background: linear-gradient(145deg, #48484a, #111113 28%, #1c1c1e 72%, #545456); box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset, 0 60px 100px -50px rgba(0,0,0,.45), 0 20px 40px -22px rgba(0,0,0,.22); }
+  .tag { font-size: 11px; font-weight: 600; letter-spacing: .08em; color: var(--soft); }
+  #line { font-weight: 600; font-size: 30px; line-height: 1.14; letter-spacing: -.028em; padding: 0 34px; }
+  #line.small { font-size: 21px; font-weight: 500; line-height: 1.3; letter-spacing: -.015em; }
+  .panel h2, .app h2, #dDetail h2, #mDetail h2 { font-weight: 700; font-size: 32px; letter-spacing: -.03em; }
+  .said { font-weight: 500; font-size: 20px; letter-spacing: -.015em; }
+  .hint, .bubhint, .link, #sub { letter-spacing: 0; } .hint, .bubhint { font-size: 13px; }
+  #dots i.now { background: var(--blue); }
+
+  .pill { height: 50px; padding: 0 26px; border-radius: 25px; border: 0; background: var(--faint); font-size: 16px; font-weight: 500; letter-spacing: -.01em; }
+  .pill.fill { background: var(--blue); color: #fff; }
+  .pill.quiet { color: var(--ink); }
+  .start { background: var(--blue); box-shadow: 0 16px 30px -12px rgba(0,113,227,.6); }
+  body.ocean .start { background: linear-gradient(#3aa0ff, #0a6fe0); box-shadow: 0 16px 30px -12px rgba(10,111,224,.7), inset 0 1px 0 rgba(255,255,255,.35); }
+  .mic { width: 74px; height: 74px; border: 0; background: var(--fill); }
+  .mic::before { background: var(--blue); }
+  .mic.live, body.ocean .emp .mic.live { background: var(--blue); }
+  .mic.live::after { border-color: var(--blue); }
+  .me, .close { border: 0; background: var(--fill); }
+  #moods button { border: 0; background: var(--fill); } #moods button i { background: var(--blue); }
+  #toast { background: rgba(29,29,31,.86); backdrop-filter: blur(12px); font-weight: 500; }
+
+  .meteo button { border: 0; background: var(--fill); }
+  .meteo button.sel { background: #fff; box-shadow: 0 0 0 2px var(--blue), 0 20px 36px -20px rgba(0,0,0,.35); }
+  .meteo svg { stroke-width: 1.400; }
+  .bub { border: 0; font-weight: 500; font-size: 14px; letter-spacing: -.01em;
+         background: radial-gradient(circle at 30% 24%, #fff, #ececf1 72%); box-shadow: 0 12px 24px -14px rgba(0,0,0,.3), inset 0 0 0 1px rgba(0,0,0,.04); }
+  .spark { background: var(--blue); }
+  .pflag { background: var(--ink); } .pflag::after { border-left-color: var(--blue); }
+  .tier { border: 0; border-radius: 22px; background: #ebebf0; font-weight: 600; color: #c7c7cc; }
+  .tier.over { background: #dcdce2; }
+  .chip { border: 0; background: #fff; font-weight: 500; font-size: 15px; letter-spacing: -.01em; box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 10px 20px -12px rgba(0,0,0,.35); }
+  .tier .chip { font-weight: 600; font-size: 16px; }
+  /* océan : le verre garde son liseré */
+  body.ocean .emp .meteo button, body.ocean .emp .mic, body.ocean .emp .pill:not(.fill), body.ocean .emp .me, body.ocean .emp .close, body.ocean .emp .tier, body.ocean .emp .chip, body.ocean .bub { border: 1px solid rgba(255,255,255,.9); }
+  body.ocean .emp .tier .chip { border: 0; }
+  body.ocean .emp .meteo button.sel { box-shadow: 0 0 0 2px var(--blue), 0 20px 36px -20px rgba(10,39,64,.5); }
+
+  .big, .teams li, .teams b { font-weight: 600; }
+  .teams li { font-size: 19px; letter-spacing: -.02em; } .teams b { font-size: 30px; letter-spacing: -.03em; } .teams b i { font-weight: 500; }
+  #dDetail .qa p, #mDetail .qa p { font-weight: 500; letter-spacing: -.015em; } #mDetail .qa p { font-size: 21px; }
+  #pulse p { font-weight: 600; font-size: 23px; letter-spacing: -.02em; }
+  #langlist button { font-weight: 600; font-size: 24px; letter-spacing: -.02em; }
+  .st.alert { color: var(--blue); } .st.alert::before { background: var(--blue); border-color: var(--blue); }
+  #theme, body.ocean #theme { border: 0; padding: 2px; border-radius: 9px; background: rgba(118,118,128,.14); }
+  #theme button { border-radius: 7px; font-weight: 500; letter-spacing: 0; color: var(--ink); }
+  #theme button.on { background: #fff; color: var(--ink); box-shadow: 0 3px 8px rgba(0,0,0,.12), 0 0 0 .5px rgba(0,0,0,.04); }
+  /* séances, sujets classés, créneaux */
+  .sec { margin-top: 22px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
+  .sec + .list { margin-top: 4px; }
+  #sList li, #dList li { height: 41px; cursor: pointer; }
+  #dDetail p.th, #mDetail p.th { display: flex; justify-content: space-between; align-items: baseline; margin-top: 7px; }
+  #dDetail p.th i, #mDetail p.th i { font-style: normal; font-family: var(--sans); font-size: 13px; font-weight: 400; color: var(--soft); }
+  p.th b { display: inline-block; width: 24px; color: var(--blue); font-weight: 600; }
+  #mDetail .qa p.sm { font-size: 17px; } .qa p.mute { color: var(--soft); }
+  #dDetail .qa small.after { margin: 9px 0 0; }
+  .slots { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .slot { height: 38px; padding: 0 14px; border-radius: 19px; background: #f0f0f3; font-size: 14px; font-weight: 500; letter-spacing: -.01em; transition: background .25s, color .25s, transform .15s; }
+  .slot:active { transform: scale(.96); }
+  .slot:hover { background: #e4e4ea; }
+  .slot.sel, .slot.sel:hover { background: var(--blue); color: #fff; }
+  /* calendrier des propositions */
+  .cal { margin-top: 10px; }
+  .cal h4 { margin: 0 0 8px; font-size: 15px; font-weight: 600; letter-spacing: -.01em; text-transform: capitalize; }
+  .cal .g { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 2px; justify-items: center; }
+  .cal .g span { height: 18px; font-size: 10px; font-weight: 600; color: var(--soft); }
+  .cd { width: 31px; height: 31px; border-radius: 50%; border: 1.500px solid transparent; display: grid; place-items: center; font-size: 13px; color: #c7c7cc; transition: background .25s, color .25s, transform .15s; }
+  button.cd { cursor: pointer; } button.cd:active { transform: scale(.9); }
+  .cd.av { color: var(--ink); } button.cd.av:hover { background: #f0f0f3; }
+  .cd.mk { color: var(--blue); border-color: var(--blue); font-weight: 600; }
+  .cd.on { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 600; }
+  #dDetail .qa p.picked, #mDetail .qa p.picked { margin-top: 10px; font-size: 16px; }
+  #dDetail .qa small.after, #mDetail .qa small.after { margin: 9px 0 0; }
+  #dDetail .close, #mDetail .close { top: 54px; bottom: auto; right: 26px; width: 36px; height: 36px; }
+  #dBody, #mBody { max-height: 660px; overflow-y: auto; scrollbar-width: none; padding-bottom: 20px; }
+  #dBody::-webkit-scrollbar, #mBody::-webkit-scrollbar { display: none; }
+  #dBody > *, #mBody > * { flex: none; }
+  /* nom de chaque téléphone : en grand, sous l'écran */
+  .unit { display: flex; flex-direction: column; align-items: center; }
+  .unit .tag { order: 2; margin: 24px 0 0; font-size: 28px; font-weight: 700; letter-spacing: -.03em; text-transform: none; color: #1d1d1f; }
+  body.ocean .unit .tag { color: var(--ink); }
+  /* l'équipe santé, c'est nous : son écran n'est plus montré */
+  .unit.sante { display: none; }
+  /* ni aide de démo ni choix du thème à l'écran (les touches 1 2 3 et T marchent toujours) */
+  #demo, #theme { display: none; }
+  /* accueil : « moi » à la hauteur du bouton de départ */
+  .me { right: 52px; bottom: 15px; }
+  /* accueil : « safe zone » à gauche, en miroir de « moi » */
+  .safe { position: absolute; left: 52px; bottom: 15px; width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--fill); display: grid; place-items: center; transition: transform .2s; }
+  .safe:active { transform: scale(.95); }
+  .safe svg * { stroke: var(--ink); }
+  .safe span { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 2px; font-size: 9px; font-weight: 600; letter-spacing: .04em; white-space: nowrap; color: var(--soft); }
+  body.ocean .emp .safe { border: 1px solid rgba(255,255,255,.9); }
+  /* moi : exporter puis supprimer son dossier */
+  #bilan { margin-top: 26px; width: 250px; text-align: center; font-size: 13px; line-height: 1.45; color: var(--ink); }
+  #bilan small { display: block; margin-bottom: 4px; font-size: 10.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--soft); }
+  #wipe { position: absolute; bottom: 160px; left: 50%; transform: translateX(-50%); height: 38px; padding: 0 20px; border: 0; border-radius: 19px; background: #e5342b; color: #fff; font-size: 13px; font-weight: 600; letter-spacing: -.005em; white-space: nowrap; transition: background .3s, transform .2s; }
+  #wipe:active { transform: translateX(-50%) scale(.97); }
+  #wipe.sure { background: #a8170f; }
+  #wipe.gone { background: var(--fill); color: var(--soft); pointer-events: none; }
+  .teams .dot { flex: none; width: 14px; height: 14px; border-radius: 50%; margin-left: 14px; background: #ff9f0a; box-shadow: 0 0 0 5px rgba(255,159,10,.16); }
+  .teams .dot.full { background: #34c759; box-shadow: 0 0 0 5px rgba(52,199,89,.16); }
+  .teams li.locked { cursor: default; }
+  .teams li.locked > span { opacity: .45; }
+  .teams li.nope { animation: nope .35s; }
+  @keyframes nope { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+  .teams li span { flex: 1; min-width: 0; } .teams small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .teams b { flex: none; white-space: nowrap; margin-left: 12px; }
+  #rgpd { position: fixed; left: 26px; top: 22px; z-index: 30; display: flex; align-items: center; gap: 11px; padding: 10px 18px 10px 12px; border-radius: 18px;
+    background: rgba(255,255,255,.86); box-shadow: 0 0 0 1px rgba(52,199,89,.35), 0 10px 26px -14px rgba(0,0,0,.3); }
+  #rgpd span { display: flex; flex-direction: column; line-height: 1.1; }
+  #rgpd b { font-size: 19px; font-weight: 700; letter-spacing: .04em; color: #1d1d1f; }
+  #rgpd small { margin-top: 3px; font-size: 11.500px; font-weight: 500; color: #6e6e73; }
+  @media (max-width: 480px) { #rgpd { display: none; } }
+  @media (max-width: 480px) { #wrap { align-items: stretch; } .device, body.ocean .device { background: none; box-shadow: none; } }
+</style>
+</head>
+<body>
+
+<!-- filtre « surface de l'eau » appliqué à la phrase pendant son apparition -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="water" x="-30%" y="-60%" width="160%" height="220%" color-interpolation-filters="sRGB">
+    <feTurbulence id="fT" type="fractalNoise" baseFrequency="0.010 0.034" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap id="fD" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feGaussianBlur id="fB" in="d" stdDeviation="0"/>
+  </filter>
+</svg>
+
+<div id="theme"><button data-t="plain">Simple</button><button data-t="ocean">Océan</button></div>
+
+<!-- engagement de protection des données, visible pendant toute la démo -->
+<div id="rgpd" role="img" aria-label="Conforme RGPD : données protégées">
+  <svg width="26" height="30" viewBox="0 0 26 30" fill="none"><path d="M13 1.500l10.500 3.800v8.200c0 6.600-4.300 11.900-10.500 14.700C6.800 25.400 2.500 20.100 2.500 13.500V5.300z" fill="#34c759"/><path d="M8 14.600l3.600 3.600 6.600-7.200" stroke="#fff" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span><b>RGPD</b><small>Données protégées</small></span>
+</div>
+
+<div id="wrap">
+ <div id="row">
+
+  <!-- ① salarié -->
+  <div class="unit emp">
+   <div class="tag">Salarié</div>
+   <div class="device">
+    <div class="screen">
+      <div class="island"></div>
+      <div class="clock">9:41</div>
+      <button id="lang"></button>
+      <div id="dots" aria-hidden="true"></div>
+
+      <div id="stage">
+        <div id="rings"></div>
+        <p id="line" aria-live="polite"></p>
+      </div>
+
+      <div id="sub"></div>
+      <div id="play"></div>
+      <div id="controls"></div>
+
+      <!-- moi : le calendrier des rendez-vous mensuels -->
+      <section class="panel" id="profile" aria-hidden="true">
+        <h2 id="year"></h2>
+        <div id="cal"></div>
+        <div id="next"></div>
+        <div id="bilan"></div>
+        <button id="wipe"></button>
+        <button class="close" data-close aria-label="Accueil">
+          <svg width="14" height="14" viewBox="0 0 14 14"><path d="M1 1l12 12M13 1L1 13" stroke="#0e0e0e" stroke-width="1" fill="none"/></svg>
+        </button>
+      </section>
+
+      <!-- langues -->
+      <section class="panel" id="langs" aria-hidden="true">
+        <div id="langlist"></div>
+        <div id="langmore">…</div>
+        <button class="close" data-close aria-label="Accueil">
+          <svg width="14" height="14" viewBox="0 0 14 14"><path d="M1 1l12 12M13 1L1 13" stroke="#0e0e0e" stroke-width="1" fill="none"/></svg>
+        </button>
+      </section>
+
+      <!-- signal rapide après une tâche -->
+      <div id="toast"></div>
+      <div id="veil"></div>
+      <div id="pulse" role="dialog" aria-modal="true">
+        <p id="pulseQ"></p>
+        <div id="moods"></div>
+        <small id="pulseNote"></small>
+      </div>
+      <div class="bar"></div>
+    </div>
+   </div>
+  </div>
+
+  <!-- ② manager : par équipe, un thème et un nombre, jamais un nom -->
+  <div class="unit">
+   <div class="tag">Manager</div>
+   <div class="device">
+    <div class="screen">
+      <div class="island"></div>
+      <div class="clock">9:41</div>
+      <div class="app">
+        <h2>Vos équipes</h2>
+        <ul class="list teams" id="mList"></ul>
+      </div>
+      <section class="panel" id="mDetail" aria-hidden="true">
+        <div id="mBody" style="display:flex;flex-direction:column"></div>
+        <button id="mAccept" class="pill fill">Accepter</button>
+        <button class="close" data-close aria-label="Retour">
+          <svg width="14" height="14" viewBox="0 0 14 14"><path d="M1 1l12 12M13 1L1 13" stroke="#0e0e0e" stroke-width="1" fill="none"/></svg>
+        </button>
+      </section>
+      <div class="bar"></div>
+    </div>
+   </div>
+  </div>
+
+  <!-- ③ équipe santé (indépendante, la nôtre) : l'état de chacun, et ses réponses -->
+  <div class="unit sante">
+   <div class="tag">Équipe santé</div>
+   <div class="device">
+    <div class="screen">
+      <div class="island"></div>
+      <div class="clock">9:41</div>
+      <div class="app">
+        <h2>Suivi</h2>
+        <div class="cap" id="dCap"></div>
+        <div class="sec">Séances d’équipe</div>
+        <ul class="list" id="sList"></ul>
+        <div class="sec">Personnes</div>
+        <ul class="list" id="dList"></ul>
+      </div>
+      <section class="panel" id="dDetail" aria-hidden="true">
+        <div id="dBody" style="display:flex;flex-direction:column"></div>
+        <button id="dContact" class="pill fill">Contacter</button>
+        <button class="close" data-close aria-label="Retour">
+          <svg width="14" height="14" viewBox="0 0 14 14"><path d="M1 1l12 12M13 1L1 13" stroke="#0e0e0e" stroke-width="1" fill="none"/></svg>
+        </button>
+      </section>
+      <div class="bar"></div>
+    </div>
+   </div>
+  </div>
+
+ </div>
+ <div id="demo">Touchez, appuyez, glissez. Au micro : <kbd>1</kbd> léger <kbd>2</kbd> lourd <kbd>3</kbd> détresse <a id="taskBtn">Simuler une tâche terminée (T)</a></div>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const line = $('line'), sub = $('sub'), controls = $('controls'), dots = $('dots'), rings = $('rings');
+  const fT = $('fT'), fD = $('fD'), fB = $('fB');
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NAME = 'Camille';
+
+  /* ───────── langues ─────────
+     q[0] humeur · q[1] boisson énergisante (oui = signal) · q[2] ce qui pèse au travail                */
+  const T = {
+    fr: { name: 'Français', code: 'fr-FR', mood: 'Comment vous sentez-vous ?', moodNote: "Seule l'équipe santé le voit.", taskDone: 'Tâche terminée', doctor: "L'équipe santé souhaite vous parler.",
+      hello: `Bonjour, ${NAME}.`, bye: `À bientôt, ${NAME}.`, sub: 'Votre moment du mois',
+      intro: 'Trois questions. Répondez simplement, à voix haute.',
+      atelier: "Atelier d'équipe · jeudi, 14 h", q: ["Comment allez-vous, aujourd'hui ?", "Avez-vous bu plus de deux canettes de Red Bull aujourd'hui ?", "Au travail, qu'est-ce qui pèse le plus ?"],
+      heavy: 'Ce mois-ci semble plus lourd.', ask: "Puis-je prévenir l'équipe santé ?", only: 'Elle seule verra vos réponses.',
+      done: "C'est fait. Elle vous contactera, en toute confidentialité.", stay: 'Entendu. Je reste là.', thanks: 'Merci.',
+      alone: "Vous n'êtes pas seul.", helpline: '3114 — écoute gratuite, jour et nuit',
+      answer: 'Répondre', listening: "J'écoute", write: 'écrire', type: 'Écrire ici', ok: "C'est juste", redo: 'Reprendre',
+      yes: 'Oui', later: 'Pas maintenant', call: 'Appeler le 3114', cont: 'Continuer', next: 'Prochain moment', more: "Et toutes les autres : parlez, l'IA comprend.",
+      calm: ['Ça va plutôt bien, je me sens serein.', 'Non, aucune.', 'Rien de spécial, tout est gérable.'],
+      low: ['Pas très bien, je me sens triste et à bout.', 'Oui, trois canettes pour tenir.', "La charge de travail, je n'arrive plus à suivre."],
+      acute: "Honnêtement je n'ai plus la force, parfois j'ai envie d'en finir." },
+    en: { name: 'English', code: 'en-US', mood: 'How do you feel?', moodNote: 'Only the health team sees it.', taskDone: 'Task completed', doctor: 'The health team would like to talk with you.',
+      hello: `Hello, ${NAME}.`, bye: `See you soon, ${NAME}.`, sub: 'Your moment this month',
+      intro: 'Three questions. Just answer out loud.',
+      atelier: "Team workshop · Thursday, 2 pm", q: ['How are you, today?', 'Have you had more than two cans of Red Bull today?', 'At work, what weighs on you most?'],
+      heavy: 'This month seems heavier.', ask: 'May I let the health team know?', only: 'Only they will see your answers.',
+      done: 'Done. They will reach out, in full confidence.', stay: "Understood. I'm here.", thanks: 'Thank you.',
+      alone: 'You are not alone.', helpline: '3114 — free support line, day and night',
+      answer: 'Answer', listening: 'Listening', write: 'type', type: 'Type here', ok: "That's right", redo: 'Try again',
+      yes: 'Yes', later: 'Not now', call: 'Call 3114', cont: 'Continue', next: 'Next moment', more: 'And every other one: just speak, the AI understands.',
+      calm: ['Pretty good, I feel calm.', 'No, none.', 'Nothing special, it is all manageable.'],
+      low: ['Not great, I feel sad and exhausted.', 'Yes, three cans to keep going.', 'The workload, I cannot keep up anymore.'],
+      acute: "Honestly I can't go on, sometimes I want to end it all." },
+    zh: { name: '中文', code: 'zh-CN', mood: '你现在感觉怎么样？', moodNote: '只有健康团队能看到。', taskDone: '任务已完成', doctor: '健康团队想和你聊一聊。',
+      hello: `你好，${NAME}。`, bye: `下次见，${NAME}。`, sub: '本月的片刻',
+      intro: '三个问题。请直接说出你的回答。',
+      atelier: "团队工作坊 · 周四 14:00", q: ['你今天过得怎么样？', '你今天喝了超过两罐红牛吗？', '工作上，什么最让你有压力？'],
+      heavy: '这个月似乎有些沉重。', ask: '可以通知健康团队吗？', only: '只有他们能看到你的回答。',
+      done: '已通知。他们会私下联系你。', stay: '好的。我一直都在。', thanks: '谢谢。',
+      alone: '你并不孤单。', helpline: '3114 — 全天免费倾听热线',
+      answer: '回答', listening: '正在听', write: '打字', type: '在这里输入', ok: '没错', redo: '重说',
+      yes: '可以', later: '暂时不用', call: '拨打 3114', cont: '继续', next: '下一次', more: '其他语言也可以：直接说，AI 都能听懂。',
+      calm: ['挺好的，心情很平静。', '没有，一罐都没喝。', '没什么特别的，都还应付得来。'],
+      low: ['不太好，很难过，也很疲惫。', '是的，喝了三罐才撑得住。', '工作量太大，我已经跟不上了。'],
+      acute: '说实话我撑不下去了，有时候不想活了。' },
+    es: { name: 'Español', code: 'es-ES', mood: '¿Cómo te sientes?', moodNote: 'Solo lo ve el equipo de salud.', taskDone: 'Tarea completada', doctor: 'El equipo de salud desea hablar contigo.',
+      hello: `Hola, ${NAME}.`, bye: `Hasta pronto, ${NAME}.`, sub: 'Tu momento del mes',
+      intro: 'Tres preguntas. Responde en voz alta, sin más.',
+      atelier: "Taller de equipo · jueves, 14 h", q: ['¿Cómo estás hoy?', '¿Has bebido más de dos latas de Red Bull hoy?', 'En el trabajo, ¿qué es lo que más te pesa?'],
+      heavy: 'Este mes parece más pesado.', ask: '¿Puedo avisar al equipo de salud?', only: 'Solo ellos verán tus respuestas.',
+      done: 'Hecho. Te contactarán con total confidencialidad.', stay: 'Entendido. Aquí sigo.', thanks: 'Gracias.',
+      alone: 'No estás solo.', helpline: '3114 — escucha gratuita, día y noche',
+      answer: 'Responder', listening: 'Escucho', write: 'escribir', type: 'Escribe aquí', ok: 'Es correcto', redo: 'Repetir',
+      yes: 'Sí', later: 'Ahora no', call: 'Llamar al 3114', cont: 'Continuar', next: 'Próximo momento', more: 'Y todas las demás: habla, la IA entiende.',
+      calm: ['Bastante bien, me siento tranquilo.', 'No, ninguna.', 'Nada especial, todo es llevadero.'],
+      low: ['Mal, me siento triste y agotado.', 'Sí, tres latas para aguantar.', 'La carga de trabajo, ya no doy abasto.'],
+      acute: 'La verdad ya no puedo más, a veces quiero morir.' },
+    ar: { name: 'العربية', code: 'ar-SA', mood: 'كيف تشعر الآن؟', moodNote: 'فريق الصحة وحده يراه.', taskDone: 'اكتملت المهمة', doctor: 'فريق الصحة يودّ التحدث معك.', rtl: true,
+      hello: `مرحباً، ${NAME}.`, bye: `إلى اللقاء، ${NAME}.`, sub: 'لحظتك هذا الشهر',
+      intro: 'ثلاثة أسئلة. أجب ببساطة، بصوتك.',
+      atelier: "ورشة الفريق · الخميس، 14:00", q: ['كيف حالك اليوم؟', 'هل شربت أكثر من علبتي ريد بُل اليوم؟', 'في العمل، ما أكثر ما يثقل عليك؟'],
+      heavy: 'يبدو هذا الشهر أثقل.', ask: 'هل يمكنني إبلاغ فريق الصحة؟', only: 'هو وحده سيرى إجاباتك.',
+      done: 'تمّ. سيتواصل معك بسرّية تامة.', stay: 'مفهوم. أنا هنا.', thanks: 'شكراً.',
+      alone: 'لست وحدك.', helpline: '3114 — خط استماع مجاني، ليلاً ونهاراً',
+      answer: 'أجب', listening: 'أستمع', write: 'كتابة', type: 'اكتب هنا', ok: 'صحيح', redo: 'إعادة',
+      yes: 'نعم', later: 'ليس الآن', call: 'اتصل بـ 3114', cont: 'متابعة', next: 'اللحظة القادمة', more: 'وكل اللغات الأخرى: تكلّم، والذكاء الاصطناعي يفهم.',
+      calm: ['أنا بخير، أشعر بالهدوء.', 'لا، ولا واحدة.', 'لا شيء محدد، كل شيء تحت السيطرة.'],
+      low: ['لست بخير، أشعر بالحزن والإرهاق.', 'نعم، ثلاث علب لأصمد.', 'ضغط العمل، لم أعد أستطيع المواكبة.'],
+      acute: 'بصراحة لم أعد أحتمل، أحياناً أريد أن أموت.' },
+    de: { name: 'Deutsch', code: 'de-DE', mood: 'Wie fühlen Sie sich?', moodNote: 'Nur das Gesundheitsteam sieht es.', taskDone: 'Aufgabe erledigt', doctor: 'Das Gesundheitsteam möchte mit Ihnen sprechen.',
+      hello: `Hallo, ${NAME}.`, bye: `Bis bald, ${NAME}.`, sub: 'Ihr Moment des Monats',
+      intro: 'Drei Fragen. Antworten Sie einfach laut.',
+      atelier: "Team-Workshop · Donnerstag, 14 Uhr", q: ['Wie geht es Ihnen heute?', 'Haben Sie heute mehr als zwei Dosen Red Bull getrunken?', 'Was belastet Sie bei der Arbeit am meisten?'],
+      heavy: 'Dieser Monat wirkt schwerer.', ask: 'Darf ich das Gesundheitsteam informieren?', only: 'Nur das Team sieht Ihre Antworten.',
+      done: 'Erledigt. Das Team meldet sich, streng vertraulich.', stay: 'Verstanden. Ich bin da.', thanks: 'Danke.',
+      alone: 'Sie sind nicht allein.', helpline: '3114 — kostenloses Hilfetelefon, Tag und Nacht',
+      answer: 'Antworten', listening: 'Ich höre zu', write: 'schreiben', type: 'Hier schreiben', ok: 'Stimmt', redo: 'Nochmal',
+      yes: 'Ja', later: 'Nicht jetzt', call: '3114 anrufen', cont: 'Weiter', next: 'Nächster Moment', more: 'Und alle anderen: sprechen Sie, die KI versteht.',
+      calm: ['Ganz gut, ich fühle mich ruhig.', 'Nein, keine.', 'Nichts Besonderes, alles ist machbar.'],
+      low: ['Schlecht, ich bin traurig und erschöpft.', 'Ja, drei Dosen zum Durchhalten.', 'Die Arbeitsmenge, ich komme nicht mehr hinterher.'],
+      acute: 'Ehrlich gesagt kann ich nicht mehr, manchmal will ich sterben.' },
+    pt: { name: 'Português', code: 'pt-PT', mood: 'Como se sente?', moodNote: 'Só a equipa de saúde vê.', taskDone: 'Tarefa concluída', doctor: 'A equipa de saúde gostaria de falar consigo.',
+      hello: `Olá, ${NAME}.`, bye: `Até breve, ${NAME}.`, sub: 'O seu momento do mês',
+      intro: 'Três perguntas. Responda simplesmente, em voz alta.',
+      atelier: "Workshop de equipa · quinta, 14 h", q: ['Como está hoje?', 'Bebeu mais de duas latas de Red Bull hoje?', 'No trabalho, o que mais lhe pesa?'],
+      heavy: 'Este mês parece mais pesado.', ask: 'Posso avisar a equipa de saúde?', only: 'Só ela verá as suas respostas.',
+      done: 'Feito. Entrará em contacto, com total confidencialidade.', stay: 'Entendido. Estou aqui.', thanks: 'Obrigado.',
+      alone: 'Não está sozinho.', helpline: '3114 — linha de apoio gratuita, dia e noite',
+      answer: 'Responder', listening: 'A ouvir', write: 'escrever', type: 'Escreva aqui', ok: 'Está certo', redo: 'Repetir',
+      yes: 'Sim', later: 'Agora não', call: 'Ligar 3114', cont: 'Continuar', next: 'Próximo momento', more: 'E todas as outras: fale, a IA compreende.',
+      calm: ['Bastante bem, sinto-me tranquilo.', 'Não, nenhuma.', 'Nada de especial, está tudo controlado.'],
+      low: ['Mal, sinto-me triste e exausto.', 'Sim, três latas para aguentar.', 'A carga de trabalho, já não consigo acompanhar.'],
+      acute: 'Sinceramente já não aguento, às vezes quero morrer.' },
+    it: { name: 'Italiano', code: 'it-IT', mood: 'Come si sente?', moodNote: 'Lo vede solo il team salute.', taskDone: 'Attività completata', doctor: 'Il team salute desidera parlarle.',
+      hello: `Buongiorno, ${NAME}.`, bye: `A presto, ${NAME}.`, sub: 'Il suo momento del mese',
+      intro: 'Tre domande. Risponda semplicemente, a voce.',
+      atelier: "Workshop di squadra · giovedì, ore 14", q: ['Come sta oggi?', 'Ha bevuto più di due lattine di Red Bull oggi?', 'Al lavoro, che cosa le pesa di più?'],
+      heavy: 'Questo mese sembra più pesante.', ask: 'Posso avvisare il team salute?', only: 'Solo il team vedrà le sue risposte.',
+      done: 'Fatto. La contatterà, in piena riservatezza.', stay: 'Capito. Resto qui.', thanks: 'Grazie.',
+      alone: 'Non è solo.', helpline: '3114 — ascolto gratuito, giorno e notte',
+      answer: 'Rispondere', listening: 'Ascolto', write: 'scrivere', type: 'Scriva qui', ok: 'È giusto', redo: 'Ripetere',
+      yes: 'Sì', later: 'Non ora', call: 'Chiamare il 3114', cont: 'Continua', next: 'Prossimo momento', more: "E tutte le altre: parli, l'IA capisce.",
+      calm: ['Abbastanza bene, mi sento sereno.', 'No, nessuna.', 'Niente di particolare, è tutto gestibile.'],
+      low: ['Male, mi sento triste ed esausto.', 'Sì, tre lattine per reggere.', 'Il carico di lavoro, non riesco più a starci dietro.'],
+      acute: 'Sinceramente non ce la faccio più, a volte voglio morire.' }
+  };
+  const NQ = 3;
+
+  /* ───────── stockage (localStorage en démo, mémoire si indisponible) ───────── */
+  const mem = {};
+  const store = {
+    get(k) { try { const v = localStorage.getItem(k); if (v !== null) return JSON.parse(v); } catch (e) {} return mem[k]; },
+    set(k, v) { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  let lang = T[store.get('horizon.lang')] ? store.get('horizon.lang') : 'fr';
+  let t = T[lang];
+
+  const KEY = 'horizon.suivi.v2';
+  const monthKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+  function history() {
+    let h = store.get(KEY);
+    if (!Array.isArray(h) || !h.length) {
+      const seed = [0.74, 0.78, 0.70, 0.66, 0.61], now = new Date();
+      h = seed.map((avg, i) => ({ month: monthKey(new Date(now.getFullYear(), now.getMonth() - (5 - i), 1)), avg, seeded: true }));
+    }
+    return h;
+  }
+  const doneThisMonth = () => history().some(e => e.month === monthKey(new Date()) && !e.seeded);
+  function saveSession(answers, verdict) {
+    const h = history().filter(e => e.month !== monthKey(new Date()));
+    h.push({ month: monthKey(new Date()), avg: verdict.avg, risk: verdict.level, lang,
+             answers: answers.map((a, i) => ({ q: i, score: +a.score.toFixed(2), text: a.text })) });
+    store.set(KEY, h.slice(-24));
+  }
+
+  /* ───────── analyse (simulée localement, multilingue — à remplacer par le modèle) ───────── */
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’]/g, "'");
+  const rx = src => new RegExp(norm(src), 'g');
+  const NEG = rx([
+    // fr
+    'dor[st]? (tres |vraiment )?mal', 'insomni', 'epuis', '\\ba bout\\b', 'fatigu', 'creve', 'stress', 'angoiss', 'anxi', 'triste', 'deprim', '\\bseule?\\b', 'debord', 'pression', 'pleur', 'difficile', 'complique', '\\bbof\\b', '\\bmal\\b',
+    // en
+    '\\bbad(ly)?\\b', 'terrible', 'awful', 'exhaust', '\\btired', 'depress', '\\bsad\\b', 'lonely', 'overwhelm', 'burn(ed|t)? ?out', '\\brough\\b', 'poorly',
+    // es · pt · it
+    'agotad', 'cansad', 'estres', 'ansi', 'insomnio', 'fatal', 'dificil', 'exaust', 'sozinh', 'insonia', '\\bmale\\b', 'esaust', 'stanc', 'insonnia',
+    // de
+    'schlecht', 'erschopf', '\\bmude', '\\bangst', 'traurig', 'einsam', 'uberfordert',
+    // zh
+    '不太?好', '不怎么好', '不开心', '睡不着', '睡不好', '没睡好', '失眠', '累', '疲惫', '压力', '焦虑', '难过', '伤心', '孤独', '崩溃', '糟', '很差',
+    // ar
+    'لست بخير', 'مش كويس', 'سيئ', 'سيء', 'متعب', 'تعبان', 'مرهق', 'ارهاق', 'توتر', 'قلق', 'حزين', 'حزن', 'وحيد', 'ارق'
+  ].join('|'));
+  const POS = rx([
+    '\\bbien\\b', 'en forme', 'repos', 'serein', 'calme', 'content', 'heureu', 'super', 'ca va',
+    '\\bgood\\b', '\\bwell\\b', 'great', '\\bfine\\b', 'rested', '\\bcalm', 'happy', '\\bok(ay)?\\b',
+    'descansad', 'tranquil', 'feliz', 'genial', '\\bbem\\b', '\\bbom\\b', 'otimo', '\\bbene\\b', 'riposat', 'sereno', 'felice',
+    '\\bgut\\b', 'ausgeruht', 'ruhig', 'glucklich', 'prima',
+    '很好', '挺好', '不错', '还行', '还好', '睡得好', '精神', '开心', '平静', '轻松',
+    'بخير', 'جيد', 'مرتاح', 'سعيد', 'هدوء', 'هادئ', 'تمام', 'كويس'
+  ].join('|'));
+  const ACUTE = new RegExp(norm([
+    'suicid', 'mourir', 'en finir', 'plus la force', 'kill myself', 'want to die', 'end it all', "can't go on",
+    'morir', 'matarme', 'sterben', 'umbringen', 'morrer', 'me matar', 'morire', 'uccidermi',
+    '不想活', '想死', '自杀', '撑不下去', '活不下去', 'انتحر', 'اموت', 'انهي حياتي'
+  ].join('|')));
+  const FLIP = /\b(pas|plus|jamais|sans|not|never|n't|nicht|kein\w*|nao|non|no|nunca|sin|sem)\s+(\S+\s+)?$/;
+  const YES = new RegExp('^(' + norm('oui|ouais|yes|yeah|yep|si|ja|sim|是|对|嗯|喝了|نعم|ايوه|اجل') + ')');
+  const NO  = new RegExp('^(' + norm('non|no\\b|nope|nein|nao|没|不|لا|كلا') + ')');
+  const MANY = new RegExp(norm('\\b([3-9]|trois|quatre|cinq|three|four|five|tres|cuatro|drei|vier|quattro)\\b|三|四|五|ثلاث|اربع'));
+
+  const NOTHING = new RegExp(norm('\\brien\\b|nothing|\\bnada\\b|nichts|niente|没什么|没有|لا شيء'));
+  const LOAD = new RegExp(norm('charge|suivre|\\btrop\\b|urgence|delai|workload|keep up|too much|deadline|工作量|跟不上|太多|carga|abasto|arbeit|hinterher|carico|lavoro|ضغط'));
+  function analyse(raw, qi) {
+    let s = ' ' + norm(raw) + ' ';
+    const acute = ACUTE.test(s);
+    let pos = 0, neg = 0;
+    const scan = (re, isNeg) => {
+      s = s.replace(re, (m, ...rest) => {
+        const idx = rest[rest.length - 2];
+        const flipped = FLIP.test(s.slice(Math.max(0, idx - 20), idx));
+        (isNeg !== flipped) ? neg++ : pos++;
+        return ' '.repeat(m.length);
+      });
+    };
+    scan(NEG, true); scan(POS, false);
+    let score = 0.55 + 0.2 * (pos - neg);
+    if (qi === 1) {                                   // boisson énergisante : oui = signal
+      const a = norm(raw).trim();
+      score = YES.test(a) || MANY.test(a) ? 0.25 : NO.test(a) ? 0.8 : 0.55;
+    }
+    if (qi === 2) {                                   // ce qui pèse au travail : « rien » ou un thème
+      const a = norm(raw);
+      score = NOTHING.test(a) ? 0.8 : LOAD.test(a) ? 0.3 : 0.55;
+    }
+    if (acute) score = 0.05;
+    return { score: Math.max(0.05, Math.min(0.95, score)), acute, text: raw.trim() };
+  }
+  function verdictOf(answers) {
+    const avg = answers.reduce((s, a) => s + a.score, 0) / answers.length;
+    const low = answers.filter(a => a.score <= 0.35).length;
+    const prev = history().filter(e => e.month !== monthKey(new Date())).slice(-3);
+    const base = prev.length ? prev.reduce((s, e) => s + e.avg, 0) / prev.length : avg;
+    const acute = answers.some(a => a.acute);
+    return { avg: +avg.toFixed(2), level: acute ? 'acute' : (avg < 0.42 || low >= 2 || base - avg > 0.25) ? 'risk' : 'ok' };
+  }
+
+  /* ───────── musique de méditation (générée, Web Audio) ───────── */
+  const AC = window.AudioContext || window.webkitAudioContext;
+  const VOL = 0.5;
+  let ac = null, master = null, bus = null, bellTimer = 0;
+  function buildMusic() {
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
+    // réverbération : bruit décroissant
+    const len = ac.sampleRate * 5, buf = ac.createBuffer(2, len, ac.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = buf.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
+    const conv = ac.createConvolver(); conv.buffer = buf;
+    const wet = ac.createGain(); wet.gain.value = 0.55;
+    const dry = ac.createGain(); dry.gain.value = 0.5;
+    bus = ac.createGain();
+    bus.connect(dry); dry.connect(master);
+    bus.connect(conv); conv.connect(wet); wet.connect(master);
+    // nappe : ré majeur ouvert, chaque voix respire à son rythme
+    const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900; lp.Q.value = 0.3; lp.connect(bus);
+    [73.42, 146.83, 220.0, 293.66, 369.99, 440.0].forEach((f, i) => {
+      const g = ac.createGain(); g.gain.value = i === 0 ? 0.09 : 0.05; g.connect(lp);
+      [-5, 4].forEach(det => {
+        const o = ac.createOscillator(); o.type = i < 3 ? 'sine' : 'triangle';
+        o.frequency.value = f; o.detune.value = det; o.connect(g); o.start();
+      });
+      const lfo = ac.createOscillator(), lg = ac.createGain();
+      lfo.frequency.value = 0.035 + 0.013 * i; lg.gain.value = i === 0 ? 0.03 : 0.035;
+      lfo.connect(lg); lg.connect(g.gain); lfo.start();
+    });
+  }
+  function bell() {
+    if (!ac) return;
+    const notes = [587.33, 659.25, 739.99, 880.0, 987.77, 1174.66];
+    const f = notes[Math.floor(Math.random() * notes.length)], now = ac.currentTime;
+    [[1, 0.05], [2.01, 0.012]].forEach(([mul, amp]) => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine'; o.frequency.value = f * mul;
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.exponentialRampToValueAtTime(amp, now + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 6);
+      o.connect(g); g.connect(bus); o.start(now); o.stop(now + 6.2);
+    });
+    bellTimer = setTimeout(bell, 4500 + Math.random() * 6000);
+  }
+  function startMusic() {
+    if (!AC) return;
+    try {
+      if (!ac) buildMusic();
+      ac.resume();
+      master.gain.cancelScheduledValues(ac.currentTime);
+      master.gain.setTargetAtTime(VOL, ac.currentTime, 2.2);
+      clearTimeout(bellTimer); bellTimer = setTimeout(bell, 3500);
+    } catch (e) {}
+  }
+  function stopMusic() {
+    if (!ac) return;
+    clearTimeout(bellTimer);
+    master.gain.cancelScheduledValues(ac.currentTime);
+    master.gain.setTargetAtTime(0, ac.currentTime, 1.4);
+  }
+  const duck = on => { if (ac) master.gain.setTargetAtTime(on ? VOL * 0.4 : VOL, ac.currentTime, 0.5); };
+
+  /* ───────── voix ─────────
+     1) un enregistrement réel s'il existe : audio/<langue>/<clé>.mp3  (ex. audio/fr/q0.mp3)
+     2) sinon la voix neuronale la plus naturelle du navigateur                              */
+  const synth = window.speechSynthesis;
+  let voices = [];
+  const loadVoices = () => { voices = synth ? synth.getVoices() : []; };
+  if (synth) { loadVoices(); synth.addEventListener && synth.addEventListener('voiceschanged', loadVoices); }
+  function bestVoice() {
+    const p = lang, list = voices.filter(v => v.lang && v.lang.toLowerCase().replace('_', '-').startsWith(p));
+    const rank = v => (/natural|neural|online/i.test(v.name) ? 4 : 0) + (/google/i.test(v.name) ? 2 : 0) + (v.lang.replace('_', '-') === t.code ? 1 : 0);
+    return list.sort((a, b) => rank(b) - rank(a))[0] || null;
+  }
+  function tts(text) {
+    return new Promise(res => {
+      if (!synth) return res();
+      let done = false; const end = () => { if (!done) { done = true; res(); } };
+      try {
+        synth.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        const v = bestVoice(); u.lang = t.code; if (v) u.voice = v;
+        u.rate = 0.9; u.pitch = 1;
+        u.onend = end; u.onerror = end;
+        synth.speak(u);
+      } catch (e) { end(); }
+      setTimeout(end, 1400 + text.length * (lang === 'zh' ? 260 : 85));
+    });
+  }
+  let playing = null;
+  function recorded(key) {
+    return new Promise(res => {
+      if (location.protocol === 'data:') return res(false);
+      let settled = false; const fin = ok => { if (!settled) { settled = true; res(ok); } };
+      try {
+        const a = new Audio('audio/' + lang + '/' + key + '.mp3');
+        a.oncanplaythrough = () => { if (settled) return; playing = a; a.onended = () => fin(true); a.play().catch(() => fin(false)); };
+        a.onerror = () => fin(false);
+        setTimeout(() => { if (!playing || playing !== a) fin(false); }, 900);
+      } catch (e) { fin(false); }
+    });
+  }
+  async function say(key, text) {
+    duck(true);
+    playing = null;
+    const ok = key ? await recorded(key) : false;
+    if (!ok) await tts(text);
+    duck(false);
+  }
+  function hush() { try { synth && synth.cancel(); playing && playing.pause(); } catch (e) {} }
+
+  /* ───────── apparition « onde » ───────── */
+  let animId = 0;
+  function tween(ms, fn) {
+    const id = ++animId;
+    return new Promise(res => {
+      if (reduced || document.hidden) { fn(1); return res(); }
+      const t0 = performance.now();
+      const step = now => {
+        if (id !== animId) return res();
+        const p = Math.min(1, (now - t0) / ms);
+        fn(p);
+        p < 1 ? requestAnimationFrame(step) : res();
+      };
+      requestAnimationFrame(step);
+    });
+  }
+  function ripple(n = 3) {
+    for (let i = 0; i < n; i++) {
+      const r = document.createElement('span');
+      r.style.animationDelay = (i * 380) + 'ms';
+      r.addEventListener('animationend', () => r.remove());
+      rings.appendChild(r);
+    }
+  }
+  const setWater = a => {                              // 1 = eau troublée, 0 = surface calme
+    fD.setAttribute('scale', (78 * a).toFixed(2));
+    fB.setAttribute('stdDeviation', (9 * a * a).toFixed(2));
+    fT.setAttribute('baseFrequency', (0.010 + 0.006 * a).toFixed(4) + ' ' + (0.034 + 0.03 * a).toFixed(4));
+  };
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  async function hideLine() {
+    if (!line.textContent) return;
+    line.style.filter = 'url(#water)';
+    await tween(650, p => { const e = p * p; setWater(e * 0.6); line.style.opacity = 1 - e; });
+    line.textContent = ''; line.style.opacity = 0;
+  }
+  async function showLine(text, { key = null, speak = true, small = false } = {}) {
+    await hideLine();
+    line.classList.toggle('small', small);
+    line.dir = t.rtl ? 'rtl' : 'ltr';
+    line.innerHTML = esc(text)
+      .replace(/ ([?!:;])/g, ' $1')
+      .replace(/[^\s ]+-[^\s ]+/g, m => '<span style="white-space:nowrap">' + m + '</span>');
+    line.style.filter = 'url(#water)';
+    setWater(1); line.style.opacity = 0;
+    ripple();
+    const voice = speak ? say(key, text) : Promise.resolve();
+    await tween(2300, p => {
+      const e = 1 - Math.pow(1 - p, 3);
+      setWater(1 - e);
+      line.style.opacity = Math.min(1, e * 1.15);
+    });
+    line.style.filter = 'none'; line.style.opacity = 1;
+    await voice;
+  }
+
+  /* ───────── petits éléments d'interface ───────── */
+  function setSub(html) { sub.innerHTML = html || ''; sub.dir = t.rtl ? 'rtl' : 'ltr'; sub.classList.toggle('on', !!html); }
+  function clearControls() { controls.classList.remove('on'); return wait(350).then(() => { controls.innerHTML = ''; }); }
+  function showControls() { requestAnimationFrame(() => controls.classList.add('on')); }
+  function setDots(i) {
+    dots.classList.toggle('on', i >= 0 && i < NQ);
+    [...dots.children].forEach((d, j) => { d.className = j < i ? 'done' : j === i ? 'now' : ''; });
+  }
+  function choices(list) {
+    return new Promise(async res => {
+      await clearControls();
+      const row = document.createElement('div'); row.className = 'row'; row.dir = t.rtl ? 'rtl' : 'ltr';
+      list.forEach(c => {
+        const b = document.createElement(c.href ? 'a' : 'button');
+        b.className = 'pill ' + (c.kind || ''); b.textContent = c.label;
+        if (c.href) b.href = c.href; else b.onclick = () => res(c.value);
+        row.appendChild(b);
+      });
+      controls.appendChild(row);
+      showControls();
+    });
+  }
+
+  /* ───────── écoute ───────── */
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let rec = null, heard = '', silence = 0, recErr = '', resolveAnswer = null, current = -1;
+
+  function stopListening() { clearTimeout(silence); try { rec && rec.stop(); } catch (e) {} }
+  function give(text) {
+    text = (text || '').trim(); if (!text || !resolveAnswer) return;
+    const r = resolveAnswer; resolveAnswer = null;
+    stopListening(); r(text);
+  }
+  function openKeyboard() {
+    if ($('typed')) return $('typed').focus();
+    const inp = document.createElement('input');
+    inp.id = 'typed'; inp.placeholder = t.type; inp.autocomplete = 'off'; inp.dir = t.rtl ? 'rtl' : 'ltr';
+    inp.onkeydown = e => { if (e.key === 'Enter') give(inp.value); e.stopPropagation(); };
+    controls.innerHTML = ''; controls.appendChild(inp);
+    const h = document.createElement('div'); h.className = 'hint'; h.textContent = '↵'; controls.appendChild(h);
+    inp.focus();
+  }
+  // prototype : la voix est simulée — on « écoute », puis on fait comme si la réponse était reçue
+  let fakeTimer = 0, fake = null, keyHook = null;
+  const canned = k => fake ? fake[k] : t[k][current];
+  function listen(micBtn, hint) {
+    if (micBtn.classList.contains('live')) { clearTimeout(fakeTimer); duck(false); return give(canned('calm')); }
+    hush(); duck(true);
+    micBtn.classList.add('live'); hint.textContent = t.listening;
+    fakeTimer = setTimeout(() => { duck(false); give(canned('calm')); }, 4500);
+  }
+  function listenReal(micBtn, hint) {
+    if (!SR) return openKeyboard();
+    if (rec) return stopListening();
+    hush(); duck(true);
+    heard = ''; recErr = '';
+    rec = new SR(); rec.lang = t.code; rec.interimResults = true; rec.continuous = true;
+    rec.onstart = () => { micBtn.classList.add('live'); hint.textContent = t.listening; setSub(''); };
+    rec.onresult = e => {
+      let interim = '';
+      for (let j = e.resultIndex; j < e.results.length; j++) {
+        const r = e.results[j];
+        if (r.isFinal) heard += r[0].transcript + ' '; else interim += r[0].transcript;
+      }
+      setSub(esc(heard + interim));
+      clearTimeout(silence);
+      if (heard.trim()) silence = setTimeout(stopListening, 2200);
+    };
+    rec.onerror = e => { recErr = e.error; };
+    rec.onend = () => {
+      rec = null; duck(false); micBtn.classList.remove('live'); hint.textContent = t.answer;
+      const said = (heard || sub.textContent).trim();
+      if (said) give(said);
+      else if (recErr && recErr !== 'no-speech' && recErr !== 'aborted') openKeyboard();
+    };
+    try { rec.start(); } catch (e) { rec = null; duck(false); openKeyboard(); }
+  }
+  function awaitAnswer() {
+    return new Promise(async res => {
+      resolveAnswer = res;
+      await clearControls();
+      if (!resolveAnswer) return;
+      const mic = document.createElement('button'); mic.className = 'mic'; mic.setAttribute('aria-label', t.answer);
+      const hint = document.createElement('div'); hint.className = 'hint'; hint.textContent = t.answer;
+      mic.onclick = () => listen(mic, hint);
+      controls.append(mic, hint);
+      showControls();
+    });
+  }
+  // touches de démonstration
+  addEventListener('keydown', e => {
+    if (keyHook) return keyHook(e.key);
+    if (!resolveAnswer || current < 0) return;
+    if (e.key === '1') give(canned('calm'));
+    if (e.key === '2') give(canned('low'));
+    if (e.key === '3') give(t.acute);
+  });
+
+
+  /* ───────── équipe : données partagées par les trois téléphones (fictives) ───────── */
+  const QFR = T.fr.q;
+  const TEAM = [
+    { id: 'camille', name: 'Camille Martin', done: false, status: 'wait', trend: [0.74, 0.78, 0.70, 0.66, 0.61], answers: [] },
+    { id: 'karim', name: 'Karim Haddad', done: true, status: 'alert', trend: [0.70, 0.62, 0.55, 0.44, 0.38, 0.27],
+      answers: ['Pas terrible. Je suis à bout depuis des semaines.', 'Oui, quatre. Sinon je ne tiens pas.', 'La charge. Je finis à 21 h tous les soirs.'], bub: ['work', 'tired'] },
+    { id: 'ines', name: 'Inès Dubois', done: true, status: 'watch', trend: [0.72, 0.70, 0.66, 0.60, 0.52, 0.46],
+      answers: ['Ça va, un peu fatiguée.', 'Non, une seule.', 'Trop de demandes en même temps.'], bub: ['work', 'tired'] },
+    { id: 'hugo', name: 'Hugo Bernard', done: true, status: 'stable', trend: [0.70, 0.74, 0.72, 0.76, 0.75, 0.78],
+      answers: ['Bien, bonne semaine.', 'Non, aucune.', 'Rien de particulier.'], bub: ['meet'] },
+    { id: 'lea', name: 'Léa Moreau', done: true, status: 'stable', trend: [0.66, 0.70, 0.74, 0.72, 0.76, 0.80],
+      answers: ['Très bien, je me sens sereine.', 'Non.', 'Rien, ça roule.'], bub: ['meet', 'tired'] },
+    { id: 'sofia', name: 'Sofia Rossi', done: true, status: 'stable', trend: [0.78, 0.74, 0.76, 0.72, 0.74, 0.73],
+      answers: ['Plutôt bien.', 'Non, je bois du thé.', 'La charge, en fin de mois surtout.'], bub: ['work', 'meet'] },
+    { id: 'thomas', name: 'Thomas Petit', done: true, status: 'stable', trend: [0.68, 0.70, 0.66, 0.70, 0.69, 0.71],
+      answers: ['Ça va, rien à signaler.', 'Non, aucune.', 'Les réunions qui s’enchaînent.'], bub: ['meet'] },
+    { id: 'julien', name: 'Julien Roux', done: true, status: 'stable', trend: [0.60, 0.64, 0.62, 0.58, 0.61, 0.63],
+      answers: ['Correct, un peu de fatigue.', 'Une seule.', 'La fatigue en fin de semaine.'], bub: ['tired'] }
+  ];
+  const ST = { alert: 'Alerte', watch: 'À surveiller', stable: 'Stable', enc: 'Chiffré', wait: 'En attente' };
+  const ORDER = { alert: 0, watch: 1, stable: 2, enc: 2, wait: 3 };
+
+  // manager : par équipe, les trois sujets prioritaires et un nombre — jamais un nom. Un sujet n'apparaît qu'à partir de 3 personnes.
+  // L'équipe santé propose des créneaux pour l'atelier ; le manager en choisit un.
+  // calendrier des propositions : un mois, des dates entourées de bleu ; l'heure par défaut est 14 h 30
+  const HEURE = '14 h 30';
+  const CAL = (() => {
+    const now = new Date(); let from = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 4);
+    const list = f => { const y = f.getFullYear(), m = f.getMonth(), last = new Date(y, m + 1, 0).getDate(), avail = [];
+      for (let d = f.getDate(); d <= last; d++) { const wd = new Date(y, m, d).getDay(); if (wd && wd < 6) avail.push(d); }
+      return { y, m, last, avail }; };
+    let c = list(from);
+    if (c.avail.length < 8) c = list(new Date(from.getFullYear(), from.getMonth() + 1, 1));     // fin de mois : on montre le suivant
+    return c;
+  })();
+  const dateOf = d => new Date(CAL.y, CAL.m, d);
+  const fmtDay = d => { const v = new Intl.DateTimeFormat('fr', { weekday: 'long', day: 'numeric', month: 'long' }).format(dateOf(d)); return v[0].toUpperCase() + v.slice(1); };
+  const fmtShort = d => new Intl.DateTimeFormat('fr', { weekday: 'short', day: 'numeric', month: 'short' }).format(dateOf(d));
+  const setDay = (o, d) => { o.day = d; o.short = fmtShort(d); o.slot = o.short + ' · ' + HEURE; };
+  const PRDV = [CAL.avail[1], CAL.avail[3], CAL.avail[4]];                  // entretiens individuels : trois dates réservées
+  function calHTML(marked, chosen, can) {
+    const first = (dateOf(1).getDay() + 6) % 7;
+    let h = '<div class="cal"><h4>' + esc(new Intl.DateTimeFormat('fr', { month: 'long', year: 'numeric' }).format(dateOf(1))) + '</h4><div class="g">'
+      + ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map(x => '<span>' + x + '</span>').join('') + '<i></i>'.repeat(first);
+    for (let d = 1; d <= CAL.last; d++) {
+      const cls = 'cd' + (d === chosen ? ' on' : marked.includes(d) ? ' mk' : can(d) ? ' av' : '');
+      h += can(d) ? `<button class="${cls}" data-d="${d}">${d}</button>` : `<div class="${cls}">${d}</div>`;
+    }
+    return h + '</div></div>';
+  }
+  const TEAMS = [
+    { name: 'Équipe 1', slots: [CAL.avail[0], CAL.avail[2], CAL.avail[5]], last: 'Réunions tardives', better: 6, of: 8 },
+    { name: 'Équipe 2', done: 9, size: 9, themes: [['Outils lents'], ['Interruptions'], ['Objectifs flous']], slots: [CAL.avail[1], CAL.avail[4], CAL.avail[6]], last: 'Outils trop lents', better: 7, of: 9 },
+    { name: 'Équipe 3', done: 4, size: 6, themes: [['Fatigue'], ['Urgences'], ['Reconnaissance']], slots: [CAL.avail[2], CAL.avail[3], CAL.avail[7]], last: 'Objectifs flous', better: 2, of: 6 }
+  ];
+  const atelierMsg = () => lang === 'fr' ? 'Formation d’équipe · ' + TEAMS[0].slot : t.atelier;
+  function teamView(k) {
+    const g = TEAMS[k];
+    if (k) return g;
+    const n = {};
+    TEAM.forEach(p => (p.bub || []).forEach(id => { n[id] = (n[id] || 0) + 1; }));
+    const themes = Object.keys(n).filter(id => n[id] >= 3).sort((x, y) => n[y] - n[x]).slice(0, 3).map(id => [GT.fr.b[id][0], n[id]]);
+    // le service garantit trois sujets par mois : s'il en manque au-dessus du seuil, les spécialistes complètent avec leurs sujets présélectionnés
+    ['Charge de travail', 'Fatigue', 'Réunions'].forEach(x => { if (themes.length < 3 && !themes.some(y => y[0] === x)) themes.push([x, 0]); });
+    return Object.assign(g, { done: TEAM.filter(p => p.done).length, size: TEAM.length, themes });
+  }
+  const ranked = g => g.themes.map((x, i) => `<p class="th"><span><b>${i + 1}</b>${esc(x[0])}</span></p>`).join('');
+  let teamOpen = -1, sessOpen = -1;
+  function renderManager(flashId) {
+    $('mList').innerHTML = TEAMS.map((_, k) => {
+      const g = teamView(k);
+      const full = g.done >= g.size;                   // pas de chiffres : une couleur dit si tout le monde a répondu
+      return `<li data-id="${k ? '' : 'camille'}" data-k="${k}" class="${full ? '' : 'locked'}"><span>${g.name}<small>${!full ? 'En attente de toutes les réponses' : g.slot ? 'Formation · ' + g.slot : esc(g.themes.map(x => x[0]).join(' · '))}</small></span><i class="dot ${full ? 'full' : ''}" role="img" aria-label="${full ? 'Équipe au complet' : 'Réponses incomplètes'}"></i></li>`;
+    }).join('');
+    $('mList').querySelectorAll('li').forEach(li => li.onclick = () => {
+      if (!li.classList.contains('locked')) return openTeam(+li.dataset.k);
+      li.classList.remove('nope'); void li.offsetWidth; li.classList.add('nope');   // équipe incomplète : on n'entre pas
+    });
+    flash($('mList'), flashId);
+    if (teamOpen >= 0 && $('mDetail').classList.contains('on')) openTeam(teamOpen);
+  }
+  function openTeam(k) {
+    const g = teamView(k), n = g.themes.length;
+    if (g.done < g.size) { teamOpen = -1; $('mDetail').classList.remove('on'); return; }   // tant qu'il manque une réponse, l'équipe reste fermée
+    teamOpen = k;
+    $('mBody').innerHTML = `<h2>${g.name}</h2><div class="cap">Équipe au complet</div>`
+      + `<div class="qa"><small>Les trois sujets du mois</small>${ranked(g)}</div>`
+      + (n ? `<div class="qa"><small>L’équipe santé propose · formation de 3 h</small>`
+          + (g.slots.length ? calHTML(g.slots, g.day, d => g.slots.includes(d))
+               + (g.day ? `<p class="sm picked">${esc(fmtDay(g.day))} · ${HEURE} ✓</p>` : '<small class="after">Touchez une date entourée</small>')
+             : '<p class="sm mute">En attente d’une date</p>') + '</div>' : '');
+    $('mAccept').style.display = 'none';
+    $('mBody').querySelectorAll('button.cd').forEach(b => b.onclick = () => {   // le manager choisit une date : 14 h 30 par défaut
+      setDay(g, +b.dataset.d); renderManager(); renderDoctor();
+      if (!k && $('lang').classList.contains('on') && !TEAM[0].contacted) setSub(esc(atelierMsg()));
+    });
+    $('mDetail').classList.add('on');
+  }
+  // équipe santé : les séances (sujets, créneaux à proposer) puis les personnes
+  function renderDoctor(flashId) {
+    const n = TEAM.filter(p => p.done).length;
+    $('dCap').textContent = n + ' réponses sur ' + TEAM.length + ' · ' + TEAM.filter(p => p.status === 'alert').length + ' alerte(s)';
+    $('sList').innerHTML = TEAMS.map((_, k) => {
+      const g = teamView(k);
+      const st = g.slot ? ['stable', 'Confirmé · ' + g.short] : g.slots.length ? ['watch', 'Proposé'] : ['alert', 'À proposer'];
+      return `<li data-k="${k}">${g.name}<span class="st ${st[0]}">${st[1]}</span></li>`;
+    }).join('');
+    $('sList').querySelectorAll('li').forEach(li => li.onclick = () => openSession(+li.dataset.k));
+    $('dList').innerHTML = [...TEAM].sort((a, b) => ORDER[a.status] - ORDER[b.status]).map(p =>
+      `<li data-id="${p.id}" class="${p.done ? '' : 'wait'}">${esc(p.name)}<span class="st ${p.status}${p.contacted ? ' seen' : ''}">${ST[p.status]}</span></li>`).join('');
+    $('dList').querySelectorAll('li').forEach(li => li.onclick = () => openPerson(li.dataset.id));
+    flash($('dList'), flashId);
+    if (sessOpen >= 0 && $('dDetail').classList.contains('on')) openSession(sessOpen);
+  }
+  function openSession(k) {
+    const g = teamView(k), n = g.themes.length; sessOpen = k;
+    $('dBody').innerHTML = `<h2>${g.name}</h2><div class="cap">${g.done} réponses sur ${g.size}</div>`
+      + `<div class="qa"><small>Les trois sujets du mois</small>${ranked(g)}</div>`
+      + (n ? `<div class="qa"><small>Proposition de rendez-vous · formation de 3 h</small>`
+          + calHTML(g.slots, g.day, d => !g.day && CAL.avail.includes(d))
+          + (g.day ? `<p class="picked">${esc(fmtDay(g.day))} · ${HEURE} ✓</p><small class="after">Confirmé par le manager</small>`
+             : `<small class="after">${g.slots.length ? 'Envoyé au manager · ' + HEURE : 'Touchez jusqu’à trois dates'}</small>`) + '</div>' : '');
+    $('dContact').style.display = 'none';
+    $('dBody').querySelectorAll('button.cd').forEach(b => b.onclick = () => {   // proposer, ou retirer, une date (trois au plus)
+      const d = +b.dataset.d;
+      g.slots = g.slots.includes(d) ? g.slots.filter(x => x !== d) : g.slots.concat(d).slice(-3);
+      renderManager(); renderDoctor();
+    });
+    $('dDetail').classList.add('on');
+  }
+  function flash(list, id) {
+    const li = id && list.querySelector('[data-id="' + id + '"]'); if (!li) return;
+    li.classList.add('flash'); setTimeout(() => li.classList.remove('flash'), 600);
+  }
+  function spark(tr) {
+    const W = 300, H = 46, x = i => 6 + i * ((W - 12) / Math.max(1, tr.length - 1)), y = v => 6 + (1 - v) * 34;
+    const d = tr.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join(' ');
+    const last = tr.length - 1;
+    return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tendance sur ${tr.length} mois"><path d="${d}" fill="none" stroke="#cfcec9" stroke-width="1"/><circle cx="${x(last)}" cy="${y(tr[last])}" r="3.5" fill="#0e0e0e"/></svg>`;
+  }
+  function openPerson(id) {
+    const p = TEAM.find(x => x.id === id); sessOpen = -1;
+    const qs = p.questions || QFR, risk = p.status === 'alert' || p.status === 'watch';
+    const sujet = p.done && p.status !== 'enc' ? (p.bub || []).map(b => GT.fr.b[b][0]).join(' · ') : '';
+    $('dBody').innerHTML = `<h2>${esc(p.name)}</h2><div class="cap"><span class="st ${p.status}">${ST[p.status]}</span></div>`
+      + (p.consent ? '<div class="flag">Demande de contact · avec son accord</div>' : '')
+      + (p.status === 'enc' ? '' : spark(p.trend))
+      + (sujet ? `<div class="qa"><small>Sujet</small><p>${esc(sujet)}</p></div>` : '')
+      + (risk ? '<div class="qa"><small>Proposition de rendez-vous</small>'                 // un entretien individuel, offert
+          + calHTML(PRDV, p.day, d => PRDV.includes(d)) + (p.day ? `<p class="picked">${esc(fmtDay(p.day))} · ${HEURE} ✓</p>` : '') + '</div>' : '')
+      + (p.pulses && p.pulses.length ? '<div class="qa"><small>Humeur après une tâche</small><div class="pl">'
+          + p.pulses.slice(-12).map(v => { const z = 4 + v * 2.6; return `<i title="${v}/5" style="width:${z}px;height:${z}px;opacity:${v <= 2 ? 1 : .35}"></i>`; }).join('') + '</div></div>' : '')
+      + (p.status === 'enc' ? '<div class="qa"><small>Chiffré. Lisible seulement si la personne partage.</small></div>' : p.done ? p.answers.map((a, i) => `<div class="qa"><small>${esc(qs[i])}</small><p>${esc(a)}</p></div>`).join('')
+                : '<div class="qa"><small>Pas encore de réponse ce mois-ci.</small></div>');
+    $('dContact').style.display = 'none';
+    $('dBody').querySelectorAll('button.cd').forEach(b => b.onclick = () => {
+      setDay(p, +b.dataset.d); p.contacted = true; openPerson(id); renderDoctor(id);
+      if (id === 'camille' && $('lang').classList.contains('on')) setSub(esc(t.doctor));
+    });
+    $('dDetail').classList.add('on');
+  }
+  // la séance du salarié met à jour, en direct, les deux autres téléphones
+  function syncTeam(sess, verdict, consent) {
+    const p = TEAM[0];
+    p.done = true; p.bub = sess.ids;                   // au manager : seulement les bulles, sans nom
+    p.consent = !!consent;
+    if (consent) {                                     // la personne partage : l'équipe santé peut lire
+      if (!p.shared) p.trend = p.trend.concat(verdict.avg);
+      p.shared = true; p.status = 'alert';
+      p.questions = ['Travailler très vite', 'Charge qui déborde', 'Red Bull', 'Le plus lourd'];
+      p.answers = [GT.fr.scale[sess.sc[0]], GT.fr.scale[sess.sc[1]], sess.rb.text || '—', sess.top.leaf];
+    } else { p.status = 'enc'; p.answers = []; }        // sinon : chiffré, illisible pour tous sauf elle
+    renderManager('camille'); renderDoctor('camille');
+    if ($('dDetail').classList.contains('on')) $('dDetail').classList.remove('on');
+  }
+
+  /* ───────── le jeu : dix questions au plus, chacune sous une forme différente ─────────
+     Bulles : seulement des sujets légers ; le reste se dit à voix haute, ou à l'équipe santé.
+     Démo : la question « analyse IA » est composée ici d'après les bulles et la voix. En production, c'est le modèle qui l'écrit. */
+  const GT = {
+    fr: { intro: 'Trois questions, deux jeux.',
+      safe: 'Safe zone', feel: 'Comment vas-tu ?', here: 'Merci. Ça reste entre nous.', glad: 'Tant mieux. Je suis là, quand tu veux.',
+      szBad: 'Pas très bien.', szWhy: 'Pourquoi ça ne va pas ?', szBoss: 'Mon chef me donne trop de travail.', szThink: 'L’IA analyse ta réponse',
+      szPriv: 'Partagé avec personne, pas même ton manager.', szUse: 'Sert seulement à ton bilan personnel.', bilan: 'Mon bilan · visible par moi seul·e', bilanBad: 'Ça ne va pas très bien · trop de travail',
+      wipe: 'Exporter et supprimer mon dossier', sure: 'Confirmer : tout sera supprimé', gone: 'Dossier exporté, puis supprimé',
+      lately: 'Ces derniers mois, dans votre travail', scale: ['Jamais', 'Rarement', 'Parfois', 'Souvent', 'Toujours'],
+      a: ['Je dois travailler très vite pour venir à bout de ma charge.', 'Ma charge de travail déborde sur mes horaires habituels.'], pop: 'Qu’est-ce qui pèse, ces temps-ci ?', popHint: 'Deux bulles au plus', go: 'Continuer',
+      why: 'Pourquoi ?', reading: 'L’IA lit vos réponses', made: 'Écrite à l’instant, pour vous', and: ' et ',
+      ai: { low: { q: 'Depuis quand est-ce trop ?', o: ['Quelques jours', 'Quelques semaines', 'Des mois'] },
+            calm: { q: 'Ça retombe quand ?', o: ['Cette semaine', 'Ce mois-ci', 'Je ne sais pas'] },
+            mid: { q: 'Ça revient souvent ?', o: ['Rarement', 'Chaque semaine', 'Tous les jours'] } },
+      meteo: 'Votre semaine, en météo ?', wx: ['Grand soleil', 'Nuageux', 'Pluie', 'Orage'], most: 'Lequel pèse le plus ?', topHint: 'Le plus lourd, tout en haut', right: 'C’est juste', redo: 'Reprendre',
+      erased: 'Compris. Enregistrement effacé.', key: 'Chiffré · la clé reste chez vous', offer: 'Consultation offerte · confidentielle',
+      calm: 'Rien de grave, juste une période chargée.', low: 'Je n’arrive plus à suivre, et je n’ose pas le dire.',
+      b: { work: ['Charge de travail', 'Trop de tâches', 'Trop d’urgences', 'Trop d’interruptions'], tired: ['Fatigue', 'Le corps', 'La tête', 'Les nerfs'],
+           meet: ['Réunions', 'Trop nombreuses', 'Trop longues', 'Sans décision'], sleep: ['Sommeil', 'M’endormir', 'Réveils la nuit', 'Trop court'],
+           team: ['Équipe', 'Une tension', 'Seul·e', 'Peu d’entraide'], commute: ['Trajets', 'Trop longs', 'Trop tôt', 'Trop bondés'],
+           screen: ['Écrans', 'Notifications', 'Mal aux yeux', 'Trop d’heures'], drive: ['Motivation', 'Peu de sens', 'Peu de reconnaissance', 'Peu d’avenir'] } },
+    en: { intro: 'Three questions, two games.',
+      safe: 'Safe zone', feel: 'How are you?', here: 'Thank you. This stays between us.', glad: 'Glad to hear it. I am here, whenever you want.',
+      szBad: 'Not great.', szWhy: 'Why is it not going well?', szBoss: 'My boss gives me too much work.', szThink: 'The AI is analysing your answer',
+      szPriv: 'Shared with no one, not even your manager.', szUse: 'Only used for your personal summary.', bilan: 'My summary · visible to me only', bilanBad: 'Not doing great · too much work',
+      wipe: 'Export and delete my file', sure: 'Confirm: everything will be deleted', gone: 'File exported, then deleted',
+      lately: 'Over the last few months, at work', scale: ['Never', 'Rarely', 'Sometimes', 'Often', 'Always'],
+      a: ['I have to work very fast to get through my workload.', 'My workload spills over my usual hours.'], pop: 'What weighs on you these days?', popHint: 'Two bubbles at most', go: 'Continue',
+      why: 'Why?', reading: 'The AI is reading your answers', made: 'Written just now, for you', and: ' and ',
+      ai: { low: { q: 'How long has it been too much?', o: ['A few days', 'A few weeks', 'Months'] },
+            calm: { q: 'When does it ease off?', o: ['This week', 'This month', 'I don’t know'] },
+            mid: { q: 'How often does it come back?', o: ['Rarely', 'Every week', 'Every day'] } },
+      meteo: 'Your week, as weather?', wx: ['Sunny', 'Cloudy', 'Rain', 'Storm'], most: 'Which weighs most?', topHint: 'The heaviest at the top', right: 'That’s right', redo: 'Say it again',
+      erased: 'Understood. Recording erased.', key: 'Encrypted · you keep the key', offer: 'Free consultation · confidential',
+      calm: 'Nothing serious, just a busy period.', low: 'I cannot keep up anymore, and I do not dare say it.',
+      b: { work: ['Workload', 'Too many tasks', 'Too many emergencies', 'Too many interruptions'], tired: ['Tiredness', 'The body', 'The mind', 'The nerves'],
+           meet: ['Meetings', 'Too many', 'Too long', 'No decisions'], sleep: ['Sleep', 'Falling asleep', 'Waking at night', 'Too short'],
+           team: ['Team', 'A tension', 'Alone', 'Little support'], commute: ['Commute', 'Too long', 'Too early', 'Too crowded'],
+           screen: ['Screens', 'Notifications', 'Tired eyes', 'Too many hours'], drive: ['Motivation', 'Little meaning', 'Little recognition', 'Little future'] } },
+    zh: { intro: '三个问题，两个小游戏。',
+      safe: 'Safe zone', feel: '你还好吗？', here: '谢谢你。这只留在我们之间。', glad: '那就好。我一直在，随时都可以来。',
+      szBad: '不太好。', szWhy: '为什么不好？', szBoss: '我的上司给我布置了太多工作。', szThink: 'AI 正在分析你的回答',
+      szPriv: '不与任何人分享，包括你的上司。', szUse: '只用于你的个人总结。', bilan: '我的总结 · 只有我能看到', bilanBad: '状态不太好 · 工作太多',
+      wipe: '导出并删除我的档案', sure: '确认：所有内容都会被删除', gone: '档案已导出并删除',
+      lately: '最近几个月，在工作中', scale: ['从不', '很少', '有时', '经常', '总是'],
+      a: ['我必须干得很快，才能把工作做完。', '我的工作量超出了正常工作时间。'], pop: '最近什么让你觉得累？', popHint: '最多戳两个', go: '继续',
+      why: '为什么？', reading: 'AI 正在读你的回答', made: '刚刚为你写的', and: '和',
+      ai: { low: { q: '这样多久了？', o: ['几天', '几周', '几个月'] },
+            calm: { q: '什么时候能缓下来？', o: ['这周', '这个月', '不知道'] },
+            mid: { q: '多久出现一次？', o: ['很少', '每周', '每天'] } },
+      meteo: '这一周，像什么天气？', wx: ['大晴天', '多云', '下雨', '雷暴'], most: '哪个最重？', topHint: '最重的放最上面', right: '没错', redo: '重说',
+      erased: '明白了。录音已删除。', key: '已加密 · 钥匙在你手里', offer: '免费咨询 · 保密',
+      calm: '没什么大事，只是这阵子比较忙。', low: '我已经跟不上了，又不敢说。',
+      b: { work: ['工作量', '任务太多', '急事太多', '总被打断'], tired: ['疲惫', '身体累', '心累', '神经紧绷'],
+           meet: ['会议', '太多', '太长', '没有结论'], sleep: ['睡眠', '难入睡', '夜里醒', '睡太少'],
+           team: ['团队', '有矛盾', '很孤单', '没人帮忙'], commute: ['通勤', '太远', '太早', '太挤'],
+           screen: ['屏幕', '消息太多', '眼睛累', '时间太长'], drive: ['动力', '没意义', '没认可', '没前途'] } }
+  };
+  const play = $('play'), scr = line.closest('.screen');
+  const mk = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; if (text != null) e.textContent = text; return e; };
+  const showPlay = () => requestAnimationFrame(() => play.classList.add('on'));
+  async function clearPlay() { keyHook = null; play.classList.remove('on'); await wait(380); play.innerHTML = ''; }
+  function prog(i, n) {
+    dots.innerHTML = '<i></i>'.repeat(n); dots.classList.add('on');
+    [...dots.children].forEach((d, j) => { d.className = j < i ? 'done' : j === i ? 'now' : ''; });
+  }
+  // ciel du téléphone (thème océan) : il suit la météo choisie
+  const sky = mk('div', ''); sky.id = 'sky';
+  ['veil sun', 'veil grey', 'veil dark', 'veil rain', 'flash', 'cloud', 'cloud b', 'wave', 'wave two'].forEach(c => sky.appendChild(mk('div', c)));
+  for (let k = 0; k < 6; k++) { const r = mk('i', 'rise'); r.style.left = (32 + k * 56 + (k % 2) * 14) + 'px'; r.style.animationDelay = (-k * 1.6) + 's'; r.style.animationDuration = (8 + k % 3 * 2) + 's'; sky.appendChild(r); }
+  scr.insertBefore(sky, scr.firstChild);
+  const setSky = k => { scr.classList.remove('w0', 'w1', 'w2', 'w3'); if (k >= 0) scr.classList.add('w' + k); };
+  const WX = [
+    '<circle cx="27" cy="27" r="9.500"/><g class="spin"><path d="M27 7v6M27 41v6M7 27h6M41 27h6M12.900 12.900l4.200 4.200M36.900 36.900l4.200 4.200M12.900 41.100l4.200-4.200M36.900 17.100l4.200-4.200"/></g>',
+    '<path class="bob" d="M15 38h25a8.500 8.500 0 0 0 .6-17A12 12 0 0 0 17.500 23 7.500 7.500 0 0 0 15 38z"/>',
+    '<path d="M15 32h25a8.500 8.500 0 0 0 .6-17A12 12 0 0 0 17.500 17 7.500 7.500 0 0 0 15 32z"/><path class="drop" d="M19 38l-2 7"/><path class="drop d2" d="M28 38l-2 7"/><path class="drop d3" d="M37 38l-2 7"/>',
+    '<path d="M15 30h25a8.500 8.500 0 0 0 .6-17A12 12 0 0 0 17.500 15 7.500 7.500 0 0 0 15 30z"/><path class="bolt" d="M29 33l-5.500 8.500h7L26 50"/>'];
+  // ① la météo : quatre images, aucun mot
+  function meteoGame(g) {
+    return new Promise(res => {
+      const grid = mk('div', 'meteo'), hint = mk('div', 'bubhint', '');
+      WX.forEach((d, k) => {
+        const b = mk('button', ''); b.setAttribute('aria-label', g.wx[k]); b.innerHTML = '<svg viewBox="0 0 54 54">' + d + '</svg>';
+        b.onclick = () => {
+          if (grid.classList.contains('done')) return;
+          grid.classList.add('done'); b.classList.add('sel'); hint.textContent = g.wx[k]; setSky(k); ripple(1);
+          setTimeout(() => res(k), 1600);
+        };
+        grid.appendChild(b);
+      });
+      keyHook = key => { const b = grid.children[+key - 1]; if (b) b.click(); };
+      play.append(grid, hint); showPlay();
+    });
+  }
+  // ② bulles : on en crève une ou deux
+  function popGame(g) {
+    return new Promise(res => {
+      const ids = [], wrap = mk('div', 'bubs'), hint = mk('div', 'bubhint', g.popHint), go = mk('button', 'pill quiet', g.go);
+      go.onclick = () => res(ids);
+      Object.keys(g.b).forEach(id => {
+        const b = mk('button', 'bub', g.b[id][0]);
+        b.onclick = () => {
+          if (ids.length >= 2) return;
+          ids.push(id); ripple(1);
+          const cx = b.offsetLeft + b.offsetWidth / 2, cy = b.offsetTop + b.offsetHeight / 2;
+          for (let k = 0; k < 10 && !reduced; k++) {                                // éclaboussures
+            const sp = mk('span', 'spark'), a = k / 10 * Math.PI * 2 + Math.random() * .5, r = 50 + Math.random() * 32;
+            sp.style.left = (cx - 4) + 'px'; sp.style.top = (cy - 4) + 'px'; play.appendChild(sp);
+            sp.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${Math.cos(a) * r}px,${Math.sin(a) * r + 14}px) scale(.2)`, opacity: 0 }],
+                       { duration: 580, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => sp.remove();
+          }
+          b.classList.add('pop'); setTimeout(() => { b.style.visibility = 'hidden'; }, 340);
+          if (ids.length === 2) { wrap.classList.add('full'); hint.innerHTML = ''; setTimeout(() => res(ids), 900); }
+          else { hint.innerHTML = ''; hint.appendChild(go); }
+        };
+        wrap.appendChild(b);
+      });
+      play.append(wrap, hint); showPlay();
+    });
+  }
+  // ③ l'analyse IA : une question écrite d'après les bulles et la voix ; chaque réponse dit aussi combien ça pèse
+  const AIW = { low: [0.5, 0.75, 0.95], calm: [0.2, 0.4, 0.65], mid: [0.25, 0.6, 0.9] };
+  function iaGame(g, tone) {
+    return new Promise(res => {
+      const wrap = mk('div', 'opts'), hint = mk('div', 'bubhint', g.made); let done = false;
+      g.ai[tone].o.forEach((label, k) => {
+        const b = mk('button', 'pill quiet', label);
+        b.onclick = () => { if (done) return; done = true; b.classList.replace('quiet', 'fill'); wrap.classList.add('done'); hint.textContent = ''; ripple(2);
+          setTimeout(() => res(AIW[tone][k]), 800); };
+        wrap.appendChild(b);
+      });
+      keyHook = key => { const b = wrap.children[+key - 1]; if (b) b.click(); };
+      play.append(wrap, hint); showPlay();
+    });
+  }
+  // ①② le questionnaire : une affirmation, cinq réponses de « jamais » à « toujours »
+  function scaleGame(g) {
+    return new Promise(res => {
+      const wrap = mk('div', 'opts'), hint = mk('div', 'bubhint', g.lately); let done = false;
+      g.scale.forEach((label, k) => {
+        const b = mk('button', 'pill quiet', label);
+        b.onclick = () => { if (done) return; done = true; b.classList.replace('quiet', 'fill'); wrap.classList.add('done'); ripple(1);
+          setTimeout(() => res(k), 700); };
+        wrap.appendChild(b);
+      });
+      keyHook = key => { const b = wrap.children[+key - 1]; if (b) b.click(); };
+      play.append(wrap, hint); showPlay();
+    });
+  }
+  // ④ la pyramide : trois sujets à poser sur trois marches, le plus lourd en haut
+  function pyramidGame(g, leaves) {
+    return new Promise(res => {
+      const pyr = mk('div', 'pyr'), tray = mk('div', 'tray'), hint = mk('div', 'bubhint', g.topHint);
+      pyr.appendChild(mk('div', 'pflag'));
+      const tiers = [1, 2, 3].map(n => { const x = mk('div', 'tier', String(n)); pyr.appendChild(x); return x; });
+      const chipOf = x => x.querySelector('.chip');
+      let done = false;
+      const place = (c, x) => {
+        const old = chipOf(x); if (old && old !== c) tray.appendChild(old);
+        x.textContent = ''; x.appendChild(c);
+        x.classList.remove('bump'); void x.offsetWidth; x.classList.add('bump');
+      };
+      const tidy = () => {
+        tiers.forEach((x, k) => { if (!chipOf(x)) x.textContent = String(k + 1); });
+        if (!done && tiers.every(chipOf)) { done = true; hint.textContent = ''; ripple(2); setTimeout(() => res(tiers.map(x => +chipOf(x).dataset.k)), 1100); }
+      };
+      const hit = ev => tiers.find(x => { const r = x.getBoundingClientRect(); return ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top - 6 && ev.clientY <= r.bottom + 6; });
+      const chips = leaves.map((name, k) => {
+        const c = mk('div', 'chip', name); c.dataset.k = k; tray.appendChild(c);
+        c.onpointerdown = e => {
+          if (done) return; e.preventDefault(); try { c.setPointerCapture(e.pointerId); } catch (x) {}
+          const z = play.getBoundingClientRect().width / play.offsetWidth || 1;     // le téléphone est mis à l'échelle
+          c.classList.add('drag');
+          c.onpointermove = ev => { c.style.transform = `translate(${(ev.clientX - e.clientX) / z}px,${(ev.clientY - e.clientY) / z}px)`;
+            const x = hit(ev); tiers.forEach(o => o.classList.toggle('over', o === x)); };
+          c.onpointerup = c.onpointercancel = ev => {
+            c.onpointermove = c.onpointerup = c.onpointercancel = null;
+            c.classList.remove('drag'); c.style.transform = ''; tiers.forEach(o => o.classList.remove('over'));
+            const x = hit(ev); if (x) place(c, x); else tray.appendChild(c); tidy();
+          };
+        };
+        return c;
+      });
+      keyHook = key => { const i = +key - 1; if (done || !(i >= 0 && i < 3)) return;
+        [i, ...[0, 1, 2].filter(n => n !== i)].forEach((n, r) => place(chips[n], tiers[r])); tidy(); };
+      play.append(pyr, tray, hint); showPlay();
+    });
+  }
+  // ⑤ la voix : on parle, puis une simple coche — pas de transcription à l'écran
+  async function voiceAnswer(g) {
+    const text = await awaitAnswer();
+    clearTimeout(fakeTimer); await clearControls();
+    setSub('<span class="ok">✓</span>');
+    await wait(900); setSub('');
+    return text;
+  }
+  async function game() {
+    const g = GT[lang] || GT.en, sep = lang === 'zh' ? '。' : '. ';
+    scr.classList.add('game');
+    const total = 5;
+    const voice = { score: 0.55, acute: false, text: '' }; let rb = { score: 0.55, text: '' };
+    const sc = [];                                     // deux items du questionnaire (conditions de travail) : 0 = jamais … 4 = toujours
+    for (let n = 0; n < 2; n++) {
+      prog(n, total);
+      await showLine(g.a[n]);
+      sc.push(await scaleGame(g)); await clearPlay();
+    }
+    prog(2, total);
+    await showLine(t.q[1], { key: 'q1' });              // la question légère, pour sourire
+    current = 1;
+    const text = await voiceAnswer(g);
+    current = -1;
+    rb = analyse(text, 1);
+    setSub('<span class="load"><i></i><i></i><i></i></span>'); ripple(2);
+    await wait(1500);
+    setSub(esc(g.erased));                             // compris, puis oublié : rien de la voix n'est gardé
+    await wait(1700); setSub('');
+    prog(3, total);                                    // les bulles
+    await showLine(g.pop);
+    const ids = await popGame(g); await clearPlay();
+    const weight = Math.max(...sc) / 4;
+    const recs = ids.map(id => ({ id, leaf: g.b[id][0], v: weight }));
+    const top = recs[0];                               // on précise le premier sujet choisi : trois sujets, une pyramide
+    prog(4, total);
+    await showLine(g.b[top.id][0] + sep + g.most);
+    const order = await pyramidGame(g, g.b[top.id].slice(1)); await clearPlay();
+    top.leaf = g.b[top.id][1 + order[0]];
+    setDots(-1);
+    await showLine(top.leaf + (lang === 'zh' ? '。' : '.'), { speak: false });
+    setSub(esc(g.key));
+    await wait(2200); setSub('');
+    setDots(-1); scr.classList.remove('game');
+    const parts = [...sc.map((v, n) => ({ score: 1 - v / 4, text: g.scale[v] })), { score: rb.score, text: rb.text }, ...recs.map(r => ({ score: 1 - r.v, text: r.leaf }))];
+    const avg = parts.reduce((s, a) => s + a.score, 0) / parts.length;
+    const heavy = weight >= 0.75 || rb.score <= 0.35;
+    return { g, sc, ids, recs, top, voice, rb, answers: parts, verdict: { avg: +avg.toFixed(2), level: heavy ? 'risk' : 'ok' } };
+  }
+
+  /* ───────── déroulé d'une séance ───────── */
+  async function question(i) {
+    for (;;) {
+      current = i; setDots(i); setSub('');
+      await showLine(t.q[i], { key: 'q' + i });
+      const text = await awaitAnswer();
+      current = -1; clearTimeout(fakeTimer);
+      await clearControls();
+      const a = analyse(text, i);
+      // « chargement » : la réponse est reçue, analysée, enregistrée
+      setSub('<span class="load"><i></i><i></i><i></i></span>');
+      ripple(2);
+      await wait(2200);
+      setSub('<span class="ok">✓</span>');
+      await wait(900);
+      setSub('');
+      return a;
+    }
+  }
+
+  async function run() {
+    $('lang').classList.remove('on');
+    startMusic();
+    await clearControls(); setSub('');
+    await showLine((GT[lang] || GT.en).intro);
+    await wait(500);
+
+    const sess = await game();
+    const answers = sess.answers, verdict = sess.verdict;
+    saveSession(answers, verdict);
+    syncTeam(sess, verdict, false);
+
+    if (verdict.level === 'acute') {
+      await showLine(t.alone, { key: 'alone' });
+      setSub(esc(t.helpline));
+      await choices([{ label: t.call, href: 'tel:3114', kind: 'fill' }, { label: t.cont, value: true, kind: 'quiet' }]);
+      await clearControls(); setSub('');
+    } else if (verdict.level === 'risk') {
+      await showLine(t.heavy, { key: 'heavy' });
+      await wait(900);
+    }
+    if (verdict.level !== 'ok') {
+      await showLine(t.ask, { key: 'ask' });
+      setSub(esc(sess.g.offer));
+      const yes = await choices([{ label: t.yes, value: true, kind: 'fill' }, { label: t.later, value: false, kind: 'quiet' }]);
+      await clearControls(); setSub('');
+      if (yes) { syncTeam(sess, verdict, true); await showLine(t.done, { key: 'done' }); }
+      else await showLine(t.stay, { key: 'stay' });
+      await wait(1400);
+    }
+
+    await showLine(t.thanks, { key: 'thanks' });
+    await wait(1600);
+    stopMusic();
+    home();
+  }
+
+  /* ───────── accueil ───────── */
+  const fmtMonth = (d, style) => new Intl.DateTimeFormat(t.code, { month: style }).format(d).replace('.', '');
+  const nextMonth = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth() + (doneThisMonth() ? 1 : 0), 1); };
+
+  async function home() {
+    setDots(-1); setSky(-1);
+    await clearControls(); setSub('');
+    $('lang').textContent = t.name; $('lang').classList.add('on');
+    const done = doneThisMonth();
+    await showLine(done ? t.bye : t.hello, { speak: false });
+    setSub(TEAM[0].contacted ? esc(t.doctor) : TEAMS[0].slot ? esc(atelierMsg()) : '');
+
+    const bar = document.createElement('div'); bar.className = 'homebar';
+    const start = document.createElement('button'); start.className = 'start'; start.setAttribute('aria-label', 'Commencer');
+    const me = document.createElement('button'); me.className = 'me'; me.setAttribute('aria-label', 'Moi');
+    me.innerHTML = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#0e0e0e" stroke-width="1"><circle cx="9" cy="6" r="3.2"/><path d="M2.5 16.5c.6-3.4 3.2-5.2 6.5-5.2s5.900 1.8 6.500 5.200"/></svg>';
+    const safe = document.createElement('button'); safe.className = 'safe'; safe.setAttribute('aria-label', 'Safe zone');
+    safe.innerHTML = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#0e0e0e" stroke-width="1" stroke-linejoin="round"><path d="M9 1.500l6 2.200v4.600c0 3.700-2.500 6.700-6 8.200-3.500-1.500-6-4.500-6-8.200V3.700z"/></svg><span>' + esc((GT[lang] || GT.en).safe) + '</span>';
+    start.onclick = () => { loadVoices(); run(); };
+    me.onclick = openProfile;
+    safe.onclick = () => { loadVoices(); safeZone(); };
+    bar.append(safe, start, me);
+    controls.innerHTML = ''; controls.appendChild(bar); showControls();
+  }
+
+  /* ───────── safe zone : à tout moment, l'IA demande comment ça va, puis pourquoi ───────── */
+  async function safeZone() {
+    const g = GT[lang] || GT.en;
+    const ask = async (q, canned) => {                  // démo : la réponse dite au micro est simulée
+      await showLine(q);
+      fake = { calm: canned, low: canned }; current = 0;
+      const said = await voiceAnswer(g);
+      current = -1; fake = null;
+      return said;
+    };
+    const think = async () => {                         // l'IA juge la réponse avant de choisir la suite
+      await showLine(g.szThink, { speak: false, small: true });
+      setSub('<span class="load"><i></i><i></i><i></i></span>'); ripple(2);
+      await wait(1600); setSub('');
+    };
+    $('lang').classList.remove('on');
+    startMusic();
+    await clearControls(); setSub('');
+    const first = await ask(g.feel, g.szBad);
+    let a = analyse(first, 0), bad = first === g.szBad || a.score <= 0.45;
+    await think();
+    if (bad && !a.acute) {                              // ça ne va pas : l'IA demande pourquoi
+      const why = await ask(g.szWhy, g.szBoss);
+      a = analyse(why, 0);
+      await think();
+      store.set('horizon.safe', { month: monthKey(new Date()), text: g.bilanBad });
+    }
+    if (a.acute) {
+      await showLine(t.alone, { key: 'alone' });
+      setSub(esc(t.helpline));
+      await choices([{ label: t.call, href: 'tel:3114', kind: 'fill' }, { label: t.cont, value: true, kind: 'quiet' }]);
+      await clearControls(); setSub('');
+    } else if (bad) {
+      await showLine(g.here);                           // rien n'est partagé ; cela nourrit seulement le bilan personnel
+      setSub(esc(g.szPriv) + '<br>' + esc(g.szUse));
+      await wait(4200); setSub('');
+    } else {
+      await showLine(g.glad);
+      await wait(1400);
+    }
+    stopMusic();
+    home();
+  }
+
+  /* ───────── moi : calendrier ───────── */
+  function openProfile() {
+    const now = new Date(), y = now.getFullYear(), h = history();
+    $('year').textContent = y;
+    $('cal').innerHTML = Array.from({ length: 12 }, (_, m) => {
+      const k = y + '-' + String(m + 1).padStart(2, '0');
+      const did = h.some(e => e.month === k && (!e.seeded || m !== now.getMonth()));
+      const cls = did ? 'done' : m === now.getMonth() ? 'now' : m < now.getMonth() ? 'missed' : '';
+      return `<div class="${cls}"><i></i>${esc(fmtMonth(new Date(y, m, 1), 'short'))}</div>`;
+    }).join('');
+    const w = $('wipe'), g = GT[lang] || GT.en, sz = store.get('horizon.safe');
+    $('bilan').innerHTML = sz && sz.text ? '<small>' + esc(g.bilan) + '</small>Safe zone · ' + esc(sz.text) : '';
+    w.className = ''; w.textContent = g.wipe;
+    w.onclick = () => {                                 // deux touches : demander, puis confirmer (démo : l'export est simulé)
+      if (!w.classList.contains('sure')) { w.classList.add('sure'); w.textContent = g.sure; return; }
+      store.set(KEY, [{ month: '0000-00', avg: 0.7, seeded: true }]);
+      w.className = 'gone'; w.textContent = '✓ ' + g.gone;
+      $('cal').querySelectorAll('.done').forEach(d => { d.className = ''; });
+      $('next').textContent = ''; store.set('horizon.safe', null); $('bilan').innerHTML = '';
+    };
+    $('profile').classList.add('on');
+  }
+
+  /* ───────── langues ───────── */
+  function openLangs() {
+    $('langlist').innerHTML = '';
+    Object.keys(T).forEach(k => {
+      const b = document.createElement('button'); b.textContent = T[k].name; if (k === lang) b.className = 'cur';
+      b.onclick = () => {
+        lang = k; t = T[k]; store.set('horizon.lang', k);
+        document.documentElement.lang = k;
+        $('langs').classList.remove('on'); home();
+      };
+      $('langlist').appendChild(b);
+    });
+    $('langmore').textContent = t.more;
+    $('langs').classList.add('on');
+  }
+  $('lang').onclick = openLangs;
+  document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.parentElement.classList.remove('on'));
+
+  /* ───────── signal rapide : après une tâche, une seule question, un seul geste ───────── */
+  const SIZES = [0, 8, 15, 22, 30];
+  let pulseOpen = false;
+  function closePulse() { $('pulse').classList.remove('on'); $('veil').classList.remove('on'); pulseOpen = false; }
+  async function taskDone() {
+    if (pulseOpen || !$('lang').classList.contains('on')) return;      // seulement depuis l'accueil
+    document.querySelectorAll('.unit.emp .panel.on').forEach(p => p.classList.remove('on'));
+    pulseOpen = true;
+    $('toast').textContent = '✓ ' + t.taskDone; $('toast').classList.add('on');
+    await wait(1500);
+    $('toast').classList.remove('on');
+    $('pulseQ').textContent = t.mood; $('pulseQ').dir = t.rtl ? 'rtl' : 'ltr';
+    $('pulseNote').textContent = t.moodNote;
+    $('moods').innerHTML = '';
+    SIZES.forEach((sz, k) => {
+      const b = document.createElement('button'); b.setAttribute('aria-label', (k + 1) + ' / 5');
+      b.innerHTML = '<i style="width:' + sz + 'px;height:' + sz + 'px"></i>';
+      b.onclick = async () => {
+        $('moods').innerHTML = '<span style="font-size:20px">✓</span>'; $('pulseNote').textContent = '';
+        const p = TEAM[0];
+        (p.pulses = p.pulses || []).push(k + 1);
+        if (k + 1 <= 2 && (p.status === 'stable' || p.status === 'wait')) p.status = 'watch';
+        renderDoctor('camille');
+        await wait(900); closePulse();
+      };
+      $('moods').appendChild(b);
+    });
+    $('veil').classList.add('on'); $('pulse').classList.add('on');
+  }
+  $('veil').onclick = closePulse;
+  $('taskBtn').onclick = taskDone;
+  addEventListener('keydown', e => { if ((e.key === 't' || e.key === 'T') && !resolveAnswer) taskDone(); });
+
+  /* ───────── thème : simple ou océan (#simple dans l'adresse) ───────── */
+  const setTheme = name => {
+    document.body.classList.toggle('ocean', name === 'ocean'); store.set('horizon.theme', name);
+    document.querySelectorAll('#theme button').forEach(b => b.classList.toggle('on', b.dataset.t === name));
+  };
+  document.querySelectorAll('#theme button').forEach(b => b.onclick = () => setTheme(b.dataset.t));
+  setTheme(location.hash === '#ocean' ? 'ocean' : 'plain');          // simple par défaut ; #ocean dans l'adresse pour l'autre thème
+
+  /* ───────── cadre ───────── */
+  function fit() {
+    const w = $('wrap');
+    if (innerWidth <= 480) { w.style.transform = ''; return; }
+    w.style.transform = 'scale(' + Math.min(1, (innerHeight - 30) / 910, (innerWidth - 30) / 880).toFixed(3) + ')';
+  }
+  function tick() { const d = new Date(); const v = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); document.querySelectorAll('.clock').forEach(c => c.textContent = v); }
+  addEventListener('resize', fit); fit(); tick(); setInterval(tick, 20000);
+  dots.innerHTML = '<i></i>'.repeat(NQ);
+  renderManager(); renderDoctor();
+  document.documentElement.lang = lang;
+  wait(400).then(home);
+})();
+</script>
+</body>
+</html>

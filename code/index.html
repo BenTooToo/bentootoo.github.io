@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horizon — code source</title>
+<style>
+  :root { --night: #071312; --cream: #F4EEE3; --mist: #a9bcb6; --coral: #F08A73; --gold: #F2B54A; --line: rgba(244,238,227,.16); --glass: rgba(10,26,25,.6); }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: radial-gradient(120% 90% at 20% 0%, #12332f 0%, var(--night) 60%); color: var(--cream);
+    font-family: Inter, "Segoe UI", system-ui, sans-serif; line-height: 1.5; }
+  main { max-width: 860px; margin: 0 auto; padding: 72px 24px 96px; }
+  h1 { margin: 0; font-size: clamp(40px, 7vw, 64px); letter-spacing: -.035em; line-height: 1.05; }
+  h1 span { background: linear-gradient(100deg, var(--gold), var(--coral) 70%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { margin: 18px 0 0; font-size: 20px; color: var(--mist); max-width: 40em; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .btn { display: inline-block; padding: 14px 22px; border-radius: 99px; border: 1px solid var(--line); color: var(--cream); text-decoration: none; font-weight: 600; }
+  .btn.main { background: linear-gradient(100deg, var(--gold), var(--coral)); color: var(--night); border-color: transparent; }
+  .btn:hover { filter: brightness(1.1); }
+  h2 { margin: 56px 0 14px; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  ul.files { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 20px; background: var(--glass); overflow: hidden; }
+  ul.files li { display: grid; grid-template-columns: 170px 1fr auto; gap: 18px; align-items: center; padding: 16px 22px; border-top: 1px solid var(--line); }
+  ul.files li:first-child { border-top: 0; }
+  ul.files code { font-family: "JetBrains Mono", Consolas, monospace; font-size: 16px; color: var(--cream); }
+  ul.files span { color: var(--mist); font-size: 16px; }
+  ul.files a { color: var(--gold); text-decoration: none; font-weight: 600; white-space: nowrap; }
+  ul.files a:hover { text-decoration: underline; }
+  p.note { color: var(--mist); font-size: 16px; margin: 14px 0 0; }
+  @media (max-width: 620px) { ul.files li { grid-template-columns: 1fr auto; } ul.files span { grid-column: 1 / -1; grid-row: 2; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Horizon, <span>le code source</span>.</h1>
+  <p class="lead">Service de prévention collective de la santé mentale au travail, pour les PME. Projet réalisé pour Vibe Coding Arena II.</p>
+  <div class="cta">
+    <a class="btn main" href="horizon-source.zip" download>Télécharger tout le code (.zip, 3,3 Mo)</a>
+    <a class="btn" href="../demo/">Voir la démo</a>
+    <a class="btn" href="../pitch/">Voir le pitch</a>
+  </div>
+
+  <h2>Fichiers</h2>
+  <ul class="files">
+    <li><code>index.html</code><span>Prototype (source). Deux téléphones : Salarié et Manager.</span><a href="index.html.txt">Lire le code</a></li>
+    <li><code>demo.html</code><span>Le même prototype, en version accélérée pour la démo.</span><a href="demo.html.txt">Lire le code</a></li>
+    <li><code>jeux.html</code><span>Les mini-jeux, isolés.</span><a href="jeux.html.txt">Lire le code</a></li>
+    <li><code>pitch.html</code><span>La présentation, avec la démo intégrée (4,3 Mo).</span><a href="../pitch/">Ouvrir</a></li>
+    <li><code>README.md</code><span>Présentation du projet et mode d'emploi.</span><a href="README.txt">Lire</a></li>
+  </ul>
+  <p class="note">Aucune installation, aucun build : chaque fichier est une page HTML autonome (HTML, CSS et JavaScript dans le même fichier). Il suffit de l'ouvrir dans un navigateur.</p>
+
+  <h2>Équipe</h2>
+  <p class="note" style="color: var(--cream); font-size: 18px;">Ilyes Gharbi · Beisong Lyu · Badr Bourhim · Mano Brahi</p>
+</main>
+</body>
+</html>
