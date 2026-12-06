@@ -194,8 +194,8 @@ body.on-demo #timer { padding: 2px 10px; background: rgba(8,16,24,.75); }
 .ask { margin-top: 36px; font-size: 64px; }
 .keys { display: flex; gap: 16px; margin-top: 46px; flex-wrap: wrap; }
 .keys span { padding: 14px 26px; border-radius: 99px; background: var(--glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--line); font-family: var(--f-display); font-weight: 600; font-size: 28px; letter-spacing: -.01em; }
-.refs { list-style: none; margin: 0; padding: 0; font-size: 30px; line-height: 1.5; color: var(--mist); }
-.refs li { margin: 0 0 22px; }
+.refs { list-style: none; margin: 0; padding: 0; font-size: 26px; line-height: 1.4; color: var(--mist); }
+.refs li { margin: 0 0 16px; }
 .src { position: absolute; left: 120px; right: 120px; bottom: 54px; font-family: var(--f-mono); font-size: 13px; letter-spacing: .03em; color: var(--mist); opacity: .85; }
 
 /* ───────── 3 · solution ───────── */
@@ -228,6 +228,13 @@ body.on-demo #timer { padding: 2px 10px; background: rgba(8,16,24,.75); }
 body.handing .intro .say { opacity: 0; }
 body.handing .intro .phone { transition: transform .95s cubic-bezier(.65,0,.2,1); }
 /* présentation : « prévention » se tape au centre, attend, puis rejoint sa place dans la phrase */
+.intro .say .eyebrow { margin-bottom: 16px; }
+.intro .say h2.fail-t { font-size: 46px; line-height: 1.08; }
+.fails { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 34px; }
+.card.fail { display: flex; flex-direction: column; padding: 22px 24px 20px; border-radius: 22px; }
+.card.fail h3 { font-size: 17px; font-weight: 700; letter-spacing: 0; color: var(--coral); }
+.card.fail p { margin-top: 8px; font-size: 21px; line-height: 1.3; color: var(--cream); }
+.card.fail small { display: block; margin-top: auto; padding-top: 12px; font-size: 13.5px; line-height: 1.35; color: var(--mist); }
 .intro .phone { transition: opacity .6s ease; }
 .intro.pre .say, .intro.pre .phone { opacity: 0; transition: none; }
 #kwfly { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
@@ -291,8 +298,14 @@ body.handing .intro .phone { transition: transform .95s cubic-bezier(.65,0,.2,1)
   <!-- 1b · présentation -->
   <section class="slide intro" data-chapter="">
     <div class="say">
-      <h2>Horizon est le service par abonnement qui assure la <span class="grad kw">prévention</span> et l'intervention en santé mentale de manière <span class="grad kw">collective</span>, sans que l'employeur voie une seule réponse.</h2>
-      <div class="keys"><span>Confidentialité</span><span>Précision</span><span>Suivi</span></div>
+      <p class="eyebrow">Ce qui échoue aujourd'hui</p>
+      <h2 class="fail-t">L'individuel, l'appli ou le questionnaire seuls <span class="grad">ne suffisent pas</span>.</h2>
+      <div class="fails">
+        <div class="card fail"><h3>Bien-être individuel</h3><p>Méditation, résilience, applis : aucun bénéfice mesurable chez 46 336 salariés.</p><small>Fleming, Industrial Relations Journal 2024 (étude transversale)</small></div>
+        <div class="card fail"><h3>Appli numérique seule</h3><p>Effet faible sur la dépression et le stress (g ≈ 0,26), meilleur quand un humain accompagne.</p><small>Stratton et al., JMIR 2022 (75 essais) ; Carolan et al., JMIR 2017 (21 essais)</small></div>
+        <div class="card fail"><h3>Dépistage seul</h3><p>Dépister sans faciliter l'accès au soin n'améliore pas la santé mentale des salariés.</p><small>Strudwick et al., Occup Environ Med 2023 (méta-analyse)</small></div>
+        <div class="card fail"><h3>Questionnaire seul</h3><p>Au Japon, le questionnaire de stress n'agit que s'il est suivi d'actions sur le travail.</p><small>Imamura et al., J Occup Health 2018 (2 492 salariés)</small></div>
+      </div>
     </div>
     <div class="phone" role="img" aria-label="Écran d'accueil de l'application Horizon">
       <div class="screen">
@@ -351,6 +364,10 @@ body.handing .intro .phone { transition: transform .95s cubic-bezier(.65,0,.2,1)
     <ul class="refs">
       <li>Santé publique France, <i>Baromètre de Santé publique France 2024</i> — publié le 12 novembre 2025.</li>
       <li>OMS, <i>Guidelines on mental health at work</i>, 2022.</li>
+      <li>Fleming W., <i>Industrial Relations Journal</i>, 2024.</li>
+      <li>Stratton E. et al., <i>JMIR</i>, 2022 · Carolan S. et al., <i>JMIR</i>, 2017.</li>
+      <li>Strudwick J. et al., <i>Occupational &amp; Environmental Medicine</i>, 2023.</li>
+      <li>Imamura K. et al., <i>Journal of Occupational Health</i>, 2018.</li>
     </ul>
   </section>
 
