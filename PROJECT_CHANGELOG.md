@@ -7,6 +7,22 @@
 - 个人主页本身的功能、结构或重要视觉更新仍记录在 `devlog.js`。
 - 本文件不在网站导航或页面中提供入口。
 
+## 2026-12-06
+
+### Horizon — pitch / Horizon — pitch / Horizon — pitch
+
+**用户决定 / User decisions / Décisions utilisateur**
+
+- 将 Horizon 的 pitch 演示文稿放到个人主页的子链接 `/pitch/` 下。
+- Host the Horizon pitch deck under the `/pitch/` sub-link of the personal website.
+- Héberger la présentation du pitch Horizon sous le sous-lien `/pitch/` du site personnel.
+
+**AI 实现 / AI implementation / Réalisation IA**
+
+- 新增 `pitch/index.html`（单文件演示文稿，内嵌演示与封面视频，可通过 `/pitch/` 访问），并加上 `noindex`；不加入项目库与导航，不递增网站版本号，不新增公开开发日志。
+- Added `pitch/index.html` (single-file deck with the demo and cover video embedded, served at `/pitch/`), marked `noindex`; not added to the project library or navigation, no site version increment and no public log entry.
+- Ajout de `pitch/index.html` (présentation en un seul fichier, démo et vidéo de couverture intégrées, accessible à `/pitch/`), marquée `noindex` ; ni ajout à la bibliothèque de projets ou à la navigation, ni nouveau numéro de version, ni entrée publique.
+
 ## 2026-12-02
 
 ### 思索之屋 / House of Reflection / Maison de réflexion
