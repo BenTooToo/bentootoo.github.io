@@ -9,7 +9,7 @@ const devlogContent = {
         date: "2026-12-13",
         version: "v0.5.6",
         done: [
-          "新增[图书馆](library.html)页面并加入全站目录栏：一间平涂描边风格的温暖书房，有雕花木书架、石砌火炉、彩绘地毯、窗外夜景和蜡烛，摆着读过和想读的书；鼠标移到书上书会抽出发亮，单击在右上角弹出小卡片，长按可以把书拖到书架别的位置；可以从火柴盒里拿一根火柴，在盒子侧面划燃，再点亮蜡烛。支持中文、英文和法文。"
+          "新增[图书馆](library.html)页面并加入全站目录栏：一间平涂描边风格的温暖书房，有雕花木书架、石砌火炉、彩绘地毯、窗外夜景和蜡烛，摆着读过和想读的书；鼠标移到书上会轻轻发亮，单击在右上角弹出简洁的小卡片，卡片左下角的种类小方块点开有一行说明；书和小摆件都能直接拖到书架别的位置；可以从火柴盒里拿一根火柴，在盒子侧面划燃，再点亮蜡烛。支持中文、英文和法文。"
         ]
       },
       {
@@ -207,7 +207,7 @@ const devlogContent = {
         date: "2026-12-13",
         version: "v0.5.6",
         done: [
-          "Added a [Library](library.html) page to the site navigation: a cosy reading room drawn in flat colours with ink outlines, with a carved wooden bookcase, a stone fireplace, a painted rug, a night window and candles, holding the books I have read and want to read; books slide out and light up on hover, a click opens a small card in the top right corner, and a long press lets you drag a book to another spot on the shelves; you can take a match, strike it on the side of the box and light the candles. Available in Chinese, English and French."
+          "Added a [Library](library.html) page to the site navigation: a cosy reading room drawn in flat colours with ink outlines, with a carved wooden bookcase, a stone fireplace, a painted rug, a night window and candles, holding the books I have read and want to read; books glow softly on hover, a click opens a small, simple card in the top right corner whose category boxes each reveal one line, and books and ornaments can be dragged to other spots on the shelves; you can take a match, strike it on the side of the box and light the candles. Available in Chinese, English and French."
         ]
       },
       {
@@ -405,7 +405,7 @@ const devlogContent = {
         date: "2026-12-13",
         version: "v0.5.6",
         done: [
-          "Ajout d’une page [Bibliothèque](library.html) dans la navigation du site : un salon de lecture chaleureux en aplats cernés d’encre, avec une bibliothèque en bois sculpté, une cheminée en pierre, un tapis peint, une fenêtre de nuit et des bougies, garni des livres lus et à lire ; au survol un livre sort et s’illumine, un clic ouvre une petite fiche en haut à droite, et un appui long permet de le déplacer sur les étagères ; on peut prendre une allumette, la frotter sur le côté de la boîte et allumer les bougies. En chinois, anglais et français."
+          "Ajout d’une page [Bibliothèque](library.html) dans la navigation du site : un salon de lecture chaleureux en aplats cernés d’encre, avec une bibliothèque en bois sculpté, une cheminée en pierre, un tapis peint, une fenêtre de nuit et des bougies, garni des livres lus et à lire ; au survol un livre s’éclaire doucement, un clic ouvre une petite fiche épurée en haut à droite dont les cases de catégorie révèlent chacune une ligne, et livres et bibelots se déplacent d’un glisser sur les étagères ; on peut prendre une allumette, la frotter sur le côté de la boîte et allumer les bougies. En chinois, anglais et français."
         ]
       },
       {

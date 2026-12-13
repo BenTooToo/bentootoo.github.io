@@ -78,6 +78,29 @@
 - `library/books.js` now lists 19 books (11 read, 8 to read) with only title, author and a one-line summary, no reviews and no download links.
 - `library/books.js` contient 19 livres (11 lus, 8 à lire) avec seulement titre, auteur et résumé en une phrase, sans critiques ni liens de téléchargement.
 
+### 图书馆第四版 / Library, fourth pass / Bibliothèque, quatrième version
+
+**用户决定 / User decisions / Décisions utilisateur**
+
+- 语言切换只放在网站右上角，不放进书卡；书和小摆件都直接拖动，不用长按；鼠标移到书上不移动书，只要小小的高光。
+- The language switch belongs in the top right of the site, not in the book card; books and ornaments drag directly, no long press; hovering a book does not move it, a small highlight is enough.
+- Le choix de langue reste en haut à droite du site, pas dans la fiche ; livres et bibelots se déplacent directement, sans appui long ; au survol un livre ne bouge pas, un léger reflet suffit.
+- 书卡极简：去掉“一句话简介”“作者”字样和书的图样，简介作为标题下的副标题；左下角放几个种类小方块，点一下显示一行很小的说明（思路同《密教模拟器》）；原书不是中文时，用淡色斜体写出原文标题。
+- A minimal card: drop the “In one line” and “by” labels and the book picture, with the summary as a subtitle under the title; a few small category boxes in the bottom left, each showing one tiny line when clicked (in the spirit of Cultist Simulator); for books not written in Chinese, the original title in faint italics.
+- Une fiche minimale : sans les mentions « En une phrase » et « de » ni l’image du livre, le résumé en sous-titre sous le titre ; quelques petites cases de catégorie en bas à gauche, chacune affichant une courte ligne au clic (dans l’esprit de Cultist Simulator) ; pour les livres non écrits en chinois, le titre original en italique pâle.
+- 以后直接修改本地 `D:\Projets\open-library`。
+- From now on, edit the local copy `D:\Projets\open-library` directly.
+- Désormais, modifier directement la copie locale `D:\Projets\open-library`.
+
+**AI 实现 / AI implementation / Réalisation IA**
+
+- 书卡改为标题、原文标题、简介副标题、作者和种类方块；`books.js` 增加 `original`、`tags` 字段和 `LIBRARY_TAGS`（读过/想读与 18 个种类，三语名称和一行说明）。
+- The card now shows title, original title, summary subtitle, author and category boxes; `books.js` gains `original`, `tags` and `LIBRARY_TAGS` (read / to read plus 18 categories, with names and one-line notes in three languages).
+- La fiche affiche titre, titre original, résumé en sous-titre, auteur et cases de catégorie ; `books.js` reçoit `original`, `tags` et `LIBRARY_TAGS` (lu / à lire et 18 catégories, avec noms et notes d’une ligne en trois langues).
+- 书架格子统一保存书和摆件的顺序，按下后移动超过 6 像素即开始拖动，不动松手才打开书卡；悬停只加淡淡的自发光；独立仓库的页面在顶栏右侧加语言切换。
+- Shelf cells now store the order of books and ornaments together; a drag starts once the pointer moves 6 px, and releasing without moving opens the card; hover only adds a faint glow; the standalone repo page gets a language switch on the right of its top bar.
+- Les cases gardent ensemble l’ordre des livres et des bibelots ; le déplacement commence après 6 px, relâcher sans bouger ouvre la fiche ; le survol ajoute seulement une lueur légère ; la page du dépôt autonome reçoit un choix de langue à droite de sa barre.
+
 ## 2026-12-06
 
 ### Horizon — pitch / Horizon — pitch / Horizon — pitch
