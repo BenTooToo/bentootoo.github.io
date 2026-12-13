@@ -52,6 +52,32 @@
 - Updated the same-day v0.5.6 log entry instead of adding a version.
 - Mise à jour de l’entrée v0.5.6 du même jour, sans nouveau numéro de version.
 
+### 图书馆第三版 / Library, third pass / Bibliothèque, troisième version
+
+**用户决定 / User decisions / Décisions utilisateur**
+
+- 模型要简约但细致：三渲二的平涂风格，氛围参考 Book of Hours，文艺复兴与美食温馨小屋的融合；地毯和火也要好看。
+- Models should be simple but detailed: a flat, cel-shaded look with a Book of Hours mood, mixing the Renaissance with a cosy food-filled cottage; the rug and the fire should look good too.
+- Des modèles simples mais soignés : rendu en aplats façon cel shading, ambiance inspirée de Book of Hours, entre Renaissance et chaumière gourmande ; le tapis et le feu doivent être beaux aussi.
+- 长按拖动书，单击才打开书籍介绍；介绍是右上角的小弹窗，不挡视线。
+- Long-press drags a book, a plain click opens its card; the card is a small popup in the top right corner that does not block the view.
+- Un appui long déplace un livre, un simple clic ouvre sa fiche ; la fiche est une petite fenêtre en haut à droite qui ne gêne pas la vue.
+- 书架上放 Drive 读书资料里提到的书，不放书单和书评原文；资源下载暂时不放。
+- The shelf holds the books mentioned in the Drive reading notes, without copying the reading lists or review texts; no resource downloads for now.
+- L’étagère contient les livres cités dans les notes de lecture du Drive, sans reprendre les listes ni les critiques ; pas de ressources à télécharger pour l’instant.
+
+**AI 实现 / AI implementation / Réalisation IA**
+
+- `library/library.js` 改用 MeshToonMaterial 三阶色调加背面描边；书有书板、书页、圆书脊、竹节和烫金书名，想读的书夹一张纸条；书架加上带凹槽的壁柱、齿饰檐口、弧形山花和圆花饰；新增拱形夜景窗、石砌壁炉（蛋箭饰、柴架、铜锅、木柴）、拱形小画、分层平涂火焰、彩绘边框地毯，以及面包、奶酪、梨、果酱罐、苹果碗、沙漏等摆件。
+- `library/library.js` now uses MeshToonMaterial with three tones plus back-face outlines; books have boards, page blocks, rounded spines, raised bands and gilt titles, and books still to read carry a paper slip; the bookcase gained fluted pilasters, a dentil cornice, an arched pediment and a rosette; added an arched night window, a stone fireplace (egg-and-dart, andirons, copper pot, firewood), a small arched painting, layered flat flames, a rug with a painted border, and props such as bread, cheese, pears, jars of preserves, an apple bowl and an hourglass.
+- `library/library.js` passe à MeshToonMaterial en trois tons avec contours par faces arrière ; les livres ont plats, bloc de pages, dos arrondi, nerfs et titre doré, et les livres à lire portent un marque-page ; la bibliothèque reçoit pilastres cannelés, corniche à denticules, fronton cintré et rosace ; ajout d’une fenêtre cintrée de nuit, d’une cheminée en pierre (oves, chenets, marmite en cuivre, bûches), d’un petit tableau cintré, de flammes en aplats superposés, d’un tapis à bordure peinte et d’objets : pain, fromage, poires, pots de confiture, coupe de pommes, sablier.
+- 单击书打开右上角小卡片（手机上在底部），长按约 0.3 秒拖动，摆放只保存在访客自己的浏览器里，书单旁有“恢复原来的摆放”；书单按“读过 / 想读”分组，卡片显示状态，空的栏目自动隐藏。
+- A click opens a small card in the top right (at the bottom on phones); a long press of about 0.3 s starts a drag, the arrangement is saved only in the visitor's own browser, and a “Put the shelf back in order” button sits by the list; the list is grouped into read / to read, the card shows the status and hides empty sections.
+- Un clic ouvre une petite fiche en haut à droite (en bas sur mobile) ; un appui long d’environ 0,3 s lance le déplacement, la disposition n’est gardée que dans le navigateur du visiteur, avec un bouton « Remettre l’étagère en ordre » ; la liste est groupée en lus / à lire, la fiche indique le statut et masque les rubriques vides.
+- `library/books.js` 换成 19 本书（11 本读过、8 本想读），只有书名、作者和一句话简介，没有书评和下载链接。
+- `library/books.js` now lists 19 books (11 read, 8 to read) with only title, author and a one-line summary, no reviews and no download links.
+- `library/books.js` contient 19 livres (11 lus, 8 à lire) avec seulement titre, auteur et résumé en une phrase, sans critiques ni liens de téléchargement.
+
 ## 2026-12-06
 
 ### Horizon — pitch / Horizon — pitch / Horizon — pitch

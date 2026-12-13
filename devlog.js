@@ -9,7 +9,7 @@ const devlogContent = {
         date: "2026-12-13",
         version: "v0.5.6",
         done: [
-          "新增[图书馆](library.html)页面并加入全站目录栏：一间低多边形的温暖书房，有多层木书架、火炉、木地板和蜡烛；鼠标移到书上书会抽出发亮，点击后展开书名、作者、一句话简介、本2兔写道、详细评价与资源下载；可以从火柴盒里拿一根火柴，在盒子侧面划燃，再点亮蜡烛。支持中文、英文和法文。"
+          "新增[图书馆](library.html)页面并加入全站目录栏：一间平涂描边风格的温暖书房，有雕花木书架、石砌火炉、彩绘地毯、窗外夜景和蜡烛，摆着读过和想读的书；鼠标移到书上书会抽出发亮，单击在右上角弹出小卡片，长按可以把书拖到书架别的位置；可以从火柴盒里拿一根火柴，在盒子侧面划燃，再点亮蜡烛。支持中文、英文和法文。"
         ]
       },
       {
@@ -207,7 +207,7 @@ const devlogContent = {
         date: "2026-12-13",
         version: "v0.5.6",
         done: [
-          "Added a [Library](library.html) page to the site navigation: a cosy low-poly reading room with a tall wooden bookcase, a fireplace, wooden floor and candles; books slide out and light up on hover and open to show the title, author, one-line summary, notes and full review by 本2兔, and resources; you can take a match, strike it on the side of the box and light the candles. Available in Chinese, English and French."
+          "Added a [Library](library.html) page to the site navigation: a cosy reading room drawn in flat colours with ink outlines, with a carved wooden bookcase, a stone fireplace, a painted rug, a night window and candles, holding the books I have read and want to read; books slide out and light up on hover, a click opens a small card in the top right corner, and a long press lets you drag a book to another spot on the shelves; you can take a match, strike it on the side of the box and light the candles. Available in Chinese, English and French."
         ]
       },
       {
@@ -405,7 +405,7 @@ const devlogContent = {
         date: "2026-12-13",
         version: "v0.5.6",
         done: [
-          "Ajout d’une page [Bibliothèque](library.html) dans la navigation du site : un salon de lecture chaleureux en low poly, avec une grande bibliothèque en bois, une cheminée, un parquet et des bougies ; les livres sortent et s’illuminent au survol et s’ouvrent sur le titre, l’auteur, un résumé en une phrase, le mot et la critique détaillée de 本2兔, ainsi que les ressources ; on peut prendre une allumette, la frotter sur le côté de la boîte et allumer les bougies. En chinois, anglais et français."
+          "Ajout d’une page [Bibliothèque](library.html) dans la navigation du site : un salon de lecture chaleureux en aplats cernés d’encre, avec une bibliothèque en bois sculpté, une cheminée en pierre, un tapis peint, une fenêtre de nuit et des bougies, garni des livres lus et à lire ; au survol un livre sort et s’illumine, un clic ouvre une petite fiche en haut à droite, et un appui long permet de le déplacer sur les étagères ; on peut prendre une allumette, la frotter sur le côté de la boîte et allumer les bougies. En chinois, anglais et français."
         ]
       },
       {
