@@ -32,6 +32,26 @@
 - Logged v0.5.6 in `devlog.js` and added `library.html` to `sitemap.xml`.
 - Version v0.5.6 consignée dans `devlog.js` et `library.html` ajoutée à `sitemap.xml`.
 
+### 图书馆改版 / Library redesign / Refonte de la bibliothèque
+
+**用户决定 / User decisions / Décisions utilisateur**
+
+- 不要赛博风格。改成平面感、风格化、看着舒服的传统木质多层书架，旁边有火炉、木地板和几根蜡烛；可以拿起火柴，在火柴盒侧面划燃，再点亮蜡烛；3D 画风接近游戏《便当当》（Bentoto）。
+- No cyberpunk look. Make it a flat-feeling, stylised, comfortable traditional wooden bookcase with several shelves, a fireplace, wooden floor and candles; you can pick up a match, strike it on the side of the matchbox and light the candles; the 3D style should be close to the game Bentoto.
+- Pas de style cyberpunk. Une bibliothèque traditionnelle en bois à plusieurs étagères, stylisée et agréable, avec une cheminée, un parquet et des bougies ; on peut prendre une allumette, la frotter sur la boîte et allumer les bougies ; un style 3D proche du jeu Bentoto.
+- 本地开发放在 `D:\Projets` 下单独的子目录，不放在主页文件夹里。
+- Local development lives in its own subfolder under `D:\Projets`, not in the homepage folder.
+- Le développement local se fait dans un sous-dossier séparé de `D:\Projets`, pas dans le dossier du site.
+
+**AI 实现 / AI implementation / Réalisation IA**
+
+- 用 three.js r158（本地 `library/vendor/three.min.js`）重写 `library/library.js`：固定视角的低多边形书房，平涂暖色材质，配色取自 Bentoto 截图；书按 `books.js` 顺序摆进书架格子，其余格子放盆栽、花瓶、地球仪等摆件；悬停抽出并发亮，点击打开详情；火柴划燃后可点亮 6 根蜡烛，约 16 秒燃尽；页面下方增加书单按钮，方便手机和键盘使用。
+- Rewrote `library/library.js` with three.js r158 (vendored as `library/vendor/three.min.js`): a fixed-view low-poly reading room with flat warm materials and colours taken from the Bentoto screenshots; books fill the bookcase cells in `books.js` order, the other cells hold plants, vases and a globe; hover slides a book out and lights it, click opens the details; a struck match can light 6 candles and burns out after about 16 seconds; a reading list of buttons sits under the room for phones and keyboards.
+- Réécriture de `library/library.js` avec three.js r158 (copié dans `library/vendor/three.min.js`) : un salon low poly à vue fixe, matières chaudes en aplat et couleurs tirées des captures de Bentoto ; les livres remplissent les cases dans l’ordre de `books.js`, les autres cases accueillent plantes, vases et globe ; au survol un livre sort et s’éclaire, un clic ouvre les détails ; une allumette frottée allume 6 bougies et s’éteint après environ 16 secondes ; une liste de lecture en boutons sous la pièce sert sur mobile et au clavier.
+- 同日更新 v0.5.6 开发日志的描述，不新增版本号。
+- Updated the same-day v0.5.6 log entry instead of adding a version.
+- Mise à jour de l’entrée v0.5.6 du même jour, sans nouveau numéro de version.
+
 ## 2026-12-06
 
 ### Horizon — pitch / Horizon — pitch / Horizon — pitch
