@@ -1,0 +1,107 @@
+/* 赛博图书馆 · scoped to #library so site themes keep only the header */
+body.library-page,
+body.library-page.site-themed[data-home-theme]{
+  margin:0;min-height:100vh;color:#e9f7ff;color-scheme:dark;overflow-x:clip;
+  font:16px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei","Chakra Petch",system-ui,sans-serif;
+  background:
+    radial-gradient(1200px 500px at 80% -10%,#ff2a6d33,transparent 60%),
+    radial-gradient(900px 500px at 0% 20%,#00f0ff22,transparent 60%),
+    linear-gradient(#07060f,#0b0820) fixed;
+}
+body.library-page::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:repeating-linear-gradient(#ffffff06 0 1px,transparent 1px 3px)}
+
+#library{
+  --panel:#0f0c22;--ink:#e9f7ff;--dim:#8b93b8;--cy:#00f0ff;--mg:#ff2a6d;--yl:#f5e400;
+  --row:300px;--ledge:16px;
+  position:relative;z-index:1;max-width:1240px;margin:0 auto;
+  padding:calc(var(--header-height,96px) + 32px) 20px 60px;color:var(--ink)}
+#library *{box-sizing:border-box;min-width:0}
+#library button{font:inherit;color:inherit;cursor:pointer}
+#library :focus-visible{outline:2px solid var(--yl);outline-offset:3px}
+
+#library .hero{padding:24px 0 28px}
+#library h1{font:700 clamp(36px,7vw,64px)/1.05 "Chakra Petch","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;margin:0;letter-spacing:0;
+  color:#fff;-webkit-text-fill-color:#fff;background:none;
+  text-shadow:0 0 6px var(--cy),0 0 24px #00f0ff88,3px 0 0 var(--mg)}
+#library .sub{font-size:17px;margin:12px 0 4px;max-width:60ch}
+#library .meta{color:var(--dim);margin:0;font-family:"Chakra Petch","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+
+#library .case{position:relative;padding:28px 22px 6px;background:var(--panel);
+  border:1px solid #00f0ff44;box-shadow:0 0 0 1px #000,0 0 40px #00f0ff22 inset,0 20px 60px #000a}
+#library .sign{position:absolute;top:-16px;right:24px;padding:2px 12px;background:#07060f;
+  font:700 18px "Chakra Petch",sans-serif;color:var(--mg);border:1px solid var(--mg);
+  text-shadow:0 0 8px var(--mg);box-shadow:0 0 14px #ff2a6d66;animation:lib-flick 6s infinite}
+#library .sign span{color:var(--yl);text-shadow:0 0 8px var(--yl)}
+#library .shelf{display:flex;flex-wrap:wrap;align-items:flex-end;min-height:var(--row);
+  background:repeating-linear-gradient(to bottom,
+    transparent 0 calc(var(--row) - var(--ledge)),
+    #1d1840 calc(var(--row) - var(--ledge)),
+    #00f0ff calc(var(--row) - var(--ledge) + 2px),
+    #2a2160 calc(var(--row) - var(--ledge) + 3px),
+    #120e2b var(--row))}
+#library .slot{height:var(--row);padding:0 3px var(--ledge);display:flex;align-items:flex-end}
+#library .book{--c:#00f0ff;position:relative;display:flex;align-items:center;justify-content:center;
+  border:0;padding:14px 0;border-radius:3px 3px 1px 1px;
+  background:linear-gradient(90deg,#0006,transparent 18%,#ffffff1a 45%,transparent 60%,#0007),
+    color-mix(in srgb,var(--c) 38%,#0b0820);
+  border-top:3px solid var(--c);
+  box-shadow:inset 0 -18px 0 #0004,inset 0 0 0 1px #ffffff14;
+  transition:transform .25s,box-shadow .25s,filter .25s;transform-origin:bottom center}
+#library .book::before,#library .book::after{content:"";position:absolute;left:6px;right:6px;height:2px;background:var(--c);opacity:.7}
+#library .book::before{top:16px}#library .book::after{bottom:26px}
+#library .book span{writing-mode:vertical-rl;font:700 15px/1.15 "Noto Sans SC","PingFang SC","Microsoft YaHei","Chakra Petch",sans-serif;
+  color:#fff;max-height:calc(100% - 50px);overflow:hidden;text-overflow:ellipsis;letter-spacing:.06em}
+#library .book:hover,#library .book:focus-visible{
+  transform:translateY(-14px);filter:brightness(1.35) saturate(1.2);outline:none;
+  box-shadow:0 0 6px var(--c),0 0 22px var(--c),0 0 60px color-mix(in srgb,var(--c) 60%,transparent),inset 0 0 0 1px #fff6;z-index:2}
+#library .shelf:has(.book:hover) .book:not(:hover){filter:brightness(.6)}
+#library .hint{color:var(--dim);text-align:center;margin:18px 0 0}
+
+#library dialog{width:min(920px,calc(100% - 24px));max-height:calc(100dvh - 32px);padding:0;
+  color:var(--ink);background:#0d0a20;border:1px solid var(--cy);
+  box-shadow:0 0 0 1px #000,0 0 50px #00f0ff55,6px 6px 0 var(--mg)}
+#library dialog::backdrop{background:#03020acc;backdrop-filter:blur(3px)}
+#library dialog[open]{animation:lib-pop .25s ease-out}
+#library .langs{position:absolute;top:8px;right:60px;z-index:1;display:flex;border:1px solid #00f0ff55;background:#0d0a20}
+#library .langs button{background:none;border:0;min-width:44px;min-height:44px;padding:0 8px;
+  font-family:"Chakra Petch",sans-serif;color:var(--dim)}
+#library .langs button[aria-pressed=true]{background:var(--cy);color:#07060f;font-weight:700}
+#library .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:1px solid #ffffff33;
+  background:#0d0a20;font-size:26px;line-height:1;z-index:1}
+#library .x:hover{border-color:var(--mg);color:var(--mg)}
+#library .d-grid{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:28px;padding:68px 32px 32px}
+#library .cover{--c:#00f0ff;aspect-ratio:2/3;align-self:start;position:sticky;top:0;
+  display:flex;flex-direction:column;justify-content:space-between;padding:22px 18px;
+  background:linear-gradient(135deg,#ffffff22,transparent 40%),
+    repeating-linear-gradient(0deg,transparent 0 22px,#ffffff0a 22px 23px),
+    color-mix(in srgb,var(--c) 45%,#0b0820);
+  border-left:8px solid var(--c);box-shadow:0 0 30px color-mix(in srgb,var(--c) 50%,transparent)}
+#library .cover span{font:700 24px/1.2 "Noto Sans SC","PingFang SC","Microsoft YaHei","Chakra Petch",sans-serif;color:#fff}
+#library .cover i{font-style:normal;color:#ffffffcc;font-size:14px}
+#library .d-body h2{font:700 clamp(26px,4vw,38px)/1.1 "Noto Sans SC","PingFang SC","Microsoft YaHei","Chakra Petch",sans-serif;margin:0 0 6px;
+  color:#fff;-webkit-text-fill-color:#fff;letter-spacing:0}
+#library .by{margin:0 0 18px;color:var(--dim)}#library .by b{color:var(--ink)}
+#library .d-body h3{font:700 13px/1 "Chakra Petch","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--cy);-webkit-text-fill-color:var(--cy);
+  letter-spacing:0;margin:22px 0 8px;padding-bottom:6px;border-bottom:1px solid #00f0ff33}
+#library .summary{font-size:17px;margin:0}
+#library blockquote{margin:0;padding:12px 16px;border-left:3px solid var(--mg);background:#ff2a6d14;font-size:17px}
+#library .review p{margin:0 0 10px}
+#library .res{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+#library .res a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;text-decoration:none;
+  border:1px solid var(--yl);color:var(--yl);font-weight:700}
+#library .res a:hover{background:var(--yl);color:#07060f;box-shadow:0 0 18px #f5e40088}
+#library .res .none{color:var(--dim)}
+#library .tag{display:inline-block;margin:0 0 10px;padding:2px 10px;font-size:13px;color:#07060f;background:var(--yl)}
+#library .tag:empty{display:none}
+
+@keyframes lib-pop{from{opacity:0;transform:translateY(12px) scale(.98)}}
+@keyframes lib-flick{0%,92%,100%{opacity:1}93%{opacity:.3}94%{opacity:1}96%{opacity:.5}}
+
+@media(max-width:700px){
+  #library{--row:220px;--ledge:12px}
+  #library .book span{font-size:13px}
+  #library .d-grid{grid-template-columns:minmax(0,1fr);padding:64px 18px 22px;gap:18px}
+  #library .cover{position:static;aspect-ratio:auto;min-height:150px;width:min(100%,260px)}
+}
+@media(prefers-reduced-motion:reduce){#library *{animation:none!important;transition:none!important}}

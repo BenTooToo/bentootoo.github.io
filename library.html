@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="本2兔的赛博图书馆：推荐书单、评价与资源。">
+    <meta name="author" content="Bentootoo">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://bentootoo.github.io/library.html">
+    <link rel="icon" type="image/png" href="assets/cow.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Bentootoo">
+    <meta property="og:title" content="Library | Bentootoo">
+    <meta property="og:description" content="Bentootoo's cyber library: recommended books, reviews and resources.">
+    <meta property="og:url" content="https://bentootoo.github.io/library.html">
+    <meta property="og:image" content="https://bentootoo.github.io/assets/bentootoo-social-preview-20261027.png">
+    <meta name="theme-color" content="#07060f">
+    <title>图书馆 | 本2兔</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Noto+Sans+SC:wght@400;700&display=swap">
+    <link rel="stylesheet" href="home-themes.css?v=present-20261015">
+    <link rel="stylesheet" href="site-nav.css?v=2">
+    <link rel="stylesheet" href="devlog.css?v=present-20261015">
+    <link rel="stylesheet" href="be-present-theme.css?v=present-20261015-2">
+    <link rel="stylesheet" href="library/library.css?v=1">
+    <script src="site-navigation.js?v=2" defer></script>
+    <script src="site-themes.js?v=present-20261015" defer></script>
+  </head>
+  <body class="library-page">
+    <header class="site-header">
+      <div class="more-menu">
+        <button class="more-toggle" type="button" aria-expanded="false" aria-controls="moreDropdown" aria-label="More" data-site-nav-aria="more.menuLabel">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div class="more-dropdown" id="moreDropdown">
+          <div class="donate-menu">
+            <button class="donate-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="donateSubmenu" data-site-nav-text="more.donate">捐助我</button>
+            <div class="donate-submenu" id="donateSubmenu" role="menu" aria-label="Support links">
+              <a href="https://onlyfans.com/bentootoo" target="_blank" rel="me noreferrer" role="menuitem">
+                <span>OnlyFans</span>
+                <small data-site-nav-text="donate.onlyfansRegion">（全球）</small>
+              </a>
+              <a href="https://afdian.com/a/bentootoo" target="_blank" rel="me noreferrer" role="menuitem">
+                <span>爱发电</span>
+                <small data-site-nav-text="donate.afdianRegion">（中国）</small>
+              </a>
+            </div>
+          </div>
+          <a href="index.html#blog" data-site-nav-text="more.devlog" data-i18n="more.devlog">开发日志</a>
+        </div>
+      </div>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html#top" data-site-nav-text="nav.home">首页</a>
+        <a href="projects.html" data-site-nav-text="nav.projects">项目</a>
+        <a href="blog.html" data-site-nav-text="nav.blog">思索之屋</a>
+        <a href="library.html" aria-current="page" data-site-nav-text="nav.library">图书馆</a>
+        <a href="contact.html" data-site-nav-text="nav.contact">联系我</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="language-switch" aria-label="Language selector">
+          <button class="lang-button is-active" type="button" data-lang="zh">中</button>
+          <button class="lang-button" type="button" data-lang="en">EN</button>
+          <button class="lang-button" type="button" data-lang="fr">FR</button>
+        </div>
+
+        <div class="home-theme-switch" role="group" aria-label="主页主题" data-site-nav-aria="theme.label">
+          <button class="home-theme-swatch is-active" type="button" data-home-theme-value="refined" aria-pressed="true" aria-label="新版默认" data-site-nav-aria="theme.refined" title="新版默认">
+            <span class="home-theme-color home-theme-color--refined" aria-hidden="true"></span>
+          </button>
+          <button class="home-theme-swatch" type="button" data-home-theme-value="yearbook" aria-pressed="false" aria-label="同窗录主页" data-site-nav-aria="theme.yearbook" title="同窗录主页">
+            <span class="home-theme-color home-theme-color--yearbook" aria-hidden="true"></span>
+          </button>
+          <button class="home-theme-swatch" type="button" data-home-theme-value="pancake" aria-pressed="false" aria-label="煎饼控制" data-site-nav-aria="theme.pancake" title="煎饼控制">
+            <span class="home-theme-color home-theme-color--pancake" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="library">
+      <section class="hero">
+        <h1 id="h-title">赛博图书馆</h1>
+        <p id="h-sub" class="sub"></p>
+        <p id="h-meta" class="meta"></p>
+      </section>
+
+      <section class="case" aria-label="Bookshelf">
+        <div class="sign" aria-hidden="true">LIB//<span>2</span></div>
+        <div class="shelf" id="shelf"></div>
+      </section>
+      <p class="hint" id="hint"></p>
+
+      <dialog id="dlg" aria-labelledby="d-title">
+        <nav class="langs" aria-label="Language">
+          <button type="button" data-lang="zh">中</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="fr">FR</button>
+        </nav>
+        <button class="x" id="d-close" type="button" aria-label="Close">×</button>
+        <div class="d-grid">
+          <div class="cover" id="d-cover"><span id="d-cover-t"></span><i id="d-cover-a"></i></div>
+          <div class="d-body">
+            <p class="tag" id="d-sample"></p>
+            <h2 id="d-title"></h2>
+            <p class="by"><span id="l-author"></span> <b id="d-author"></b></p>
+            <h3 id="l-summary"></h3>
+            <p id="d-summary" class="summary"></p>
+            <h3 id="l-note"></h3>
+            <blockquote id="d-note"></blockquote>
+            <h3 id="l-review"></h3>
+            <div id="d-review" class="review"></div>
+            <h3 id="l-res"></h3>
+            <ul id="d-res" class="res"></ul>
+          </div>
+        </div>
+      </dialog>
+    </main>
+
+    <script src="devlog.js?v=0.5.6-20261213" defer></script>
+    <script src="library/books.js?v=1" defer></script>
+    <script src="library/library.js?v=1" defer></script>
+  </body>
+</html>

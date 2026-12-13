@@ -6,6 +6,13 @@ const devlogContent = {
     closeLabel: "关闭开发日志",
     entries: [
       {
+        date: "2026-12-13",
+        version: "v0.5.6",
+        done: [
+          "新增[图书馆](library.html)页面并加入全站目录栏：赛博风格书架，鼠标悬停时书本发光，点击后展开书名、作者、一句话简介、本2兔写道、详细评价与资源下载，支持中文、英文和法文。"
+        ]
+      },
+      {
         date: "2026-11-03",
         version: "v0.5.5",
         done: [
@@ -197,6 +204,13 @@ const devlogContent = {
     closeLabel: "Close development log",
     entries: [
       {
+        date: "2026-12-13",
+        version: "v0.5.6",
+        done: [
+          "Added a [Library](library.html) page to the site navigation: a cyberpunk bookshelf where books glow on hover and open to show the title, author, one-line summary, notes and full review by 本2兔, and resources, in Chinese, English and French."
+        ]
+      },
+      {
         date: "2026-11-03",
         version: "v0.5.5",
         done: [
@@ -387,6 +401,13 @@ const devlogContent = {
     intro: "Cette intro a été caché",
     closeLabel: "Fermer le journal de développement",
     entries: [
+      {
+        date: "2026-12-13",
+        version: "v0.5.6",
+        done: [
+          "Ajout d’une page [Bibliothèque](library.html) dans la navigation du site : une étagère cyberpunk où les livres s’illuminent au survol et s’ouvrent sur le titre, l’auteur, un résumé en une phrase, le mot et la critique détaillée de 本2兔, ainsi que les ressources, en chinois, anglais et français."
+        ]
+      },
       {
         date: "2026-11-03",
         version: "v0.5.5",
