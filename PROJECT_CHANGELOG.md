@@ -118,6 +118,26 @@
 - Books now stand cover-out, leaning back slightly, with boards, page block and rounded spine; covers carry a double gilt frame, a large auto-wrapped title and the author; the camera moves closer to the bookcase; each cell holds two books and an ornament, and dropping onto a full cell swaps with the item under the pointer.
 - Les livres sont posés couverture visible, légèrement inclinés, avec plats, bloc de pages et dos arrondi ; la couverture porte un double cadre doré, un grand titre renvoyé à la ligne et l’auteur ; la caméra se rapproche de la bibliothèque ; chaque case accueille deux livres et un bibelot, et déposer sur une case pleine échange avec l’objet sous le pointeur.
 
+### 图书馆第五版修正 / Library, fifth pass corrected / Bibliothèque, cinquième version corrigée
+
+**用户决定 / User decisions / Décisions utilisateur**
+
+- 书不要平放或封面朝外，照之前那样竖着插在书架上；“正面角度”指镜头正对书架。
+- Books are not laid flat or cover-out; they stand upright on the shelves as before, and the “front angle” means the camera faces the bookcase head-on.
+- Les livres ne sont ni à plat ni couverture visible ; ils restent debout sur les étagères comme avant, et « l’angle de face » veut dire une caméra face à la bibliothèque.
+- 点种类方块出现的说明是很短暂的额外信息：不放在卡片里，而是灰色小字出现在种类旁边，然后消失。
+- The note shown when a category box is clicked is brief extra information: not inside the card, but a small grey line beside the boxes that then fades away.
+- La note d’une case de catégorie est une information brève : pas dans la fiche, mais une petite ligne grise à côté des cases, qui s’efface ensuite.
+
+**AI 实现 / AI implementation / Réalisation IA**
+
+- 恢复书脊朝外的书，书脊加宽，书名字号加大；较长的中文书名排成两列竖排，较长的西文书名分成两行；镜头正对书架中心；保留全屏和无文字界面，满格时交换位置的拖动也保留。
+- Restored spine-out books with wider spines and larger titles; long Chinese titles set in two vertical columns, long Latin-script titles on two lines; the camera faces the centre of the bookcase; the full-screen, text-free room and swapping on full cells are kept.
+- Retour des livres dos visible, avec des dos plus larges et des titres plus grands ; les longs titres chinois sur deux colonnes verticales, les longs titres latins sur deux lignes ; la caméra fait face au centre de la bibliothèque ; la pièce plein écran sans texte et l’échange sur case pleine sont conservés.
+- 种类说明改为绝对定位的灰色小字，出现在方块一排的右侧，约 2.6 秒后淡出，不占卡片空间。
+- The category note is now an absolutely positioned small grey line to the right of the boxes that fades out after about 2.6 s and takes no room in the card.
+- La note de catégorie devient une petite ligne grise positionnée à droite des cases, qui disparaît après environ 2,6 s sans prendre de place dans la fiche.
+
 ## 2026-12-06
 
 ### Horizon — pitch / Horizon — pitch / Horizon — pitch
