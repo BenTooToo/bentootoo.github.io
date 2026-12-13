@@ -101,6 +101,23 @@
 - Shelf cells now store the order of books and ornaments together; a drag starts once the pointer moves 6 px, and releasing without moving opens the card; hover only adds a faint glow; the standalone repo page gets a language switch on the right of its top bar.
 - Les cases gardent ensemble l’ordre des livres et des bibelots ; le déplacement commence après 6 px, relâcher sans bouger ouvre la fiche ; le survol ajoute seulement une lueur légère ; la page du dépôt autonome reçoit un choix de langue à droite de sa barre.
 
+### 图书馆第五版 / Library, fifth pass / Bibliothèque, cinquième version
+
+**用户决定 / User decisions / Décisions utilisateur**
+
+- 像真的书架一样：进来直接全屏，不显示任何文字或文字框，鼠标放在书上也不显示；书名要清楚地写在书上，书改成正面朝外。
+- Like a real bookshelf: the page opens full screen with no text or text boxes at all, not even on hover; titles must be clearly written on the books themselves, so books face cover-out.
+- Comme une vraie bibliothèque : la page s’ouvre en plein écran sans aucun texte ni encadré, même au survol ; les titres doivent se lire sur les livres eux-mêmes, posés couverture visible.
+
+**AI 实现 / AI implementation / Réalisation IA**
+
+- 书房铺满网站顶栏下方的整屏；标题卡、提示条和悬停标签不再显示（标题只留给读屏软件）；书单移到下方，滚动才看到；独立仓库页面去掉返回链接，只在右上角留半透明的语言切换。
+- The room fills the screen under the site header; the title card, hint bar and hover labels are no longer shown (the heading stays for screen readers only); the reading list sits below and appears only on scroll; the standalone repo page drops its back link and keeps only a semi-transparent language switch in the top right.
+- La pièce remplit l’écran sous l’en-tête du site ; la carte de titre, la bande d’aide et les étiquettes de survol disparaissent (le titre reste pour les lecteurs d’écran) ; la liste de lecture est plus bas, visible au défilement ; la page du dépôt autonome perd son lien de retour et ne garde qu’un choix de langue semi-transparent en haut à droite.
+- 书改为封面朝外、略向后靠：书板、书页、圆书脊，封面有双层烫金边框、自动换行的大号书名和作者；镜头拉近书架；每格摆两本书和一个摆件，拖到满格时与指针下的物件交换位置。
+- Books now stand cover-out, leaning back slightly, with boards, page block and rounded spine; covers carry a double gilt frame, a large auto-wrapped title and the author; the camera moves closer to the bookcase; each cell holds two books and an ornament, and dropping onto a full cell swaps with the item under the pointer.
+- Les livres sont posés couverture visible, légèrement inclinés, avec plats, bloc de pages et dos arrondi ; la couverture porte un double cadre doré, un grand titre renvoyé à la ligne et l’auteur ; la caméra se rapproche de la bibliothèque ; chaque case accueille deux livres et un bibelot, et déposer sur une case pleine échange avec l’objet sous le pointeur.
+
 ## 2026-12-06
 
 ### Horizon — pitch / Horizon — pitch / Horizon — pitch
