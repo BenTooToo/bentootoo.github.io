@@ -9,7 +9,7 @@ const devlogContent = {
         date: "2026-12-13",
         version: "v0.5.6",
         done: [
-          "新增[图书馆](library.html)页面并加入全站目录栏：赛博风格书架，鼠标悬停时书本发光，点击后展开书名、作者、一句话简介、本2兔写道、详细评价与资源下载，支持中文、英文和法文。"
+          "新增[图书馆](library.html)页面并加入全站目录栏：一间低多边形的温暖书房，有多层木书架、火炉、木地板和蜡烛；鼠标移到书上书会抽出发亮，点击后展开书名、作者、一句话简介、本2兔写道、详细评价与资源下载；可以从火柴盒里拿一根火柴，在盒子侧面划燃，再点亮蜡烛。支持中文、英文和法文。"
         ]
       },
       {
@@ -207,7 +207,7 @@ const devlogContent = {
         date: "2026-12-13",
         version: "v0.5.6",
         done: [
-          "Added a [Library](library.html) page to the site navigation: a cyberpunk bookshelf where books glow on hover and open to show the title, author, one-line summary, notes and full review by 本2兔, and resources, in Chinese, English and French."
+          "Added a [Library](library.html) page to the site navigation: a cosy low-poly reading room with a tall wooden bookcase, a fireplace, wooden floor and candles; books slide out and light up on hover and open to show the title, author, one-line summary, notes and full review by 本2兔, and resources; you can take a match, strike it on the side of the box and light the candles. Available in Chinese, English and French."
         ]
       },
       {
@@ -405,7 +405,7 @@ const devlogContent = {
         date: "2026-12-13",
         version: "v0.5.6",
         done: [
-          "Ajout d’une page [Bibliothèque](library.html) dans la navigation du site : une étagère cyberpunk où les livres s’illuminent au survol et s’ouvrent sur le titre, l’auteur, un résumé en une phrase, le mot et la critique détaillée de 本2兔, ainsi que les ressources, en chinois, anglais et français."
+          "Ajout d’une page [Bibliothèque](library.html) dans la navigation du site : un salon de lecture chaleureux en low poly, avec une grande bibliothèque en bois, une cheminée, un parquet et des bougies ; les livres sortent et s’illuminent au survol et s’ouvrent sur le titre, l’auteur, un résumé en une phrase, le mot et la critique détaillée de 本2兔, ainsi que les ressources ; on peut prendre une allumette, la frotter sur le côté de la boîte et allumer les bougies. En chinois, anglais et français."
         ]
       },
       {
