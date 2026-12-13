@@ -37,4 +37,10 @@
   <url><loc>https://bentootoo.github.io/project.html?project=be-present</loc><lastmod>2026-10-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://bentootoo.github.io/project.html?project=rewind-rush</loc><lastmod>2026-10-20</lastmod><priority>0.7</priority></url>
   <url><loc>https://bentootoo.github.io/project.html?project=weiwei-homepage</loc><lastmod>2026-10-20</lastmod><priority>0.7</priority></url>
+  <url>
+    <loc>https://bentootoo.github.io/library.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

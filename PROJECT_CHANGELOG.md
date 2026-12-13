@@ -7,6 +7,31 @@
 - 个人主页本身的功能、结构或重要视觉更新仍记录在 `devlog.js`。
 - 本文件不在网站导航或页面中提供入口。
 
+## 2026-12-13
+
+### 图书馆 / Library / Bibliothèque
+
+**用户决定 / User decisions / Décisions utilisateur**
+
+- 在个人主页目录栏中新增“图书馆”，以赛博风格书架展示推荐书单：鼠标悬停时书本高光，点击后显示书名、作者、一句话简介、本2兔写道、本2兔的详细评价与资源下载，提供中英法三个版本。
+- Add a “Library” entry to the homepage navigation: a cyberpunk bookshelf of recommended books that highlight on hover and open to show title, author, one-line summary, 本2兔’s note, full review and resource downloads, in Chinese, English and French.
+- Ajouter une entrée « Bibliothèque » à la navigation : une étagère cyberpunk de livres recommandés, mis en lumière au survol, qui s’ouvrent sur le titre, l’auteur, un résumé en une phrase, le mot de 本2兔, sa critique détaillée et les ressources, en chinois, anglais et français.
+- 图书馆代码另存一份在独立仓库 `BenTooToo/open-library`。
+- Keep a standalone copy of the library code in the `BenTooToo/open-library` repository.
+- Conserver une copie autonome du code dans le dépôt `BenTooToo/open-library`.
+
+**AI 实现 / AI implementation / Réalisation IA**
+
+- 新增 `library.html`、`library/library.css`、`library/library.js`；书籍数据单独放在 `library/books.js`，每本书的文字均有 zh / en / fr 三个版本，目前 6 本为示例条目（`sample: true`），评价为占位文字。
+- Added `library.html`, `library/library.css`, `library/library.js`; book data lives in `library/books.js` with zh / en / fr text for each book; the 6 current books are sample entries (`sample: true`) with placeholder reviews.
+- Ajout de `library.html`, `library/library.css`, `library/library.js` ; les données des livres sont dans `library/books.js`, en zh / en / fr ; les 6 livres actuels sont des exemples (`sample: true`) avec des critiques provisoires.
+- 在所有带目录栏的页面中加入“图书馆”入口，并在 `app.js` 与 `site-navigation.js` 中补充三语标签；图书馆页面沿用全站语言记忆与主题切换，书架区域保持独立的赛博配色。
+- Added the “Library” link to every page with the site navigation and its three-language labels in `app.js` and `site-navigation.js`; the library page shares the site’s saved language and theme switch, while the bookshelf keeps its own cyberpunk palette.
+- Ajout du lien « Bibliothèque » sur toutes les pages dotées de la navigation, avec ses libellés trilingues dans `app.js` et `site-navigation.js` ; la page partage la langue mémorisée et le sélecteur de thème du site, l’étagère garde sa palette cyberpunk.
+- 在 `devlog.js` 中记录 v0.5.6，并将 `library.html` 加入 `sitemap.xml`。
+- Logged v0.5.6 in `devlog.js` and added `library.html` to `sitemap.xml`.
+- Version v0.5.6 consignée dans `devlog.js` et `library.html` ajoutée à `sitemap.xml`.
+
 ## 2026-12-06
 
 ### Horizon — pitch / Horizon — pitch / Horizon — pitch
