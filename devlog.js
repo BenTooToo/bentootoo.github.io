@@ -9,7 +9,7 @@ const devlogContent = {
         date: "2026-12-13",
         version: "v0.5.6",
         done: [
-          "新增[图书馆](library.html)页面并加入全站目录栏：一间铺满整屏、平涂描边风格的温暖书房，有雕花木书架、石砌火炉、彩绘地毯、窗外夜景和蜡烛；读过和想读的书竖着插在架上，书名清楚地印在书脊上；鼠标移到书上会轻轻发亮，单击在右上角弹出简洁的小卡片，点卡片左下角的种类小方块，旁边会闪过一行灰色说明；书和小摆件都能直接拖到书架别的位置；可以从火柴盒里拿一根火柴，在盒子侧面划燃，再点亮蜡烛。支持中文、英文和法文。"
+          "新增[图书馆](library.html)页面并加入全站目录栏：一间铺满整屏、平涂描边风格的温暖书房，有雕花木书架、石砌火炉、彩绘地毯、窗外夜景和蜡烛；读过和想读的书竖着插在架上，书名清楚地印在书脊上；鼠标移到书上会轻轻发亮，单击在右上角弹出简洁的小卡片，点卡片左下角的种类小方块，下面会短暂弹出一个灰色小说明；书和小摆件都能直接拖到书架别的位置；可以从火柴盒里拿一根火柴，在盒子侧面划燃，再点亮蜡烛。支持中文、英文和法文。"
         ]
       },
       {
@@ -207,7 +207,7 @@ const devlogContent = {
         date: "2026-12-13",
         version: "v0.5.6",
         done: [
-          "Added a [Library](library.html) page to the site navigation: a full-screen cosy reading room drawn in flat colours with ink outlines, with a carved wooden bookcase, a stone fireplace, a painted rug, a night window and candles; the books I have read and want to read stand upright with their titles clearly printed on the spines; books glow softly on hover, a click opens a small, simple card in the top right corner where clicking a category box briefly shows a grey line beside it, and books and ornaments can be dragged to other spots on the shelves; you can take a match, strike it on the side of the box and light the candles. Available in Chinese, English and French."
+          "Added a [Library](library.html) page to the site navigation: a full-screen cosy reading room drawn in flat colours with ink outlines, with a carved wooden bookcase, a stone fireplace, a painted rug, a night window and candles; the books I have read and want to read stand upright with their titles clearly printed on the spines; books glow softly on hover, a click opens a small, simple card in the top right corner where clicking a category box briefly pops up a small grey note below it, and books and ornaments can be dragged to other spots on the shelves; you can take a match, strike it on the side of the box and light the candles. Available in Chinese, English and French."
         ]
       },
       {
@@ -405,7 +405,7 @@ const devlogContent = {
         date: "2026-12-13",
         version: "v0.5.6",
         done: [
-          "Ajout d’une page [Bibliothèque](library.html) dans la navigation du site : un salon de lecture chaleureux en plein écran, en aplats cernés d’encre, avec une bibliothèque en bois sculpté, une cheminée en pierre, un tapis peint, une fenêtre de nuit et des bougies ; les livres lus et à lire sont rangés debout, le titre bien lisible sur le dos ; au survol un livre s’éclaire doucement, un clic ouvre une petite fiche épurée en haut à droite où un clic sur une case de catégorie fait passer une ligne grise à côté, et livres et bibelots se déplacent d’un glisser sur les étagères ; on peut prendre une allumette, la frotter sur le côté de la boîte et allumer les bougies. En chinois, anglais et français."
+          "Ajout d’une page [Bibliothèque](library.html) dans la navigation du site : un salon de lecture chaleureux en plein écran, en aplats cernés d’encre, avec une bibliothèque en bois sculpté, une cheminée en pierre, un tapis peint, une fenêtre de nuit et des bougies ; les livres lus et à lire sont rangés debout, le titre bien lisible sur le dos ; au survol un livre s’éclaire doucement, un clic ouvre une petite fiche épurée en haut à droite où un clic sur une case de catégorie fait brièvement apparaître une petite bulle grise en dessous, et livres et bibelots se déplacent d’un glisser sur les étagères ; on peut prendre une allumette, la frotter sur le côté de la boîte et allumer les bougies. En chinois, anglais et français."
         ]
       },
       {

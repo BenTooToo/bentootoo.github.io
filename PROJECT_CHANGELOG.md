@@ -138,6 +138,24 @@
 - The category note is now an absolutely positioned small grey line to the right of the boxes that fades out after about 2.6 s and takes no room in the card.
 - La note de catégorie devient une petite ligne grise positionnée à droite des cases, qui disparaît après environ 2,6 s sans prendre de place dans la fiche.
 
+**用户决定（补充） / User decisions (follow-up) / Décisions utilisateur (suite)**
+
+- 不管书多大，书上标题的字号都一样，也不能被拉宽。
+- Whatever the size of the book, its title uses the same type size and must not look stretched.
+- Quelle que soit la taille du livre, le titre garde la même taille de caractères et ne doit pas paraître étiré.
+- 种类说明是点击方块后在方块下方出现的灰色小弹窗。
+- The category note is a small grey popup that appears below the clicked box.
+- La note de catégorie est une petite bulle grise qui apparaît sous la case cliquée.
+
+**AI 实现（补充） / AI implementation (follow-up) / Réalisation IA (suite)**
+
+- 书脊贴图按书脊真实比例生成（每单位 1100 像素），中文书名固定 0.03、西文 0.026 的字高，放不下时分列或分行，仍放不下才用省略号；书脊最窄加到 0.09；《一个美国人在法国的惊险奇遇》略加高以放下完整书名。
+- Spine textures are now built at each spine's real proportions (1100 px per unit) with fixed letter heights of 0.03 for Chinese and 0.026 for Latin titles, splitting into columns or lines when needed and using an ellipsis only as a last resort; the narrowest spine is now 0.09; the book by Sebastian Marx is a little taller so its full title fits.
+- Les textures de dos suivent les proportions réelles de chaque dos (1100 px par unité), avec une hauteur de lettre fixe de 0,03 pour le chinois et 0,026 pour les titres latins, sur plusieurs colonnes ou lignes si besoin et avec points de suspension en dernier recours ; le dos le plus étroit passe à 0,09 ; le livre de Sebastian Marx est un peu plus haut pour que son titre tienne en entier.
+- 种类说明改成方块下方带小箭头的灰色气泡，约 2.6 秒后淡出。
+- The category note is now a grey bubble with a small pointer under the box, fading out after about 2.6 s.
+- La note de catégorie devient une bulle grise avec une petite pointe sous la case, qui s’efface après environ 2,6 s.
+
 ## 2026-12-06
 
 ### Horizon — pitch / Horizon — pitch / Horizon — pitch
