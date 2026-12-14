@@ -9,6 +9,20 @@
 
 ## 2026-12-14
 
+### COO 复习网站：中文术语注释 / COO revision site: Chinese glosses / Site de révision COO : gloses en chinois
+
+**用户决定 / User decisions / Décisions utilisateur**
+
+- QCM 本身保持法语，像真实考试一样；关键词和专有名词后面用括号加中文注释。错题本按设备分开保存即可，不做跨设备同步。
+- Keep the QCM in French like the real exam, with Chinese glosses in parentheses after key terms and jargon. Wrong-answer books stay per device; no cross-device sync.
+- Garder les QCM en français comme à l’examen, avec une glose chinoise entre parenthèses après les termes clés et le vocabulaire technique. Le carnet d’erreurs reste propre à chaque appareil, sans synchronisation.
+
+**AI 实现 / AI implementation / Réalisation IA**
+
+- `coo/questions*.js`：505 道题的题干和选项中，每题第一次出现的关键术语加中文注释；每道题写入固定 `id`（原题干 hash），`coo/index.html` 优先使用该 `id`，原有进度不受影响。更新 `coo/CONTEXT.md`。
+- `coo/questions*.js`: added a Chinese gloss to the first occurrence of each key term in the 505 questions and their options; each question now stores a fixed `id` (hash of the original text), which `coo/index.html` uses first, so existing progress is kept. Updated `coo/CONTEXT.md`.
+- `coo/questions*.js` : glose chinoise ajoutée à la première occurrence de chaque terme clé dans les 505 questions et leurs options ; chaque question stocke un `id` fixe (hash du texte d’origine), utilisé en priorité par `coo/index.html`, la progression existante est donc conservée. Mise à jour de `coo/CONTEXT.md`.
+
 ### COO 复习网站 / COO revision site / Site de révision COO
 
 **用户决定 / User decisions / Décisions utilisateur**
