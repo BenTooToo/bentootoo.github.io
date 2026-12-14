@@ -9,6 +9,20 @@
 
 ## 2026-12-14
 
+### COO：考前 Top 50 / COO: pre-exam Top 50 / COO : Top 50 avant l’examen
+
+**用户决定 / User decisions / Décisions utilisateur**
+
+- 考前 20 分钟需要最可能考的 50 题。
+- Needs the 50 most likely questions, 20 minutes before the exam.
+- Besoin des 50 questions les plus probables, 20 minutes avant l’examen.
+
+**AI 实现 / AI implementation / Réalisation IA**
+
+- 新增 `coo/top50.html`：按老师强调的重点从题库挑出 50 题，正确答案标绿，可隐藏答案。
+- Added `coo/top50.html`: 50 questions picked from the bank by the points the teacher stressed, correct answers in green, answers can be hidden.
+- Ajout de `coo/top50.html` : 50 questions choisies dans la banque selon les points soulignés par l’enseignant, bonnes réponses en vert, réponses masquables.
+
 ### COO 复习网站：中文术语注释 / COO revision site: Chinese glosses / Site de révision COO : gloses en chinois
 
 **用户决定 / User decisions / Décisions utilisateur**
