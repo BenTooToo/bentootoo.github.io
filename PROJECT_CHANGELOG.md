@@ -19,9 +19,9 @@
 
 **AI 实现 / AI implementation / Réalisation IA**
 
-- 新增独立目录 `coo/`：`index.html`、`fiches.js`、`questions.js`、`questions2.js`、`questions3.js`（456 道 QCM，中文解析）和 `CONTEXT.md`；未加入网站导航，不放课件 PDF。
-- Added the standalone folder `coo/`: `index.html`, `fiches.js`, `questions.js`, `questions2.js`, `questions3.js` (456 multiple-choice questions with Chinese explanations) and `CONTEXT.md`; not linked from the site navigation, and no course PDFs included.
-- Ajout du dossier autonome `coo/` : `index.html`, `fiches.js`, `questions.js`, `questions2.js`, `questions3.js` (456 QCM avec explications en chinois) et `CONTEXT.md` ; sans lien dans la navigation du site et sans les PDF du cours.
+- 新增独立目录 `coo/`：`index.html`、`fiches.js`、`questions.js`、`questions2.js`、`questions3.js`、`questions4.js`（505 道 QCM，中文解析）和 `CONTEXT.md`；未加入网站导航，不放课件 PDF。
+- Added the standalone folder `coo/`: `index.html`, `fiches.js`, `questions.js`, `questions2.js`, `questions3.js`, `questions4.js` (505 multiple-choice questions with Chinese explanations) and `CONTEXT.md`; not linked from the site navigation, and no course PDFs included.
+- Ajout du dossier autonome `coo/` : `index.html`, `fiches.js`, `questions.js`, `questions2.js`, `questions3.js`, `questions4.js` (505 QCM avec explications en chinois) et `CONTEXT.md` ; sans lien dans la navigation du site et sans les PDF du cours.
 
 ## 2026-12-13
 

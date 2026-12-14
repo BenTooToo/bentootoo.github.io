@@ -198,7 +198,14 @@ test:`<p class="exp"><b>录屏要点（CV 02）</b>：double 比较必须给 del
 <tr><td>@BeforeEach</td><td>@pytest.fixture，作为参数注入</td></tr>
 <tr><td>assertThrows</td><td>with pytest.raises(ValueError):</td></tr>
 <tr><td>@ParameterizedTest</td><td>@pytest.mark.parametrize</td></tr></table>
-<ul><li><b>Mock</b>：Mockito <code>when(capteur.lire()).thenReturn(42.0)</code>；Python <code>mocker.patch</code> / <code>.return_value</code>。前提：<b>依赖注入</b>（通过构造函数传入接口），而不是内部 new。</li></ul>`,
+<ul><li><b>Mock</b>：Mockito <code>when(capteur.lire()).thenReturn(42.0)</code>；Python <code>mocker.patch</code> / <code>.return_value</code>。前提：<b>依赖注入</b>（通过构造函数传入接口），而不是内部 new。</li></ul><h4>录屏口头补充（CV 02）</h4><ul>
+<li>目的：<b>防止回归</b>；流程：新功能 → 写测试 → 全部测试通过 → 推送。<b>TDD</b>：先写测试再写代码。</li>
+<li><code>0.1+0.2==0.3</code> 可能为假 → delta / approx。有了测试就不用 main() 手动验证。</li>
+<li>理想：每个类一个测试类；看<b>覆盖率</b>（红色 = 未覆盖；pytest --cov）。</li>
+<li>忘了 scope test → JUnit 被打进交付包。Surefire 继承自 Maven 基础 POM；Gradle 用 <code>gradle test</code>。</li>
+<li>Fixture 的意义是<b>省时间和资源</b>；BeforeAll 开共享连接 + BeforeEach 新建干净对象；不需要 AfterEach（GC 回收）。</li>
+<li>测成功、失败和<b>边界</b>情况（100% 再充 50 → 100）。参数可来自 CSV 文件。assertThrows 用 lambda，框架替你 catch；断言都有反向版本（assertNotNull、assertFalse）。</li>
+<li>单元测试中 <b>mock 掉网络调用</b>；真正测 API 是另一类测试。依赖通过构造函数/setter 注入、依赖接口，不要在类里写死 new。</li></ul>`,
 
 thread:`<p class="exp"><b>录屏要点（CV 03）</b>：最大陷阱 run() ≠ start()；Runnable/lambda 优于 extends Thread；volatile = 可见性；锁顺序一致防死锁；Python 有 GIL → I/O 用线程，CPU 用多进程；TD SkyCompare 比较顺序 / 手动线程 / ExecutorService。</p>
 <ul>
@@ -222,7 +229,16 @@ thread:`<p class="exp"><b>录屏要点（CV 03）</b>：最大陷阱 run() ≠ s
 <tr><td>synchronized</td><td>with lock:（threading.Lock）</td></tr>
 <tr><td>ExecutorService</td><td>concurrent.futures.ThreadPoolExecutor</td></tr></table>
 <ul><li><b>GIL</b>：同一时刻只有一个线程执行 Python bytecode。<b>I/O-bound</b> → threading / ThreadPoolExecutor（等待时释放 GIL）；<b>CPU-bound</b> → <b>multiprocessing</b> / ProcessPoolExecutor；大量轻量 I/O → <b>asyncio</b>（单线程 async/await）。</li>
-<li>例：10 次 200ms 读取，顺序 2s，并行 ≈ 200ms。线程池小于任务数 → 多余任务排队，仍能完成。</li></ul>`,
+<li>例：10 次 200ms 读取，顺序 2s，并行 ≈ 200ms。线程池小于任务数 → 多余任务排队，仍能完成。</li></ul><h4>录屏口头补充（CV 03）</h4><ul>
+<li>区分 <b>I/O 等待</b> 和 <b>CPU 长计算</b>。线程 = <b>processus léger</b>；两个应用 = 两个进程，变量不共享。</li>
+<li>执行顺序由 JVM→OS 决定，<b>无法预测</b>，每次运行可能不同。并发与并行可以叠加。</li>
+<li>TD 里“多线程版”和顺序版一样慢 → 多半错用了 <b>run()</b>。start() 把线程放进待执行队列，系统有 CPU 时间时自动调用 run()。</li>
+<li>BLOCKED/WAITING 可能永久等待；TIMED_WAITING 有上限。join() = 同步点。等待越长，多线程收益越大。interrupt() 唤醒 sleep。</li>
+<li>++ 非原子：10 个线程可能只得 8、9。锁范围太大 → 接近顺序执行。volatile 有性能代价，只给真正共享的变量。</li>
+<li>线程池：shutdown() 等已提交任务完成；用 <b>awaitTermination</b> 代替 join（线程被复用）；池大小<b>没有通用规则</b>，靠实验。</li>
+<li><b>Callable 有返回值，Runnable 没有</b>；Future ≈ “盒子”（像 Optional），get() 阻塞，isDone() 检查。</li>
+<li>AtomicInteger = <b>CAS 无锁</b>，incrementAndGet ≈ ++i，getAndIncrement ≈ i++，<b>只保证单个变量</b>。ConcurrentHashMap 写时局部加锁、读不阻塞。ReentrantLock 可设<b>超时</b>。Semaphore 发 N 个许可。</li>
+<li>SkyCompare：顺序 ≈ 6 s，手动线程 ≈ 1.5 s，3 线程池 ≈ 2 s+，6 线程池 ≈ 手动线程。</li></ul>`,
 
 dp:`<p class="exp"><b>录屏要点（CV 04）</b>：模式是共享词汇，不是代码库；“不是看到 if 就上 pattern”；Builder 和 Factory 在常用库里随处可见；Adapter 最容易论证。</p>
 <ul><li>设计模式 = 针对反复出现的设计问题的可复用方案，是<b>共享词汇</b>，不是可复制的代码或库。Christopher Alexander（1977，建筑）→ <b>Gang of Four</b>（1994，23 个模式）。</li>
