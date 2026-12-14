@@ -79,7 +79,7 @@ textarea{width:100%;min-height:90px;font:14px 'JetBrains Mono',monospace;border:
   <li><b>30 分钟</b> 做一次 Examen blanc（30 题），看“Progrès”里最弱的章节。</li>
   <li><b>余下时间</b> 用“只刷错题”模式，直到错题清零；考前再做一次 Examen blanc。</li>
  </ol>
- <p class="meta">进度保存在本浏览器里（换设备不会同步）。v2：题库 = 课件 + Exemple QCM + 4 节录屏的重点 + 标准 Java/Python 知识（录屏转写若与课件冲突，以课件和标准知识为准）；解析为中文，术语保留法语。</p>
+ <p class="meta" id="sync">进度保存在本浏览器里。在 Claude 里打开本页时，进度和错题会在你登录同一账号的手机和电脑之间自动同步。</p><p class="meta">v2：题库 = 课件 + Exemple QCM + 4 节录屏的重点 + 标准 Java/Python 知识（录屏转写若与课件冲突，以课件和标准知识为准）；解析为中文，术语保留法语。</p>
 </section>
 
 <section id="v-fiches" class="hide">
@@ -131,7 +131,7 @@ textarea{width:100%;min-height:90px;font:14px 'JetBrains Mono',monospace;border:
 const Q=window.QUESTIONS, CH=window.CHAPTERS, F=window.FICHES;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hash=s=>{let h=5381;for(const c of s)h=(h*33+c.charCodeAt(0))|0;return 'q'+(h>>>0).toString(36)};
-Q.forEach(q=>q.id=hash(q.q+(q.code||'')));
+Q.forEach(q=>q.id=q.id||hash(q.q+(q.code||'')));  // id figé : le texte peut évoluer (gloses) sans perdre la progression
 const chapName=id=>(CH.find(c=>c.id===id)||{}).t||id;
 const KEY='coo-srs-v1';
 let S={n:0,q:{}};
@@ -139,10 +139,22 @@ try{S=JSON.parse(localStorage.getItem(KEY))||S}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const st=id=>S.q[id]||(S.q[id]={b:0,r:0,w:0,due:0,seen:0,streak:0});
 const GAP=[3,6,15,35,80,200];
-function record(q,ok){const s=st(q.id);S.n++;s.seen++;
+function apply_(q,ok,chosen){const s=st(q.id);S.n++;s.seen++;
  if(ok){s.r++;s.streak++;s.b=Math.min(s.b+1,5);s.due=S.n+GAP[s.b]}
- else{s.w++;s.streak=0;s.b=0;s.due=S.n+3}
- save()}
+ else{s.w++;s.streak=0;s.b=0;s.due=S.n+3;if(chosen)s.last=chosen}
+ return s}
+function record(q,ok,chosen){const ch=chosen!=null&&chosen>=0?q.o[chosen]:'';const s=apply_(q,ok,ch);save();push(q,s)}
+// ---- synchro entre appareils (base de données de l'artifact Claude ; absente sur les autres hébergements)
+let DB=null;const pending=[];
+async function push(q,s){if(!DB)return;try{await DB.doc('srs/'+q.id).set({...s,t:Date.now(),c:q.c,q:q.q.slice(0,300),ans:q.o[0].slice(0,300)});await DB.doc('meta/state').set({n:S.n,t:Date.now()})}catch(e){}}
+(async()=>{try{if(!window.claude||!claude.use)return;const db=await claude.use('db');if(!db)return;
+ const meta=await db.doc('meta/state').get();const all=await db.collection('srs').get();
+ if(all.metadata&&all.metadata.fromCache)return;
+ for(const d of all.docs){const r=d.data(),l=S.q[d.id];if(!l||(r.seen||0)>(l.seen||0)){const {t,c,q,ans,...rest}=r;S.q[d.id]={...rest}}}
+ if(meta.exists)S.n=Math.max(S.n,meta.data().n||0);save();DB=db;
+ for(const q of Q){const l=S.q[q.id];const remote=all.docs.find(d=>d.id===q.id);if(l&&(!remote||(remote.data().seen||0)<(l.seen||0)))push(q,l)}
+ const el=document.getElementById('sync');if(el)el.textContent='已开启跨设备同步（同一 Claude 账号）';
+ if(!document.getElementById('v-stats').classList.contains('hide'))stats();home()}catch(e){}})();
 const mastered=q=>{const s=S.q[q.id];return s&&s.streak>=2};
 const isWrong=q=>{const s=S.q[q.id];return s&&s.w>0&&s.streak<2};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -199,7 +211,7 @@ function nextQ(){const q=pick();const box=document.getElementById('drillBox');
  D.cur=q;D.order=shuffle([0,1,2,3]);D.done=false;
  box.innerHTML=head+`<div class="card" id="qc">${qHtml(q,D.order)}<div id="after"></div></div>`;
  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k))}
-function answer(k){if(D.done)return;D.done=true;const q=D.cur,ok=k===0;record(q,ok);ok?D.ok++:D.ko++;
+function answer(k){if(D.done)return;D.done=true;const q=D.cur,ok=k===0;record(q,ok,k);ok?D.ok++:D.ko++;
  D.last.push(q.id);if(D.last.length>2)D.last.shift();
  document.querySelectorAll('#qc .opt').forEach(b=>{const kk=+b.dataset.k;if(kk===0)b.classList.add('ok');else if(kk===k)b.classList.add('ko');b.disabled=true});
  document.getElementById('after').innerHTML=`<div class="exp"><b>${ok?'✓ 正确':'✗ 错误'}</b> — ${esc(q.e)}</div><div class="row" style="margin-top:12px"><button class="p" id="nx">下一题（Entrée）</button></div>`;
@@ -220,7 +232,7 @@ function showE(){const it=E.qs[E.i],box=document.getElementById('examBox');
  document.getElementById('nx2').onclick=()=>{if(E.i<E.qs.length-1){E.i++;showE()}else endExam()};
  tick()}
 function tick(){const el=document.getElementById('tm');if(!el||!E)return;const s=(Date.now()-E.t0)/1000|0;el.textContent=`${s/60|0} min ${String(s%60).padStart(2,'0')}`;setTimeout(tick,1000)}
-function endExam(){const sc=E.qs.filter(x=>x.a===0).length;E.qs.forEach(x=>record(x.q,x.a===0));
+function endExam(){const sc=E.qs.filter(x=>x.a===0).length;E.qs.forEach(x=>record(x.q,x.a===0,x.a));
  const box=document.getElementById('examBox');const pct=Math.round(100*sc/E.qs.length);
  box.innerHTML=`<div class="hero"><div class="m"><div class="big">${sc}/${E.qs.length}</div><p>${pct}% · ${(20*sc/E.qs.length).toFixed(1)}/20</p></div><div><p>${pct>=80?'很好，继续保持，去刷错题。':pct>=60?'不错，重点看下面的错题解析。':'先回到 Fiches 复习最弱的章节，再刷题。'}</p><button class="p" onclick="E=null;document.getElementById('examSetup').classList.remove('hide');document.getElementById('examBox').classList.add('hide')">再来一次</button></div></div>`+
  E.qs.map((x,i)=>`<div class="card"><p class="meta">${i+1}. ${esc(chapName(x.q.c))} — ${x.a===0?'✓':'✗'}</p><div class="q">${esc(x.q.q)}</div>${x.q.code?`<pre>${esc(x.q.code)}</pre>`:''}${x.order.map((k,j)=>`<div class="opt ${k===0?'ok':k===x.a?'ko':''}"><b>${'ABCD'[j]}.</b>${esc(x.q.o[k])}</div>`).join('')}<div class="exp">${esc(x.q.e)}</div></div>`).join('');
@@ -231,7 +243,7 @@ function stats(){document.getElementById('statsBox').innerHTML=`<p>累计作答 
  CH.map(c=>{const qs=Q.filter(q=>q.c===c.id),m=qs.filter(mastered).length,seen=qs.filter(q=>S.q[q.id]).length,r=qs.reduce((a,q)=>a+(S.q[q.id]?.r||0),0),t=qs.reduce((a,q)=>a+(S.q[q.id]?.seen||0),0);
  return `<div class="stat"><span>${esc(c.t)}<br><span class="meta">见过 ${seen}/${qs.length} · 正确率 ${t?Math.round(100*r/t):0}%</span></span><div class="bar"><i style="width:${100*m/qs.length}%"></i></div><span>${m}/${qs.length}</span></div>`}).join('');
  const w=Q.filter(isWrong).sort((a,b)=>S.q[b.id].w-S.q[a.id].w);
- document.getElementById('wrongBox').innerHTML=w.length?w.map(q=>`<div class="card"><p class="meta">${esc(chapName(q.c))} · 错 ${S.q[q.id].w} 次</p><div class="q">${esc(q.q)}</div>${q.code?`<pre>${esc(q.code)}</pre>`:''}<p><b>答案：</b>${esc(q.o[0])}</p><div class="exp">${esc(q.e)}</div></div>`).join(''):'<p>暂无错题。</p>'}
+ document.getElementById('wrongBox').innerHTML=w.length?w.map(q=>`<div class="card"><p class="meta">${esc(chapName(q.c))} · 错 ${S.q[q.id].w} 次</p><div class="q">${esc(q.q)}</div>${q.code?`<pre>${esc(q.code)}</pre>`:''}${S.q[q.id].last?`<p><b>你选的：</b>${esc(S.q[q.id].last)}</p>`:''}<p><b>答案：</b>${esc(q.o[0])}</p><div class="exp">${esc(q.e)}</div></div>`).join(''):'<p>暂无错题。</p>'}
 let armed=false;document.getElementById('rst').onclick=e=>{if(!armed){armed=true;e.target.textContent='再点一次确认清空';return}S={n:0,q:{}};save();armed=false;e.target.textContent='清空进度';stats()};
 
 document.getElementById('exp').onclick=async e=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));const ta=document.getElementById('pcode');ta.value=code;ta.select();try{await navigator.clipboard.writeText(code);e.target.textContent='已复制'}catch(x){e.target.textContent='已显示在下方，请手动复制'}};
