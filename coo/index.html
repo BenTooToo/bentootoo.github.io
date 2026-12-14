@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COO révision express</title>
+<meta name="claude:search" content="Site de révision d'une journée pour l'examen de Conception et programmation orientée objet (Java et Python). Fiches condensées par chapitre, banque de QCM avec correction immédiate et explications, répétition espacée des erreurs, examen blanc chronométré et suivi de progression. Ressemble à une appli de flashcards type Anki pour QCM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0c);--ink:light-dark(#0c0c0c,#f2f2f2);--mint:#b8f5d0;--mintInk:light-dark(#0c0c0c,#b8f5d0);--line:light-dark(#e3e3e3,#2a2a2a);--soft:light-dark(#f5f5f5,#171717);--bad:light-dark(#c62828,#ff8a80);--good:light-dark(#11803c,#7ee2a4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:28px}h4{font-size:18px;margin-top:1.2em}
+code,pre{font-family:'JetBrains Mono',monospace;font-size:14px}
+code{background:var(--soft);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--soft);padding:12px;border-radius:8px;overflow-x:auto;white-space:pre}
+table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:14px}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--soft)}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);display:flex;gap:4px;padding:8px 16px;overflow-x:auto}
+nav a{flex:none;color:var(--bg);text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:600;font-size:15px}
+nav a.on{background:var(--mint);color:#0c0c0c}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 80px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:2px solid var(--ink);border-radius:14px;overflow:hidden;margin-bottom:24px}
+.hero>div{padding:24px}.hero .m{background:var(--mint);color:#0c0c0c}
+.big{font:700 64px/1 'Space Grotesk',sans-serif}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.big{font-size:48px}}
+button,select{font:600 16px Inter,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.p{background:var(--ink);color:var(--bg)}button:focus-visible,a:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card{border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.chips label{border:2px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:14px;user-select:none}
+.chips input{display:none}.chips input:checked+span{font-weight:700}.chips label:has(input:checked){border-color:var(--ink);background:var(--mint);color:#0c0c0c}
+.q{font-size:19px;font-weight:600;margin:8px 0 12px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;font-weight:400;border-width:2px;border-color:var(--line);padding:12px 14px}
+.opt b{display:inline-block;width:1.6em}
+.opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 15%,transparent)}
+.opt.ko{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,transparent)}
+.opt.sel{border-color:var(--ink)}
+.exp{border-left:4px solid var(--mint);padding:8px 14px;background:var(--soft);border-radius:0 8px 8px 0;margin-top:12px}
+.meta{font-size:13px;opacity:.75}
+.bar{height:10px;background:var(--soft);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--mintInk)}
+.stat{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 5em;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+@media(max-width:600px){.stat{grid-template-columns:minmax(0,1fr) 4em}.stat .bar{grid-column:1/-1;order:3}}
+.fiche{border-top:2px solid var(--ink);padding-top:12px;margin-top:28px}
+.fiche .lead{font-size:17px}
+.toc{display:flex;gap:6px;overflow-x:auto;padding:4px 0}.toc a{flex:none;font-size:14px;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none}
+.steps li{margin:6px 0}
+.warn{background:color-mix(in srgb,#f5c542 22%,transparent);border-radius:10px;padding:12px 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.cc{display:block;border:2px solid var(--line);border-radius:12px;padding:16px;color:var(--ink);text-decoration:none}
+.cc:hover{border-color:var(--ink)}.cc h3{font-size:19px;margin-bottom:8px}
+.chnav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:24px}
+textarea{width:100%;min-height:90px;font:14px 'JetBrains Mono',monospace;border:2px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink)}
+@media(max-width:600px){main{padding:16px 12px 80px}.q{font-size:17px}.opt{padding:12px 10px}h1{font-size:30px}pre{font-size:13px}nav{padding:6px 8px}nav a{padding:10px 10px;font-size:14px}}
+.hide{display:none}
+</style>
+</head>
+<body>
+<nav id="nav">
+<a href="#accueil">Accueil</a><a href="#fiches">Chapitres</a><a href="#drill">Entraînement</a><a href="#exam">Examen blanc</a><a href="#stats">Progrès & erreurs</a>
+</nav>
+<main>
+<section id="v-accueil">
+ <div class="hero">
+  <div class="m"><p class="meta">Conception et programmation orientée objet · CI1 FISA ITR</p><h1>Révision COO en une journée</h1><p>Fiches condensées + banque de QCM avec répétition espacée. Les questions ratées reviennent jusqu'à ce que tu les maîtrises.</p></div>
+  <div><div class="big" id="hNb">0</div><p>questions dans la banque</p><div class="big" id="hMa">0%</div><p>maîtrisées (réussies ≥ 2 fois de suite)</p><div class="row"><button class="p" onclick="location.hash='drill'">继续刷题</button><button onclick="location.hash='fiches'">按章节学习</button></div></div>
+ </div>
+ <div class="warn"><b>考试形式（老师在 10 月 9 日测试课录屏 0:56–0:58 亲口说的）：</b>考试是 <b>QCM（选择题）</b>，<b>不用写任何代码</b>，考的是<b>概念和原理</b>，比如「<code>@ParameterizedTest</code> 这个注解有什么用」。例子可能用 Java，也可能用 Python。课程页面上没有写是否开卷、能否带 fiche de révision，这一点最好再问老师或同学。设计模式那节，老师说会出两三道相关的题。</div>
+ <h2 style="margin-top:28px">今天的复习计划</h2>
+ <ol class="steps">
+  <li><b>30 分钟</b> 看 Fiches：Fondamentaux（重点 == / equals / hashCode、surcharge vs redéfinition 陷阱）。</li>
+  <li><b>45 分钟</b> 刷 Fondamentaux + Interfaces（智能模式），错题会自动回来。</li>
+  <li><b>60 分钟</b> 读 Python vs Java、Lambda/Streams、Collections，然后刷对应章节。</li>
+  <li><b>60 分钟</b> 读 JPA、Tests、Threads、Design patterns（有录屏的四节课），刷题。</li>
+  <li><b>30 分钟</b> 做一次 Examen blanc（30 题），看“Progrès”里最弱的章节。</li>
+  <li><b>余下时间</b> 用“只刷错题”模式，直到错题清零；考前再做一次 Examen blanc。</li>
+ </ol>
+ <p class="meta">进度保存在本浏览器里（换设备不会同步）。v2：题库 = 课件 + Exemple QCM + 4 节录屏的重点 + 标准 Java/Python 知识（录屏转写若与课件冲突，以课件和标准知识为准）；解析为中文，术语保留法语。</p>
+</section>
+
+<section id="v-fiches" class="hide">
+ <h1>Chapitres</h1>
+ <p>按章节学习：每章先看速记，再刷本章题目，直到掌握度满格。</p>
+ <div class="grid" id="chapList"></div>
+</section>
+
+<section id="v-ch" class="hide">
+ <div id="chBox"></div>
+</section>
+
+<section id="v-drill" class="hide">
+ <div id="drillSetup">
+  <h1>Entraînement</h1>
+  <p>选章节（默认全部）。<b>智能模式</b>：优先出错题和到期题，然后是新题；答错的题 3–4 题后会再次出现，连续答对后间隔越来越长。</p>
+  <div class="chips" id="chapChips"></div>
+  <div class="row"><button onclick="allChips(true)">全选</button><button onclick="allChips(false)">全不选</button></div>
+  <div class="row" style="margin-top:16px"><button class="p" onclick="startDrill('smart')">智能模式开始</button><button onclick="startDrill('wrong')">只刷错题</button><button onclick="startDrill('new')">只刷新题</button></div>
+ </div>
+ <div id="drillBox" class="hide"></div>
+</section>
+
+<section id="v-exam" class="hide">
+ <div id="examSetup"><h1>Examen blanc</h1><p>随机抽题、全部章节、答完前不显示对错，结束后给出分数和逐题解析。错题也会计入错题本。</p>
+ <div class="row"><select id="exN"><option>20</option><option selected>30</option><option>50</option></select><button class="p" onclick="startExam()">开始</button></div></div>
+ <div id="examBox" class="hide"></div>
+</section>
+
+<section id="v-stats" class="hide">
+ <h1>Progrès & erreurs</h1>
+ <div id="statsBox"></div>
+ <h2 style="margin-top:28px">错题本</h2>
+ <div id="wrongBox"></div>
+ <h2 style="margin-top:28px">换设备：导出 / 导入进度</h2>
+ <p class="meta">进度只存在当前浏览器。换电脑或手机时：在旧设备点“复制进度码”，在新设备粘贴后点“导入”。</p>
+ <div class="row"><button id="exp">复制进度码</button><button id="imp">导入</button></div>
+ <textarea id="pcode" placeholder="进度码"></textarea>
+ <div class="row" style="margin-top:24px"><button id="rst">清空进度</button></div>
+</section>
+</main>
+<script src="questions.js"></script>
+<script src="questions2.js"></script>
+<script src="questions3.js"></script>
+<script src="questions4.js"></script>
+<script src="fiches.js"></script>
+<script>
+{
+const Q=window.QUESTIONS, CH=window.CHAPTERS, F=window.FICHES;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hash=s=>{let h=5381;for(const c of s)h=(h*33+c.charCodeAt(0))|0;return 'q'+(h>>>0).toString(36)};
+Q.forEach(q=>q.id=hash(q.q+(q.code||'')));
+const chapName=id=>(CH.find(c=>c.id===id)||{}).t||id;
+const KEY='coo-srs-v1';
+let S={n:0,q:{}};
+try{S=JSON.parse(localStorage.getItem(KEY))||S}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const st=id=>S.q[id]||(S.q[id]={b:0,r:0,w:0,due:0,seen:0,streak:0});
+const GAP=[3,6,15,35,80,200];
+function record(q,ok){const s=st(q.id);S.n++;s.seen++;
+ if(ok){s.r++;s.streak++;s.b=Math.min(s.b+1,5);s.due=S.n+GAP[s.b]}
+ else{s.w++;s.streak=0;s.b=0;s.due=S.n+3}
+ save()}
+const mastered=q=>{const s=S.q[q.id];return s&&s.streak>=2};
+const isWrong=q=>{const s=S.q[q.id];return s&&s.w>0&&s.streak<2};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+// ---- navigation
+const views=['accueil','fiches','drill','exam','stats'];
+function route(){const hv=location.hash.slice(1);
+ if(hv.startsWith('ch-')&&CH.some(c=>'ch-'+c.id===hv)){views.forEach(x=>document.getElementById('v-'+x).classList.add('hide'));document.getElementById('v-ch').classList.remove('hide');document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#fiches'));chapter(hv.slice(3));window.scrollTo(0,0);return}
+ document.getElementById('v-ch').classList.add('hide');
+ const v=views.includes(hv)?hv:'accueil';
+ views.forEach(x=>document.getElementById('v-'+x).classList.toggle('hide',x!==v));
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
+ if(v==='accueil')home(); if(v==='stats')stats(); if(v==='fiches')chapList(); window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+function home(){document.getElementById('hNb').textContent=Q.length;
+ document.getElementById('hMa').textContent=Math.round(100*Q.filter(mastered).length/Q.length)+'%'}
+
+// ---- chapitres
+const chStat=id=>{const qs=Q.filter(q=>q.c===id);return {n:qs.length,m:qs.filter(mastered).length,w:qs.filter(isWrong).length,seen:qs.filter(q=>S.q[q.id]).length}};
+function chapList(){document.getElementById('chapList').innerHTML=CH.map((c,i)=>{const s=chStat(c.id);
+ return `<a class="cc" href="#ch-${c.id}"><p class="meta">Chapitre ${i+1}</p><h3>${esc(c.t)}</h3><div class="bar"><i style="width:${100*s.m/s.n}%"></i></div><p class="meta">掌握 ${s.m}/${s.n} · 见过 ${s.seen} · 错题 ${s.w}</p></a>`}).join('')}
+function chapter(id){const i=CH.findIndex(c=>c.id===id),c=CH[i],s=chStat(id),pv=CH[i-1],nx=CH[i+1];
+ document.getElementById('chBox').innerHTML=`<p class="meta"><a href="#fiches">Chapitres</a> / ${i+1}</p><h1>${esc(c.t)}</h1>
+ <div class="card"><div class="bar"><i style="width:${100*s.m/s.n}%"></i></div><p class="meta">掌握 ${s.m}/${s.n} · 错题 ${s.w}</p>
+ <div class="row"><button class="p" onclick="drillChap('${id}','smart')">刷本章（${s.n} 题）</button><button onclick="drillChap('${id}','wrong')" ${s.w?'':'disabled'}>只刷本章错题（${s.w}）</button></div></div>
+ <div class="fiche">${F[id]||''}</div>
+ <div class="row" style="margin-top:16px"><button class="p" onclick="drillChap('${id}','smart')">看完了，刷本章</button></div>
+ <div class="chnav">${pv?`<a class="cc" href="#ch-${pv.id}">← ${esc(pv.t)}</a>`:'<span></span>'}${nx?`<a class="cc" href="#ch-${nx.id}">${esc(nx.t)} →</a>`:''}</div>`}
+
+// ---- drill
+const chips=document.getElementById('chapChips');
+chips.innerHTML=CH.map(c=>`<label><input type="checkbox" value="${c.id}" checked><span>${esc(c.t)} (${Q.filter(q=>q.c===c.id).length})</span></label>`).join('');
+window.allChips=v=>chips.querySelectorAll('input').forEach(i=>i.checked=v);
+window.drillChap=(id,mode)=>{chips.querySelectorAll('input').forEach(i=>i.checked=i.value===id);location.hash='drill';setTimeout(()=>startDrill(mode||'smart'),0)};
+let D=null;
+window.startDrill=mode=>{const sel=[...chips.querySelectorAll('input:checked')].map(i=>i.value);
+ if(!sel.length){allChips(true);return startDrill(mode)}
+ D={mode,sel,ok:0,ko:0,cur:null,last:[]};
+ document.getElementById('drillSetup').classList.add('hide');document.getElementById('drillBox').classList.remove('hide');nextQ()};
+function pick(){const pool=Q.filter(q=>D.sel.includes(q.c)&&!D.last.includes(q.id));
+ if(D.mode==='wrong'){const w=pool.filter(isWrong);if(!w.length)return null;const due=w.filter(q=>st(q.id).due<=S.n);return shuffle(due.length?due:w)[0]}
+ if(D.mode==='new'){const n=pool.filter(q=>!S.q[q.id]);return n.length?shuffle(n)[0]:null}
+ const due=pool.filter(q=>S.q[q.id]&&S.q[q.id].due<=S.n).sort((a,b)=>st(a.id).b-st(b.id).b);
+ if(due.length&&st(due[0].id).b<2)return shuffle(due.filter(q=>st(q.id).b===st(due[0].id).b))[0];
+ const nw=pool.filter(q=>!S.q[q.id]);if(nw.length)return shuffle(nw)[0];
+ if(due.length)return due[0];
+ return pool.sort((a,b)=>st(a.id).due-st(b.id).due)[0]||null}
+function qHtml(q,order){return `<p class="meta">${esc(chapName(q.c))}</p><div class="q">${esc(q.q)}</div>${q.code?`<pre>${esc(q.code)}</pre>`:''}`+
+ order.map((k,i)=>`<button class="opt" data-k="${k}"><b>${'ABCD'[i]}.</b>${esc(q.o[k])}</button>`).join('')}
+function nextQ(){const q=pick();const box=document.getElementById('drillBox');
+ const head=`<div class="row" style="justify-content:space-between"><span class="meta">本轮 ✓ ${D.ok} · ✗ ${D.ko} · 已掌握 ${Q.filter(mastered).length}/${Q.length}</span><button onclick="stopDrill()">结束本轮</button></div>`;
+ if(!q){box.innerHTML=head+`<div class="card"><h2>${D.mode==='wrong'?'错题已清零 🎉':'这个模式下暂时没有题了'}</h2><p>换个模式或章节继续。</p></div>`;return}
+ D.cur=q;D.order=shuffle([0,1,2,3]);D.done=false;
+ box.innerHTML=head+`<div class="card" id="qc">${qHtml(q,D.order)}<div id="after"></div></div>`;
+ box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k))}
+function answer(k){if(D.done)return;D.done=true;const q=D.cur,ok=k===0;record(q,ok);ok?D.ok++:D.ko++;
+ D.last.push(q.id);if(D.last.length>2)D.last.shift();
+ document.querySelectorAll('#qc .opt').forEach(b=>{const kk=+b.dataset.k;if(kk===0)b.classList.add('ok');else if(kk===k)b.classList.add('ko');b.disabled=true});
+ document.getElementById('after').innerHTML=`<div class="exp"><b>${ok?'✓ 正确':'✗ 错误'}</b> — ${esc(q.e)}</div><div class="row" style="margin-top:12px"><button class="p" id="nx">下一题（Entrée）</button></div>`;
+ document.getElementById('nx').onclick=nextQ;document.getElementById('nx').focus()}
+window.stopDrill=()=>{D=null;document.getElementById('drillSetup').classList.remove('hide');document.getElementById('drillBox').classList.add('hide')};
+addEventListener('keydown',e=>{if(!D||location.hash!=='#drill')return;
+ if(!D.done&&'1234abcd'.includes(e.key.toLowerCase())){const i='1234'.includes(e.key)?+e.key-1:'abcd'.indexOf(e.key.toLowerCase());answer(D.order[i])}});
+
+// ---- exam
+let E=null;
+window.startExam=()=>{const n=+document.getElementById('exN').value;
+ E={qs:shuffle(Q).slice(0,n).map(q=>({q,order:shuffle([0,1,2,3]),a:null})),i:0,t0:Date.now()};
+ document.getElementById('examSetup').classList.add('hide');document.getElementById('examBox').classList.remove('hide');showE()};
+function showE(){const it=E.qs[E.i],box=document.getElementById('examBox');
+ box.innerHTML=`<div class="row" style="justify-content:space-between"><span class="meta">Question ${E.i+1}/${E.qs.length}</span><span class="meta" id="tm"></span></div><div class="bar"><i style="width:${100*E.i/E.qs.length}%"></i></div><div class="card">${qHtml(it.q,it.order)}</div><div class="row"><button ${E.i?'':'disabled'} id="pv">Précédente</button><button class="p" id="nx2">${E.i<E.qs.length-1?'Suivante':'Terminer'}</button></div>`;
+ box.querySelectorAll('.opt').forEach(b=>{if(+b.dataset.k===it.a)b.classList.add('sel');b.onclick=()=>{it.a=+b.dataset.k;box.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b))}});
+ document.getElementById('pv').onclick=()=>{E.i--;showE()};
+ document.getElementById('nx2').onclick=()=>{if(E.i<E.qs.length-1){E.i++;showE()}else endExam()};
+ tick()}
+function tick(){const el=document.getElementById('tm');if(!el||!E)return;const s=(Date.now()-E.t0)/1000|0;el.textContent=`${s/60|0} min ${String(s%60).padStart(2,'0')}`;setTimeout(tick,1000)}
+function endExam(){const sc=E.qs.filter(x=>x.a===0).length;E.qs.forEach(x=>record(x.q,x.a===0));
+ const box=document.getElementById('examBox');const pct=Math.round(100*sc/E.qs.length);
+ box.innerHTML=`<div class="hero"><div class="m"><div class="big">${sc}/${E.qs.length}</div><p>${pct}% · ${(20*sc/E.qs.length).toFixed(1)}/20</p></div><div><p>${pct>=80?'很好，继续保持，去刷错题。':pct>=60?'不错，重点看下面的错题解析。':'先回到 Fiches 复习最弱的章节，再刷题。'}</p><button class="p" onclick="E=null;document.getElementById('examSetup').classList.remove('hide');document.getElementById('examBox').classList.add('hide')">再来一次</button></div></div>`+
+ E.qs.map((x,i)=>`<div class="card"><p class="meta">${i+1}. ${esc(chapName(x.q.c))} — ${x.a===0?'✓':'✗'}</p><div class="q">${esc(x.q.q)}</div>${x.q.code?`<pre>${esc(x.q.code)}</pre>`:''}${x.order.map((k,j)=>`<div class="opt ${k===0?'ok':k===x.a?'ko':''}"><b>${'ABCD'[j]}.</b>${esc(x.q.o[k])}</div>`).join('')}<div class="exp">${esc(x.q.e)}</div></div>`).join('');
+ window.scrollTo(0,0)}
+
+// ---- stats
+function stats(){document.getElementById('statsBox').innerHTML=`<p>累计作答 ${S.n} 次 · 已掌握 ${Q.filter(mastered).length}/${Q.length} · 错题本 ${Q.filter(isWrong).length} 题</p>`+
+ CH.map(c=>{const qs=Q.filter(q=>q.c===c.id),m=qs.filter(mastered).length,seen=qs.filter(q=>S.q[q.id]).length,r=qs.reduce((a,q)=>a+(S.q[q.id]?.r||0),0),t=qs.reduce((a,q)=>a+(S.q[q.id]?.seen||0),0);
+ return `<div class="stat"><span>${esc(c.t)}<br><span class="meta">见过 ${seen}/${qs.length} · 正确率 ${t?Math.round(100*r/t):0}%</span></span><div class="bar"><i style="width:${100*m/qs.length}%"></i></div><span>${m}/${qs.length}</span></div>`}).join('');
+ const w=Q.filter(isWrong).sort((a,b)=>S.q[b.id].w-S.q[a.id].w);
+ document.getElementById('wrongBox').innerHTML=w.length?w.map(q=>`<div class="card"><p class="meta">${esc(chapName(q.c))} · 错 ${S.q[q.id].w} 次</p><div class="q">${esc(q.q)}</div>${q.code?`<pre>${esc(q.code)}</pre>`:''}<p><b>答案：</b>${esc(q.o[0])}</p><div class="exp">${esc(q.e)}</div></div>`).join(''):'<p>暂无错题。</p>'}
+let armed=false;document.getElementById('rst').onclick=e=>{if(!armed){armed=true;e.target.textContent='再点一次确认清空';return}S={n:0,q:{}};save();armed=false;e.target.textContent='清空进度';stats()};
+
+document.getElementById('exp').onclick=async e=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));const ta=document.getElementById('pcode');ta.value=code;ta.select();try{await navigator.clipboard.writeText(code);e.target.textContent='已复制'}catch(x){e.target.textContent='已显示在下方，请手动复制'}};
+document.getElementById('imp').onclick=e=>{try{const o=JSON.parse(decodeURIComponent(escape(atob(document.getElementById('pcode').value.trim()))));if(!o.q)throw 0;S=o;save();e.target.textContent='已导入';stats()}catch(x){e.target.textContent='进度码无效'}};
+route();
+}
+</script>
+</body>
+</html>

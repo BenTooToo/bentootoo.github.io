@@ -7,6 +7,22 @@
 - 个人主页本身的功能、结构或重要视觉更新仍记录在 `devlog.js`。
 - 本文件不在网站导航或页面中提供入口。
 
+## 2026-12-14
+
+### COO 复习网站 / COO revision site / Site de révision COO
+
+**用户决定 / User decisions / Décisions utilisateur**
+
+- 把 COO（Conception et programmation orientée objet）考试复习网站推送到 GitHub 并上线到个人站点，手机和电脑都能用，按章节学习；附一份说明背景和进度的 md 文件，方便换电脑继续。
+- Push the COO (Conception et programmation orientée objet) exam revision site to GitHub and publish it on the personal site, usable on phone and desktop and organised by chapter, with a markdown file describing the context and progress so work can resume on another computer.
+- Publier sur GitHub et mettre en ligne sur le site personnel le site de révision de l’examen COO (Conception et programmation orientée objet), utilisable sur mobile et ordinateur et organisé par chapitre, avec un fichier markdown décrivant le contexte et l’avancement pour reprendre sur un autre ordinateur.
+
+**AI 实现 / AI implementation / Réalisation IA**
+
+- 新增独立目录 `coo/`：`index.html`、`fiches.js`、`questions.js`、`questions2.js`、`questions3.js`、`questions4.js`（505 道 QCM，中文解析）和 `CONTEXT.md`；未加入网站导航，不放课件 PDF。
+- Added the standalone folder `coo/`: `index.html`, `fiches.js`, `questions.js`, `questions2.js`, `questions3.js`, `questions4.js` (505 multiple-choice questions with Chinese explanations) and `CONTEXT.md`; not linked from the site navigation, and no course PDFs included.
+- Ajout du dossier autonome `coo/` : `index.html`, `fiches.js`, `questions.js`, `questions2.js`, `questions3.js`, `questions4.js` (505 QCM avec explications en chinois) et `CONTEXT.md` ; sans lien dans la navigation du site et sans les PDF du cours.
+
 ## 2026-12-13
 
 ### 图书馆 / Library / Bibliothèque
