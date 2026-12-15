@@ -7,6 +7,31 @@
 - 个人主页本身的功能、结构或重要视觉更新仍记录在 `devlog.js`。
 - 本文件不在网站导航或页面中提供入口。
 
+## 2026-12-15
+
+### 图书馆：放置预览与翻开的书 / Library: drop preview and opened book / Bibliothèque : aperçu de dépose et livre ouvert
+
+**用户决定 / User decisions / Décisions utilisateur**
+
+- 合并 open-library 的 PR #1，让本地 `D:\Projets\open-library` 的 main 分支有页面文件。
+- Merge open-library PR #1 so that the main branch of the local `D:\Projets\open-library` has the page files.
+- Fusionner la PR #1 d’open-library pour que la branche main de `D:\Projets\open-library` contienne les fichiers de la page.
+- 书和其他物品都能搬动；能放下时，在会被放下的地方显示物品的缩影。
+- Books and other items can all be carried; where an item can be dropped, a small copy of it shows at the spot where it would land.
+- Livres et objets se déplacent tous ; là où un objet peut être posé, sa silhouette apparaît à l’endroit où il atterrira.
+- 做书本被翻开的效果，翻开后书页上印着书里的一些句子，不需要翻页。
+- Add an opened-book effect, with a few sentences from the book printed on the pages, no page turning.
+- Ajouter un effet de livre ouvert, avec quelques phrases du livre imprimées sur les pages, sans tourner les pages.
+
+**AI 实现 / AI implementation / Réalisation IA**
+
+- 拖动时克隆被拖的物件为半透明奶油色缩影，放在计算出的落点；不能放下时隐藏。
+- While dragging, the carried item is cloned as a translucent cream silhouette placed at the computed landing slot, hidden when it cannot be dropped.
+- Pendant le déplacement, l’objet est cloné en silhouette crème translucide posée à l’emplacement d’arrivée, masquée quand la dépose est impossible.
+- 点书时，一本放大的同色书在书架前面翻开：左页是书名、原文标题和作者，右页印 `books.js` 里的 `quotes`；没有 `quotes` 时印一句话简介（斜体淡色）。目前只有《海底两万里》填了凡尔纳原文（公版）及中英译文，其余书的句子等用户提供。
+- Clicking a book opens a larger copy in the same colour in front of the shelf: the left page shows title, original title and author, the right page prints `quotes` from `books.js`, or the one-line summary in faint italics when there are none. Only Twenty Thousand Leagues has lines so far (Verne's public-domain French with Chinese and English translations); lines for the other books wait for the user.
+- Un clic sur un livre ouvre devant l’étagère une copie agrandie de la même couleur : page de gauche avec titre, titre original et auteur, page de droite avec les `quotes` de `books.js`, ou le résumé en italique pâle s’il n’y en a pas. Seul Vingt mille lieues sous les mers a des lignes pour l’instant (texte français de Verne, domaine public, avec traductions chinoise et anglaise) ; les autres attendent les choix de l’utilisateur.
+
 ## 2026-12-13
 
 ### 图书馆 / Library / Bibliothèque
