@@ -7,6 +7,22 @@
 - 个人主页本身的功能、结构或重要视觉更新仍记录在 `devlog.js`。
 - 本文件不在网站导航或页面中提供入口。
 
+## 2026-12-16
+
+### MUN：毒品贩运与共同责任 / MUN: drug trafficking and shared responsibility / MUN : trafic de drogue et responsabilité partagée
+
+**用户决定 / User decisions / Décisions utilisateur**
+
+- 四人模拟联合国演讲（南美代表团，每人 2 分 15 秒，共 10 分钟），风格参照「24」的 ihome keynote；本2兔负责解决方案与总结，回应 Nour 提出的“各国如何合作打破这个循环”。发布到 bentootoo.com。
+- Four-person Model UN speech (South American delegation, 2 min 15 s each, 10 minutes in total), styled after the “24” ihome keynote; 本2兔 covers solutions and conclusion, answering Nour’s question “how can countries work together to break this cycle?”. Publish on bentootoo.com.
+- Discours de simulation de l’ONU à quatre (délégation sud-américaine, 2 min 15 chacun, 10 minutes au total), dans le style de la keynote ihome « 24 » ; 本2兔 présente les solutions et la conclusion, en réponse à la question de Nour « comment les pays peuvent-ils coopérer pour briser ce cycle ? ». Publication sur bentootoo.com.
+
+**AI 实现 / AI implementation / Réalisation IA**
+
+- 新增 `mun/index.html`：19 页英文演讲，安第斯山脉动画背景从夜晚到日出；右上角显示当前演讲者、每人 02:15 与总 10:00 计时；N 键显示每人讲稿原文，1–4 键跳到对应演讲者。
+- Added `mun/index.html`: 19-slide English keynote over an animated Andes landscape that moves from night to sunrise; the top right shows the current speaker, a 02:15 clock per speaker and a 10:00 total; N shows each speaker’s script verbatim, keys 1–4 jump to a speaker.
+- Ajout de `mun/index.html` : keynote en anglais de 19 diapositives sur un paysage andin animé, de la nuit au lever du soleil ; en haut à droite, l’orateur en cours, un chrono de 02:15 par orateur et un total de 10:00 ; N affiche le texte de chaque orateur, les touches 1 à 4 sautent à un orateur.
+
 ## 2026-12-14
 
 ### COO：考前 Top 50 / COO: pre-exam Top 50 / COO : Top 50 avant l’examen

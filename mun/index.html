@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drug trafficking: a shared responsibility</title>
+<meta name="claude:search" content="A click-through keynote in English for a ten-minute Model United Nations speech by a South American delegation on drug trafficking and shared responsibility. Four speakers, each with their own part and timer, over an animated Andes landscape that moves from night to sunrise. Covers supply and demand, weapons and money laundering, and proposed solutions, with speaker notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Engine from the ihome keynote: 1600×900 stage scaled to fit, one build step per click, HUD, notes (N), fullscreen (F).
+   Skin: the Andes from night to sunrise; terracotta, Inca gold, coca-leaf green. One part per speaker, each with its own 2:15 clock. */
+:root{
+  --night:#0D1211; --night-2:#141C1A; --night-3:#1E2826;
+  --cream:#F5EEE2; --ink:#1B2422; --soft:#d6dcd9;
+  --coral:#D9572B; --gold:#E9B949; --jade:#4FA36E; --mist:#9AA6A2; --blood:#B8324F;
+  --line-d:rgba(245,238,226,.14);
+  --f-display:"Inter Tight","SF Pro Display",-apple-system,"Segoe UI",Arial,sans-serif;
+  --f-body:"Inter","SF Pro Text",-apple-system,"Segoe UI",Arial,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --ease:cubic-bezier(.2,.75,.1,1);
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--cream);font-family:var(--f-body);overflow:hidden;-webkit-font-smoothing:antialiased}
+#ambient,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#ambient{z-index:0}
+#fx{z-index:40}
+#scrim{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(100deg,rgba(9,13,12,.84) 0%,rgba(9,13,12,.58) 60%,rgba(9,13,12,.28) 100%);transition:opacity 1.2s var(--ease)}
+#viewport{position:fixed;inset:0;z-index:1;overflow:hidden}
+#stage{width:1600px;height:900px;position:absolute;left:50%;top:50%;transform-origin:center center}
+.slide{position:absolute;inset:0;padding:96px 120px 90px;box-sizing:border-box;opacity:0;visibility:hidden;transform:scale(1.035);filter:blur(6px);transition:opacity .7s var(--ease),transform 1s var(--ease),filter .7s var(--ease),visibility 0s linear 1s}
+.slide.active{opacity:1;visibility:visible;transform:none;filter:none;transition-delay:0s}
+.slide.past{transform:scale(.965)}
+.muted{color:var(--mist)}
+
+/* type */
+.eyebrow{font-family:var(--f-mono);font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);margin:0 0 22px}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;letter-spacing:-.025em}
+.h-xl{font-size:128px;font-weight:800;line-height:.95;letter-spacing:-.045em}
+.h-l{font-size:70px;font-weight:700;line-height:1.03;letter-spacing:-.035em}
+.h-m{font-size:52px;font-weight:700;line-height:1.06}
+p{margin:0}
+.lead{font-size:28px;line-height:1.45;max-width:36ch}
+.small{font-size:16px;line-height:1.45}
+.src{font-family:var(--f-mono);font-size:13px;letter-spacing:.02em;color:var(--mist);opacity:.9}
+.num{font-variant-numeric:tabular-nums}
+.grad{background:linear-gradient(100deg,var(--gold) 0%,var(--coral) 60%,var(--blood) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.coral{color:var(--coral)} .gold{color:var(--gold)} .jade{color:var(--jade)}
+.slide h1,.slide h2{text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.glass{background:rgba(18,26,24,.64);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line-d)}
+
+/* build steps */
+[data-step]{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .9s var(--ease),filter .7s var(--ease)}
+[data-fx="scale"]{transform:scale(.86)}
+[data-fx="left"]{transform:translateX(-50px)}
+[data-fx="right"]{transform:translateX(50px)}
+[data-fx="blur"]{transform:none;filter:blur(14px)}
+[data-fx="fade"]{transform:none}
+[data-step].go{opacity:1;transform:none;filter:none}
+.pop.go{transition:opacity .6s var(--ease),transform .9s cubic-bezier(.34,1.56,.64,1)}
+.go[style*="--d"]{transition-delay:calc(var(--d)*120ms)}
+
+/* HUD */
+#hud{position:fixed;inset:0;pointer-events:none;z-index:30;font-family:var(--f-mono);font-size:13px;color:var(--mist);letter-spacing:.06em}
+#hud .tl{position:absolute;top:20px;left:24px;display:flex;gap:12px;align-items:center;color:var(--cream)}
+#hud .tr{position:absolute;top:18px;right:24px;display:flex;gap:10px;align-items:center;pointer-events:auto}
+#hud .mark{width:26px;height:26px}
+#hud .brand{font-family:var(--f-display);font-weight:700;font-size:18px;letter-spacing:-.02em}
+#speaker{display:flex;gap:8px;align-items:center;padding:4px 12px 4px 6px;border-radius:99px;background:rgba(18,26,24,.6);border:1px solid var(--line-d);color:var(--cream)}
+#speaker i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--pc,var(--coral));color:var(--night);font-weight:500;font-size:12px}
+.pill{padding:4px 10px;border:1px solid var(--line-d);border-radius:99px;cursor:pointer;transition:color .3s,border-color .3s;background:rgba(18,26,24,.45)}
+.pill.late{color:var(--coral);border-color:var(--coral)}
+#partTimer{color:var(--cream)}
+#progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--line-d)}
+#progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--coral));transition:width .6s var(--ease)}
+#parts{position:absolute;left:0;right:0;bottom:3px;height:3px;display:flex}
+#parts span{border-right:2px solid var(--night)}
+#dots{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:7px;pointer-events:auto;align-items:center}
+#dots button{width:7px;height:7px;border-radius:50%;border:0;padding:0;background:var(--mist);opacity:.35;cursor:pointer;transition:opacity .3s,transform .3s,background .3s}
+#dots button.cur{opacity:1;background:var(--coral);transform:scale(1.45)}
+#dots b{width:1px;height:12px;background:var(--line-d);margin:0 4px}
+#notes{position:fixed;left:50%;bottom:44px;transform:translateX(-50%);width:min(960px,calc(100% - 32px));max-height:42vh;overflow:auto;background:rgba(13,18,17,.95);color:var(--cream);border:1px solid var(--line-d);border-radius:16px;padding:16px 20px;font-size:17px;line-height:1.55;z-index:35;backdrop-filter:blur(10px);box-sizing:border-box}
+#notes b{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;color:var(--gold);display:block;margin-bottom:4px;text-transform:uppercase}
+#hint{position:fixed;bottom:40px;left:50%;transform:translateX(-50%);font-family:var(--f-mono);font-size:13px;color:var(--mist);z-index:30;letter-spacing:.08em;transition:opacity .6s;pointer-events:none;text-align:center}
+kbd{font-family:var(--f-mono);border:1px solid var(--line-d);border-radius:5px;padding:1px 6px;margin:0 2px}
+
+/* ---------- shared bits ---------- */
+.part-tag{display:inline-flex;gap:12px;align-items:center;font-family:var(--f-mono);font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:var(--mist);margin-bottom:26px}
+.part-tag i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pc);color:var(--night);font-weight:500}
+.part-tag b{color:var(--cream);font-weight:500}
+.cards{display:grid;gap:24px;margin-top:54px}
+.card{border-radius:26px;padding:30px 30px 28px;position:relative;overflow:hidden;box-sizing:border-box}
+.card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--c,var(--coral))}
+.card .k{font-family:var(--f-mono);font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--c,var(--coral))}
+.card h3{font-size:34px;line-height:1.08;margin:12px 0 10px}
+.card p{font-size:19px;line-height:1.45;color:var(--soft)}
+.card .ic{width:54px;height:54px;margin:14px 0 4px;display:block}
+.quote-big{font-family:var(--f-display);font-size:86px;font-weight:800;line-height:1;letter-spacing:-.04em}
+.bigq{font-family:var(--f-display);font-weight:700;font-size:44px;letter-spacing:-.02em;line-height:1.15;max-width:30ch}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes flow{to{stroke-dashoffset:-26}}
+
+/* ---------- cover ---------- */
+.cover{display:flex;flex-direction:column;justify-content:center;height:100%}
+.cover .h-xl span{display:inline-block;opacity:0;transform:translateY(40px)}
+.slide.active .cover .h-xl span{animation:rise .9s var(--ease) forwards}
+.cover .lead{margin-top:34px;opacity:0}
+.slide.active .cover .lead{animation:rise 1s var(--ease) 1.1s forwards}
+.team{display:flex;gap:14px;margin-top:56px;opacity:0;flex-wrap:wrap}
+.slide.active .team{animation:rise 1s var(--ease) 1.5s forwards}
+.team span{display:flex;gap:10px;align-items:center;padding:8px 16px 8px 8px;border-radius:99px;font-size:18px}
+.team i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pc);color:var(--night);font-family:var(--f-mono);font-size:13px}
+
+/* ---------- world flow map ---------- */
+.map{position:absolute;left:640px;top:120px;width:900px;height:640px}
+.map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.land{fill:rgba(245,238,226,.07);stroke:rgba(245,238,226,.22);stroke-width:1.5}
+.land.sa{fill:rgba(217,87,43,.22);stroke:var(--coral)}
+.route{fill:none;stroke-width:4;stroke-linecap:round;stroke-dasharray:14 12;opacity:0;transition:opacity .6s}
+.route.on{opacity:1;animation:flow 1s linear infinite}
+.route.drug{stroke:var(--gold)}
+.route.back{stroke:var(--coral)}
+.route.dead{stroke:var(--mist);opacity:.35!important;animation:none}
+.mlabel{position:absolute;transform:translate(-50%,-50%);text-align:center;font-family:var(--f-display);font-weight:700;font-size:24px;white-space:nowrap;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.mlabel small{display:block;font-family:var(--f-mono);font-weight:400;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mist)}
+.mlabel.sa small{color:var(--coral)}
+.legend{display:flex;flex-direction:column;gap:16px;margin-top:40px;font-size:21px}
+.legend div{display:flex;gap:14px;align-items:center}
+.legend i{width:42px;height:4px;border-radius:2px;background:repeating-linear-gradient(90deg,var(--c) 0 10px,transparent 10px 16px)}
+.xmark{position:absolute;width:58px;height:58px;transform:translate(-50%,-50%) scale(.3);opacity:0;transition:opacity .4s,transform .6s cubic-bezier(.34,1.56,.64,1)}
+.xmark.go{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.xmark svg{position:static;width:100%;height:100%}
+
+/* ---------- reality ---------- */
+.reality{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:60px}
+.reality .card{min-height:290px;display:flex;flex-direction:column}
+.reality .card h3{margin-top:auto}
+
+/* ---------- roles ---------- */
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px}
+.roles .card{min-height:230px}
+.roles .card .ic{margin-top:0}
+
+/* ---------- agenda ---------- */
+.agenda{display:grid;gap:18px;margin-top:50px;max-width:1160px}
+.ag{display:grid;grid-template-columns:72px 1fr auto;gap:26px;align-items:center;border-radius:22px;padding:22px 28px}
+.ag i{font-style:normal;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--pc);color:var(--night);font-family:var(--f-display);font-weight:800;font-size:28px}
+.ag h3{font-size:34px}
+.ag span{font-family:var(--f-mono);font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--mist)}
+
+/* ---------- balance (Mathys) ---------- */
+.balance{position:relative;height:520px;margin-top:20px}
+.fulcrum{position:absolute;left:50%;top:150px;width:0;height:0;border-left:44px solid transparent;border-right:44px solid transparent;border-bottom:150px solid rgba(245,238,226,.16);transform:translateX(-50%)}
+.beam{position:absolute;left:calc(50% - 470px);top:148px;width:940px;height:8px;border-radius:4px;background:var(--cream);transform-origin:center;transition:transform 1.2s cubic-bezier(.34,1.3,.64,1)}
+.pan{position:absolute;top:236px;width:440px;border-radius:26px;padding:26px 30px;box-sizing:border-box;transition:transform 1.2s cubic-bezier(.34,1.3,.64,1)}
+.pan.l{left:calc(50% - 690px)}
+.pan::before{content:"";position:absolute;left:50%;top:-84px;width:2px;height:84px;background:rgba(245,238,226,.5)}
+.pan.r{left:calc(50% + 250px)}
+.pan .k{font-family:var(--f-mono);font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+.pan h3{font-size:34px;margin:8px 0 14px}
+.weights{display:flex;flex-wrap:wrap;gap:10px;min-height:52px}
+.weights b{font-weight:600;font-size:18px;padding:10px 16px;border-radius:12px;background:var(--coral);color:var(--night)}
+.pan.r .weights b{background:rgba(245,238,226,.1);color:var(--mist);font-weight:500}
+.balance.tilt .beam{transform:rotate(8deg)}
+.balance.tilt .pan.l{transform:translateY(-66px)}
+.balance.tilt .pan.r{transform:translateY(66px)}
+.balance.tilt2 .beam{transform:rotate(-8deg)}
+.balance.tilt2 .pan.l{transform:translateY(66px)}
+.balance.tilt2 .pan.r{transform:translateY(-66px)}
+
+/* ---------- chain ---------- */
+.chain{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:70px;position:relative}
+.chain::before{content:"";position:absolute;left:44px;right:44px;top:44px;height:4px;background:repeating-linear-gradient(90deg,var(--coral) 0 14px,transparent 14px 26px);background-size:26px 4px;animation:flowx 1s linear infinite;opacity:.55}
+@keyframes flowx{to{background-position:26px 0}}
+.node .disc{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:30px;margin-bottom:22px;position:relative;z-index:1;border:2px solid var(--coral);background:rgba(18,26,24,.88)}
+.node .disc svg{width:42px;height:42px}
+.node.hot .disc{background:var(--coral);color:var(--night);box-shadow:0 0 34px rgba(217,87,43,.7)}
+.node .k{font-family:var(--f-mono);font-size:13px;letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+.node h3{font-size:30px;margin:6px 0 8px}
+.node p{font-size:19px;line-height:1.45;color:var(--mist)}
+.verdict{margin-top:64px;font-family:var(--f-display);font-size:46px;font-weight:700;letter-spacing:-.025em;line-height:1.12;max-width:30ch}
+
+/* ---------- price ---------- */
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:60px}
+.price div{border-top:2px solid var(--coral);padding-top:22px}
+.price b{display:block;font-family:var(--f-display);font-weight:800;font-size:64px;letter-spacing:-.04em;line-height:1}
+.price span{display:block;font-size:20px;color:var(--soft);margin-top:12px;line-height:1.4}
+.far{margin-top:70px;display:flex;align-items:center;gap:26px;font-size:26px}
+.far .km{font-family:var(--f-display);font-weight:800;font-size:76px;letter-spacing:-.04em}
+
+/* ---------- public health trio ---------- */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px}
+.trio .card{min-height:260px}
+
+/* ---------- cycle ---------- */
+.cyc-wrap{display:grid;grid-template-columns:640px 1fr;gap:60px;align-items:center;margin-top:10px}
+.cycle{position:relative;width:640px;height:640px}
+.cycle svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cycle .ring{fill:none;stroke:rgba(245,238,226,.12);stroke-width:4}
+.cycle .arc{fill:none;stroke-width:6;stroke-linecap:round;stroke-dasharray:14 12;opacity:0;transition:opacity .6s}
+.cycle .arc.on{opacity:1;animation:flow .9s linear infinite}
+.cycle .arc.snipped{stroke:var(--mist)!important;opacity:.25!important;animation:none}
+.cnode{position:absolute;width:176px;height:176px;margin:-88px 0 0 -88px;border-radius:50%;display:grid;place-items:center;text-align:center;box-sizing:border-box;padding:16px;border:2px solid var(--c);background:rgba(18,26,24,.82);backdrop-filter:blur(10px)}
+.cnode b{display:block;font-family:var(--f-display);font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.cnode small{display:block;font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mist);margin-top:6px}
+.cnode .flag{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;color:var(--c);text-transform:uppercase}
+.cut{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;opacity:0;transition:opacity .4s}
+.cut.go{opacity:1}
+.cut i{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--jade);box-shadow:0 0 30px rgba(79,163,110,.7);transform:scale(.3) rotate(-60deg);transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
+.cut.go i{transform:none}
+.cut svg{position:static;width:34px;height:34px}
+.cycle-side .stat{font-family:var(--f-display);font-weight:800;font-size:120px;letter-spacing:-.05em;line-height:.9}
+.cycle-side p{font-size:22px;line-height:1.45;color:var(--soft);margin-top:14px;max-width:30ch}
+.cycle-side .bigq{margin-top:40px}
+
+/* ---------- three cuts (Beisong) ---------- */
+.cuts{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:46px}
+.cuts .card{min-height:500px;display:flex;flex-direction:column}
+.cuts ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:19px;line-height:1.4;color:var(--soft)}
+.cuts li{display:flex;gap:10px}
+.cuts li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--c);margin-top:10px}
+.cuts .fig{margin-top:auto;padding-top:20px;border-top:1px solid var(--line-d)}
+.cuts .fig b{display:block;font-family:var(--f-display);font-weight:800;font-size:52px;letter-spacing:-.04em;line-height:1;color:var(--c)}
+.cuts .fig > span{font-size:15px;color:var(--mist)}
+
+/* ---------- fund ---------- */
+.flowf{display:grid;grid-template-columns:1fr 340px 1fr;align-items:center;margin-top:56px;position:relative}
+.ins,.outs{display:grid;gap:16px;position:relative;z-index:1}
+.side{border-radius:22px;padding:20px 24px}
+.side .k{font-family:var(--f-mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.side h3{font-size:27px;margin-top:6px}
+.side p{font-size:17px;color:var(--soft);margin-top:4px;line-height:1.4}
+.core{justify-self:center;width:290px;height:290px;border-radius:50%;display:grid;place-items:center;text-align:center;padding:36px;box-sizing:border-box;border:2px solid rgba(233,185,73,.8);box-shadow:0 0 0 14px rgba(233,185,73,.08),0 0 80px -10px rgba(233,185,73,.35);position:relative;z-index:2}
+.core h3{font-size:32px;font-weight:800;line-height:1.05}
+.core .k{font-family:var(--f-mono);font-size:13px;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
+.pipe{position:absolute;top:50%;height:4px;margin-top:-2px;background:repeating-linear-gradient(90deg,var(--gold) 0 14px,transparent 14px 26px);background-size:26px 4px;animation:flowx 1s linear infinite;z-index:0}
+.pipe.l{left:440px;width:120px}
+.pipe.r{left:800px;width:120px}
+.report{margin-top:40px;display:flex;gap:16px;align-items:center;border-radius:20px;padding:18px 24px;font-size:20px}
+.report b{font-family:var(--f-mono);color:var(--gold);font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+
+/* ---------- finale ---------- */
+.finale{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:100%}
+.finale .quote{font-family:var(--f-display);font-size:32px;font-weight:500;margin-top:34px;max-width:40ch;line-height:1.35;color:#e2e7e4}
+
+html.static *{transition:none!important;animation-duration:0s!important;animation-delay:0s!important}
+</style>
+</head>
+<body>
+<canvas id="ambient" aria-hidden="true"></canvas>
+<div id="scrim" aria-hidden="true"></div>
+<div id="viewport">
+<main id="stage" aria-live="polite">
+
+<!-- ============ PART 1 · MARIAME ============ -->
+
+<section class="slide" data-part="1" data-scene="night" data-chapter="Opening" data-dim=".5" data-notes="Ladies and gentlemen, representatives of the United Nations, drug trafficking crosses borders. Our response must cross borders too. Today, we speak on behalf of South America. Our message is clear: fighting drug trafficking is a shared responsibility.">
+  <div class="cover">
+    <p class="eyebrow">South American delegation · United Nations</p>
+    <h1 class="h-xl"><span style="animation-delay:.2s">Drug&nbsp;trafficking&nbsp;</span><span style="animation-delay:.35s">crosses&nbsp;borders.</span><br><span class="grad" style="animation-delay:.7s">Our&nbsp;response&nbsp;must&nbsp;too.</span></h1>
+    <p class="lead muted">Fighting drug trafficking is a shared responsibility.</p>
+    <div class="team">
+      <span class="glass" style="--pc:var(--jade)"><i>1</i>Mariame</span>
+      <span class="glass" style="--pc:var(--gold)"><i>2</i>Mathys</span>
+      <span class="glass" style="--pc:var(--blood)"><i>3</i>Nour</span>
+      <span class="glass" style="--pc:var(--coral)"><i>4</i>Beisong</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-part="1" data-scene="night" data-chapter="A daily reality" data-dim=".8" data-notes="Our continent is often linked to drugs, especially cocaine production. We recognise this problem, and we know that we must take action. [click] Our people suffer from violence, [click] corruption [click] and insecurity. [click] Families live in fear, and young people are recruited by criminal groups. For us, this is a daily reality.">
+  <div class="part-tag" style="--pc:var(--jade)"><i>1</i><b>Mariame</b>· Introduction</div>
+  <h2 class="h-l">We recognise the problem.<br><span class="muted">For us, it is a daily reality.</span></h2>
+  <div class="reality">
+    <div class="card glass" data-step="1" style="--c:var(--coral)"><span class="k">Our people</span>
+      <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 L38 24 L58 24 L42 36 L48 56 L32 44 L16 56 L22 36 L6 24 L26 24Z" fill="none" stroke="#D9572B" stroke-width="3.5" stroke-linejoin="round"/></svg>
+      <h3>Violence</h3><p>Armed groups fight over routes and territory.</p></div>
+    <div class="card glass" data-step="2" style="--c:var(--gold)"><span class="k">Our institutions</span>
+      <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 26 L32 10 L56 26 M14 26 V50 M26 26 V50 M38 26 V50 M50 26 V50 M8 54 H56" fill="none" stroke="#E9B949" stroke-width="3.5" stroke-linecap="round"/><path d="M10 58 L54 18" stroke="#D9572B" stroke-width="4" stroke-linecap="round"/></svg>
+      <h3>Corruption</h3><p>Drug money buys silence and protection.</p></div>
+    <div class="card glass" data-step="3" style="--c:var(--mist)"><span class="k">Our streets</span>
+      <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 L54 14 V32 C54 46 44 54 32 58 C20 54 10 46 10 32 V14Z" fill="none" stroke="#9AA6A2" stroke-width="3.5" stroke-linejoin="round"/><path d="M32 22 V36 M32 44 V45" stroke="#F5EEE2" stroke-width="4" stroke-linecap="round"/></svg>
+      <h3>Insecurity</h3><p>Families live in fear.</p></div>
+    <div class="card glass" data-step="4" style="--c:var(--blood)"><span class="k">Our youth</span>
+      <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="20" r="10" fill="none" stroke="#F5EEE2" stroke-width="3.5"/><path d="M14 56 C14 42 22 36 32 36 C42 36 50 42 50 56" fill="none" stroke="#F5EEE2" stroke-width="3.5" stroke-linecap="round"/><path d="M44 10 L58 4 M46 18 L60 18" stroke="#B8324F" stroke-width="3.5" stroke-linecap="round"/></svg>
+      <h3>Recruitment</h3><p>Young people are recruited by criminal groups.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-part="1" data-scene="night" data-chapter="The whole problem" data-dim=".9" data-hook="world" data-notes="But we must look at the whole problem. [click] Drugs produced in South America are also sold and consumed in other parts of the world, including North America and Europe. Demand in these regions helps keep the trade alive. [click] Criminal groups also need weapons and money to operate. Weapons move across borders, and money from drug trafficking moves through international financial networks. These activities allow criminal groups to grow stronger.">
+  <div class="part-tag" style="--pc:var(--jade)"><i>1</i><b>Mariame</b>· Introduction</div>
+  <h2 class="h-l" style="max-width:9ch">Look at the whole problem.</h2>
+  <div class="legend">
+    <div data-step="1" style="--c:var(--gold)"><i></i>Drugs go north and east</div>
+    <div data-step="2" style="--c:var(--coral)"><i></i>Weapons and money come back</div>
+  </div>
+  <p class="lead muted" data-step="2" style="margin-top:40px;max-width:20ch">That is how criminal groups grow stronger.</p>
+  <div class="map">
+    <svg viewBox="0 0 900 640" aria-hidden="true">
+      <path class="land" d="M70 40 C150 10 300 20 360 70 C400 110 350 170 320 200 C300 230 270 250 250 290 C230 300 210 290 200 270 C170 230 120 210 90 170 C60 130 40 80 70 40Z"/>
+      <path class="land sa" d="M290 340 C330 320 390 340 420 380 C440 410 420 450 390 490 C370 520 350 570 330 610 C318 620 306 610 305 590 C300 540 285 500 270 460 C258 420 262 360 290 340Z"/>
+      <path class="land" d="M600 60 C650 40 730 50 760 90 C780 120 740 150 700 160 C670 170 630 165 610 140 C590 120 580 80 600 60Z"/>
+      <path class="land" d="M600 230 C660 210 730 240 750 300 C765 350 730 420 690 470 C670 490 650 480 640 450 C625 400 600 350 590 300 C585 270 585 245 600 230Z"/>
+      <path class="route drug" data-r="1" d="M330 380 C300 300 260 260 230 180"/>
+      <path class="route drug" data-r="1" d="M380 380 C470 300 560 200 650 120"/>
+      <path class="route back" data-r="2" d="M210 200 C200 270 250 330 300 400"/>
+      <path class="route back" data-r="2" d="M670 140 C600 260 480 360 400 420"/>
+    </svg>
+    <div class="mlabel" style="left:210px;top:110px"><small>Consumers</small>North America</div>
+    <div class="mlabel" style="left:680px;top:105px"><small>Consumers</small>Europe</div>
+    <div class="mlabel sa" style="left:360px;top:470px"><small>Producers</small>South America</div>
+  </div>
+</section>
+
+<section class="slide" data-part="1" data-scene="night" data-chapter="Every country has a role" data-dim=".85" data-notes="We accept our responsibility. But other countries must accept theirs too. Every country has a role to play: [click] where drugs are produced, [click] where they are sold, [click] and where criminal profits are hidden. [click] So, how can we fight a global problem if we expect only one region to solve it?">
+  <div class="part-tag" style="--pc:var(--jade)"><i>1</i><b>Mariame</b>· Introduction</div>
+  <h2 class="h-l">We accept our responsibility.<br><span class="grad">Others must accept theirs.</span></h2>
+  <div class="roles">
+    <div class="card glass" data-step="1" style="--c:var(--jade)"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 58 V8" stroke="#F5EEE2" stroke-width="3" stroke-linecap="round"/><path d="M32 22 C18 22 10 14 10 6 C24 6 32 12 32 22Z M32 36 C46 36 54 28 54 20 C40 20 32 26 32 36Z" fill="#4FA36E"/></svg><span class="k">Where drugs are</span><h3>Produced</h3></div>
+    <div class="card glass" data-step="2" style="--c:var(--gold)"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 14 H16 L22 42 H50 L56 22 H20" fill="none" stroke="#E9B949" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="52" r="4" fill="#F5EEE2"/><circle cx="46" cy="52" r="4" fill="#F5EEE2"/></svg><span class="k">Where drugs are</span><h3>Sold</h3></div>
+    <div class="card glass" data-step="3" style="--c:var(--coral)"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="18" width="48" height="34" rx="5" fill="none" stroke="#D9572B" stroke-width="3.5"/><path d="M20 18 V12 H44 V18" fill="none" stroke="#D9572B" stroke-width="3.5"/><circle cx="32" cy="35" r="7" fill="#F5EEE2"/></svg><span class="k">Where profits are</span><h3>Hidden</h3></div>
+  </div>
+  <p class="bigq" data-step="4" data-fx="blur" style="margin-top:56px">How can we fight a global problem if we expect <span class="coral">only one region</span> to solve it?</p>
+</section>
+
+<section class="slide" data-part="1" data-scene="night" data-chapter="Our three points" data-dim=".85" data-notes="Our presentation will focus on three main points. [click] First, we will explain the link between supply and demand, and why we must address both. [click] Second, we will discuss how weapons and dirty money support drug trafficking. [click] Finally, we will present solutions based on international cooperation and shared efforts. Our goal is to protect our people and build a safer future together. Let us begin with the link between supply and demand.">
+  <div class="part-tag" style="--pc:var(--jade)"><i>1</i><b>Mariame</b>· Introduction</div>
+  <h2 class="h-l">Our three points.</h2>
+  <div class="agenda">
+    <div class="ag glass" data-step="1" data-fx="left" style="--pc:var(--gold)"><i>1</i><h3>Supply and demand: we must address both</h3><span>Mathys</span></div>
+    <div class="ag glass" data-step="2" data-fx="left" style="--pc:var(--blood)"><i>2</i><h3>How weapons and dirty money feed the trade</h3><span>Nour</span></div>
+    <div class="ag glass" data-step="3" data-fx="left" style="--pc:var(--coral)"><i>3</i><h3>Solutions built on cooperation</h3><span>Beisong</span></div>
+  </div>
+</section>
+
+<!-- ============ PART 2 · MATHYS ============ -->
+
+<section class="slide" data-part="2" data-scene="dusk" data-chapter="An imbalance" data-dim=".85" data-hook="balance" data-notes="Mr. President, Distinguished Delegates, for decades, the international approach to illicit drugs has suffered from a fundamental imbalance: [click] almost all the pressure, blame, and military cost have focused on supply in South America, [click] while far too little responsibility has been taken for demand in major consumer markets.">
+  <div class="part-tag" style="--pc:var(--gold)"><i>2</i><b>Mathys</b>· Supply and demand</div>
+  <h2 class="h-l">A fundamental imbalance.</h2>
+  <div class="balance" id="balance">
+    <div class="fulcrum"></div>
+    <div class="beam"></div>
+    <div class="pan l glass"><span class="k coral">Supply · South America</span><h3>Almost all the pressure</h3>
+      <div class="weights"><b data-step="1" class="pop" data-fx="scale">Pressure</b><b data-step="1" class="pop" data-fx="scale" style="--d:1">Blame</b><b data-step="1" class="pop" data-fx="scale" style="--d:2">Military cost</b></div></div>
+    <div class="pan r glass"><span class="k gold">Demand · consumer markets</span><h3>Far too little responsibility</h3>
+      <div class="weights"><b data-step="2" data-fx="fade">Too little</b></div></div>
+  </div>
+</section>
+
+<section class="slide" data-part="2" data-scene="dusk" data-chapter="Supply and demand" data-dim=".85" data-notes="Let us state a simple economic reality: transnational drug trafficking obeys the law of supply and demand. [click] Without massive, lucrative demand in high-income consumer countries, criminal networks would not have the billions of dollars they use today to corrupt institutions and destabilize our region.">
+  <div class="part-tag" style="--pc:var(--gold)"><i>2</i><b>Mathys</b>· Supply and demand</div>
+  <h2 class="h-l">Trafficking obeys the law<br>of <span class="grad">supply and demand.</span></h2>
+  <div class="chain">
+    <div class="node" data-step="1" style="--d:0"><div class="disc">1</div><span class="k">Consumer countries</span><h3>Massive demand</h3><p>Lucrative, in high-income markets.</p></div>
+    <div class="node" data-step="1" style="--d:1"><div class="disc">2</div><span class="k">Criminal networks</span><h3>Billions of dollars</h3><p>Flow back to the traffickers.</p></div>
+    <div class="node" data-step="1" style="--d:2"><div class="disc">3</div><span class="k">Institutions</span><h3>Corruption</h3><p>The money buys officials.</p></div>
+    <div class="node hot" data-step="1" style="--d:3"><div class="disc">4</div><span class="k">Our region</span><h3>Destabilized</h3><p>We pay for a market we do not control.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-part="2" data-scene="dusk" data-chapter="We pay the price" data-dim=".85" data-notes="In South America, our local communities and law enforcement pay the highest price: [click] in human lives, [click] in violence, [click] and in social instability, [click] for substances that are largely consumed thousands of miles away from our borders.">
+  <div class="part-tag" style="--pc:var(--gold)"><i>2</i><b>Mathys</b>· Supply and demand</div>
+  <h2 class="h-l">We pay the highest price.</h2>
+  <div class="price">
+    <div data-step="1"><b>Human lives</b><span>Our communities and our police officers.</span></div>
+    <div data-step="2"><b>Violence</b><span>Every day, in our cities and our countryside.</span></div>
+    <div data-step="3"><b>Instability</b><span>Weakened institutions, broken trust.</span></div>
+  </div>
+  <div class="far" data-step="4" data-fx="blur"><span class="km grad">Thousands of miles</span><span class="muted">away: that is where<br>most of it is consumed.</span></div>
+</section>
+
+<section class="slide" data-part="2" data-scene="dusk" data-chapter="Close one route…" data-dim=".9" data-hook="routes" data-notes="Focusing exclusively on crop eradication and police crackdowns on our soil while ignoring consumption patterns abroad has proven ineffective. [click] Every time a route is closed in one area, [click] high demand simply pushes traffickers to open another one.">
+  <div class="part-tag" style="--pc:var(--gold)"><i>2</i><b>Mathys</b>· Supply and demand</div>
+  <h2 class="h-l" style="max-width:9ch">Close one route&hellip;</h2>
+  <p class="h-m grad" data-step="2" data-fx="blur" style="margin-top:14px;max-width:11ch">&hellip;another one opens.</p>
+  <p class="lead muted" style="margin-top:40px;max-width:20ch">Eradication and crackdowns alone have proven ineffective.</p>
+  <div class="map">
+    <svg viewBox="0 0 900 640" aria-hidden="true">
+      <path class="land" d="M70 40 C150 10 300 20 360 70 C400 110 350 170 320 200 C300 230 270 250 250 290 C230 300 210 290 200 270 C170 230 120 210 90 170 C60 130 40 80 70 40Z"/>
+      <path class="land sa" d="M290 340 C330 320 390 340 420 380 C440 410 420 450 390 490 C370 520 350 570 330 610 C318 620 306 610 305 590 C300 540 285 500 270 460 C258 420 262 360 290 340Z"/>
+      <path class="land" d="M600 60 C650 40 730 50 760 90 C780 120 740 150 700 160 C670 170 630 165 610 140 C590 120 580 80 600 60Z"/>
+      <path class="land" d="M600 230 C660 210 730 240 750 300 C765 350 730 420 690 470 C670 490 650 480 640 450 C625 400 600 350 590 300 C585 270 585 245 600 230Z"/>
+      <path class="route drug" id="rA" d="M340 360 C340 300 320 260 260 200"/>
+      <path class="route drug" id="rB" d="M300 380 C220 360 170 300 170 200"/>
+      <path class="route drug" id="rC" d="M400 400 C500 380 590 330 620 300 C650 240 660 190 660 150"/>
+    </svg>
+    <div class="xmark" id="xA" style="left:330px;top:285px"><svg viewBox="0 0 58 58"><circle cx="29" cy="29" r="27" fill="#D9572B"/><path d="M19 19 L39 39 M39 19 L19 39" stroke="#0D1211" stroke-width="6" stroke-linecap="round"/></svg></div>
+    <div class="mlabel" style="left:210px;top:110px"><small>Consumers</small>North America</div>
+    <div class="mlabel" style="left:680px;top:105px"><small>Consumers</small>Europe</div>
+    <div class="mlabel sa" style="left:360px;top:470px"><small>Producers</small>South America</div>
+  </div>
+</section>
+
+<section class="slide" data-part="2" data-scene="dusk" data-chapter="Not an empty slogan" data-dim=".85" data-notes="Therefore, shared responsibility cannot remain an empty slogan. Major consumer nations must treat drug consumption as a public health priority, [click] investing seriously in prevention, [click] education, [click] and treatment, [click] instead of shifting the entire burden onto producing and transit countries. Thank you, Mr. President.">
+  <div class="part-tag" style="--pc:var(--gold)"><i>2</i><b>Mathys</b>· Supply and demand</div>
+  <h2 class="h-l">Shared responsibility<br>cannot be <span class="grad">an empty slogan.</span></h2>
+  <p class="lead muted" style="margin-top:22px">Consumer nations: treat drug use as a public health priority.</p>
+  <div class="trio">
+    <div class="card glass pop" data-step="1" data-fx="scale" style="--c:var(--jade)"><span class="k">Invest in</span><h3>Prevention</h3><p>Stop drug use before it starts.</p></div>
+    <div class="card glass pop" data-step="2" data-fx="scale" style="--c:var(--gold)"><span class="k">Invest in</span><h3>Education</h3><p>In schools and in families.</p></div>
+    <div class="card glass pop" data-step="3" data-fx="scale" style="--c:var(--coral)"><span class="k">Invest in</span><h3>Treatment</h3><p>Care for people who use drugs.</p></div>
+  </div>
+  <p class="bigq" data-step="4" data-fx="blur" style="margin-top:44px;font-size:36px">Not the entire burden on <span class="coral">producing and transit countries.</span></p>
+</section>
+
+<!-- ============ PART 3 · NOUR ============ -->
+
+<section class="slide" data-part="3" data-scene="storm" data-chapter="The flow of weapons" data-dim=".85" data-notes="Now, I'm going to talk about another important aspect of drug trafficking: the flow of weapons and dirty money. First, let's talk about weapons. Drug trafficking and illegal arms trafficking are closely connected. [click] Criminal organizations need weapons to protect their business, [click] intimidate their rivals [click] and control territories. These weapons make criminal groups more powerful and increase violence. [click] So, drugs generate money, while weapons help criminals protect their business.">
+  <div class="part-tag" style="--pc:var(--blood)"><i>3</i><b>Nour</b>· Weapons and dirty money</div>
+  <h2 class="h-l">Drugs and guns<br><span class="grad">travel together.</span></h2>
+  <div class="trio">
+    <div class="card glass" data-step="1" style="--c:var(--coral)"><span class="k">Weapons to</span><h3>Protect the business</h3><p>Shipments, labs and money.</p></div>
+    <div class="card glass" data-step="2" style="--c:var(--coral)"><span class="k">Weapons to</span><h3>Intimidate rivals</h3><p>And anyone who resists.</p></div>
+    <div class="card glass" data-step="3" style="--c:var(--coral)"><span class="k">Weapons to</span><h3>Control territory</h3><p>More guns, more power, more violence.</p></div>
+  </div>
+  <p class="bigq" data-step="4" data-fx="blur" style="margin-top:50px">Drugs generate <span class="gold">money</span>. Weapons <span class="coral">protect</span> the business.</p>
+</section>
+
+<section class="slide" data-part="3" data-scene="storm" data-chapter="Dirty money" data-dim=".85" data-notes="Now, let's look at the financial side: dirty money. Drug trafficking generates huge amounts of illegal money. However, criminals cannot use all this money openly because its origin is illegal. That's why they use a process called money laundering. Money laundering means making illegal money appear legal. [click] For example, criminal organizations can use fake businesses, restaurants or international financial transactions to hide the real origin of their profits. [click] This allows them to reinvest their money and continue their criminal activities.">
+  <div class="part-tag" style="--pc:var(--blood)"><i>3</i><b>Nour</b>· Weapons and dirty money</div>
+  <h2 class="h-l">Money laundering:<br><span class="grad">making illegal money look legal.</span></h2>
+  <div class="chain">
+    <div class="node hot"><div class="disc"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="18" width="52" height="30" rx="4" fill="none" stroke="#0D1211" stroke-width="4"/><circle cx="32" cy="33" r="8" fill="#0D1211"/></svg></div><span class="k">Start</span><h3>Dirty money</h3><p>Huge cash profits that cannot be used openly.</p></div>
+    <div class="node" data-step="1" style="--d:0"><div class="disc">1</div><span class="k">Hide it in</span><h3>Fake businesses</h3><p>Companies that exist only on paper.</p></div>
+    <div class="node" data-step="1" style="--d:1"><div class="disc">2</div><span class="k">Mix it into</span><h3>Restaurants</h3><p>Cash businesses with invented sales.</p></div>
+    <div class="node" data-step="1" style="--d:2"><div class="disc">3</div><span class="k">Move it through</span><h3>Transfers abroad</h3><p>International transactions blur the trail.</p></div>
+  </div>
+  <p class="verdict" data-step="2" data-fx="blur">The money comes out <span class="jade">"clean"</span>, and is <span class="coral">reinvested in crime.</span></p>
+</section>
+
+<section class="slide" data-part="3" data-scene="storm" data-chapter="Mexico and the United States" data-dim=".9" data-hook="cycleN" data-notes="Let's take a concrete example: Mexico and the United States. [click] Some weapons legally purchased in the United States are diverted into illegal markets and end up in the hands of Mexican drug cartels. [click] At the same time, drug trafficking generates huge profits that help these criminal organizations finance their activities, including buying weapons. [click] This creates a vicious cycle: drug money finances weapons, and weapons help protect the drug business. This example shows that the problem goes beyond national borders. Different countries and actors are involved, which makes international cooperation essential.">
+  <div class="part-tag" style="--pc:var(--blood)"><i>3</i><b>Nour</b>· Weapons and dirty money</div>
+  <div class="cyc-wrap">
+    <div class="cycle" id="cycN"></div>
+    <div class="cycle-side">
+      <h2 class="h-m">A vicious cycle:<br><span class="grad">Mexico and the United States.</span></h2>
+      <div data-step="1" style="margin-top:36px"><div class="stat grad num"><span class="count" data-to="70" data-suffix=" %">0</span></div>
+        <p>of the guns seized in Mexico and traced (2014 to 2018) came from the United States.</p>
+        <p class="src" style="margin-top:10px">Source: US Government Accountability Office, GAO-21-322 (2021).</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-part="3" data-scene="storm" data-chapter="The question" data-dim=".75" data-notes="To conclude my part, drug trafficking is not just about producing and selling drugs. It is also supported by international financial and weapons networks. [click] This brings us to an important question: how can countries work together to break this cycle?">
+  <div class="part-tag" style="--pc:var(--blood)"><i>3</i><b>Nour</b>· Weapons and dirty money</div>
+  <h2 class="h-l" style="max-width:20ch">Not just producing and selling drugs: <span class="muted">a global network of weapons and money.</span></h2>
+  <p class="quote-big" data-step="1" data-fx="blur" style="margin-top:70px;max-width:17ch">How can countries work together to <span class="grad">break this cycle?</span></p>
+</section>
+
+<!-- ============ PART 4 · BEISONG ============ -->
+
+<section class="slide" data-part="4" data-scene="dawn" data-chapter="Breaking the cycle" data-dim=".88" data-hook="cycleB" data-notes="Thank you, Nour. You asked: how can countries work together to break this cycle? Here is our answer. The cycle has three links: demand, money and weapons. [click] [click] [click] No country can cut all three alone. So we cut each link, together.">
+  <div class="part-tag" style="--pc:var(--coral)"><i>4</i><b>Beisong</b>· Solutions and conclusion</div>
+  <div class="cyc-wrap">
+    <div class="cycle" id="cycB"></div>
+    <div class="cycle-side">
+      <h2 class="h-l">Three links.<br><span class="grad">Three cuts.</span></h2>
+      <p>The cycle runs on demand, money and weapons. Every link crosses a border, so no country can cut it alone.</p>
+      <p class="bigq" data-step="3" data-fx="blur" style="font-size:40px">We cut each link, <span class="jade">together.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-part="4" data-scene="dawn" data-chapter="Three cuts" data-dim=".88" data-notes="First, cut the money: [click] share financial intelligence between countries, apply the standards of the FATF, and seize criminal assets. Second, cut the weapons: [click] trace every firearm, from the factory to the border. Remember: 70 % of the guns traced in Mexico came from the United States. Third, cut the reasons to buy and to grow: [click] prevention and treatment in consumer countries, and real alternatives for farmers in ours. In Peru, more than 8,000 coca-growing families moved to cocoa and coffee with UN support.">
+  <div class="part-tag" style="--pc:var(--coral)"><i>4</i><b>Beisong</b>· Solutions and conclusion</div>
+  <h2 class="h-l">Cut every link of the chain.</h2>
+  <div class="cuts">
+    <div class="card glass pop" data-step="1" data-fx="scale" style="--c:var(--gold)">
+      <span class="k">Cut 1 · Money</span>
+      <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="18" width="52" height="30" rx="4" fill="none" stroke="#F5EEE2" stroke-width="3"/><circle cx="32" cy="33" r="8" fill="none" stroke="#E9B949" stroke-width="3.5"/><path d="M10 56 L54 10" stroke="#E9B949" stroke-width="4" stroke-linecap="round"/></svg>
+      <h3>Follow the money</h3>
+      <ul><li>Share financial intelligence between countries</li><li>Apply the FATF anti-laundering standards everywhere</li><li>Seize criminal assets</li></ul>
+      <div class="fig"><b>Seize it</b><span>and turn it into public good (next slide)</span></div>
+    </div>
+    <div class="card glass pop" data-step="2" data-fx="scale" style="--c:var(--coral)">
+      <span class="k">Cut 2 · Weapons</span>
+      <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 24 H48 L56 30 V36 H30 L26 50 H16 L20 36 H8Z" fill="none" stroke="#F5EEE2" stroke-width="3" stroke-linejoin="round"/><path d="M10 58 L56 8" stroke="#D9572B" stroke-width="4" stroke-linecap="round"/></svg>
+      <h3>Trace every gun</h3>
+      <ul><li>Mark and trace firearms from factory to buyer</li><li>Control what crosses the borders southward</li><li>Apply the UN Firearms Protocol</li></ul>
+      <div class="fig"><b class="num">70 %</b><span>of guns traced in Mexico came from the US (GAO)</span></div>
+    </div>
+    <div class="card glass pop" data-step="3" data-fx="scale" style="--c:var(--jade)">
+      <span class="k">Cut 3 · Demand and supply</span>
+      <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 58 V8" stroke="#F5EEE2" stroke-width="3" stroke-linecap="round"/><path d="M32 22 C18 22 10 14 10 6 C24 6 32 12 32 22Z" fill="#4FA36E"/><path d="M32 36 C46 36 54 28 54 20 C40 20 32 26 32 36Z" fill="#4FA36E"/><path d="M32 50 C20 50 14 44 14 38 C26 38 32 42 32 50Z" fill="#E9B949"/></svg>
+      <h3>Remove the reasons</h3>
+      <ul><li>Prevention and treatment where drugs are bought</li><li>Real alternatives where coca is grown: cocoa, coffee, roads, land titles</li></ul>
+      <div class="fig"><b class="num"><span class="count" data-to="8000" data-prefix="+ ">0</span></b><span>Peruvian families left coca with UNODC support</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-part="4" data-scene="dawn" data-chapter="Our proposal" data-dim=".88" data-hook="fund" data-notes="Concretely, we propose a Shared Responsibility Fund. [click] It is financed by consumer countries, and by the assets seized from traffickers: criminal money turned into public good. [click] [click] It pays for alternative development in producing regions, and for prevention and treatment where drugs are consumed. [click] And every year, each country reports its results to the UN Commission on Narcotic Drugs.">
+  <div class="part-tag" style="--pc:var(--coral)"><i>4</i><b>Beisong</b>· Solutions and conclusion</div>
+  <h2 class="h-m">Our proposal: a <span class="grad">Shared Responsibility Fund</span>.</h2>
+  <div class="flowf">
+    <div class="ins">
+      <div class="side glass" data-step="1" data-fx="left"><span class="k gold">Paid by</span><h3>Consumer countries</h3><p>In line with their share of demand.</p></div>
+      <div class="side glass" data-step="1" data-fx="left" style="--d:1"><span class="k gold">Paid by</span><h3>Seized criminal assets</h3><p>Drug money turned into public good.</p></div>
+    </div>
+    <div class="core glass pop" data-step="2" data-fx="scale"><div><div class="k">UN fund</div><h3>Shared Responsibility</h3></div></div>
+    <div class="outs">
+      <div class="side glass" data-step="3"><span class="k jade">Pays for</span><h3>Alternative development</h3><p>Legal crops, schools and roads where coca grows.</p></div>
+      <div class="side glass" data-step="3" style="--d:1"><span class="k jade">Pays for</span><h3>Prevention and treatment</h3><p>Where drugs are consumed.</p></div>
+    </div>
+    <div class="pipe l" data-step="2" data-fx="fade"></div>
+    <div class="pipe r" data-step="3" data-fx="fade"></div>
+  </div>
+  <div class="report glass" data-step="4"><b>Every year</b>Each country reports its results to the UN Commission on Narcotic Drugs.</div>
+</section>
+
+<section class="slide" data-part="4" data-scene="sunrise" data-chapter="Conclusion" data-dim=".75" data-notes="To conclude. [click] Mariame showed that this is a shared problem. Mathys showed that supply exists because demand exists. Nour showed how weapons and dirty money keep the cycle turning. And our answer is to cut every link, together. [click] We accept our part of the responsibility. We ask every country to accept theirs.">
+  <div class="part-tag" style="--pc:var(--coral)"><i>4</i><b>Beisong</b>· Solutions and conclusion</div>
+  <h2 class="h-l">One chain. One responsibility.</h2>
+  <div class="chain">
+    <div class="node" data-step="1" style="--d:0"><div class="disc" style="border-color:var(--jade)">1</div><span class="k">Mariame</span><h3>A shared problem</h3><p>Violence here, demand elsewhere.</p></div>
+    <div class="node" data-step="1" style="--d:1"><div class="disc" style="border-color:var(--gold)">2</div><span class="k">Mathys</span><h3>Supply needs demand</h3><p>Close a route, another opens.</p></div>
+    <div class="node" data-step="1" style="--d:2"><div class="disc" style="border-color:var(--blood)">3</div><span class="k">Nour</span><h3>Guns and money</h3><p>They keep the cycle turning.</p></div>
+    <div class="node hot" data-step="1" style="--d:3"><div class="disc">4</div><span class="k">Beisong</span><h3>Cut every link</h3><p>Together, through one shared fund.</p></div>
+  </div>
+  <p class="verdict" data-step="2" data-fx="blur">We accept our part. <span class="grad">We ask every country to accept theirs.</span></p>
+</section>
+
+<section class="slide" data-part="4" data-scene="sunrise" data-chapter="Thank you" data-dim=".45" data-hook="finale" data-notes="Drug trafficking crosses borders. Our response must cross borders too. This is not a South American problem. It is our problem, all of us. Thank you, Mr. President.">
+  <div class="finale">
+    <p class="eyebrow">Drug trafficking · a shared responsibility</p>
+    <h1 class="h-xl">Our response must<br><span class="grad">cross borders too.</span></h1>
+    <p class="quote">Not a South American problem. Our problem, all of us.</p>
+    <p class="src" style="margin-top:46px;font-size:16px">THANK YOU, MR. PRESIDENT</p>
+  </div>
+</section>
+
+</main>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div id="hud">
+  <div class="tl">
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="12" fill="#E9B949"/><g stroke="#E9B949" stroke-width="4" stroke-linecap="round"><path d="M32 4v8M32 52v8M4 32h8M52 32h8M12 12l6 6M46 46l6 6M12 52l6-6M46 18l6-6"/></g></svg>
+    <span class="brand">Shared responsibility</span>
+  </div>
+  <div class="tr">
+    <span id="speaker"><i>1</i><span id="spName">Mariame</span></span>
+    <span class="pill" id="partTimer" title="This speaker's time (click to reset)">00:00 / 02:15</span>
+    <span class="pill" id="totalTimer" title="Total time (click to reset)">00:00 / 10:00</span>
+  </div>
+  <div id="dots"></div>
+  <div id="parts"></div>
+  <div id="progress"><i></i></div>
+</div>
+<div id="hint"><kbd>→</kbd> or click to advance · <kbd>N</kbd> notes · <kbd>F</kbd> fullscreen · <kbd>1</kbd>–<kbd>4</kbd> jump to a speaker</div>
+<div id="notes" hidden><b id="notesHead">Notes</b><span id="notesText"></span></div>
+
+<script>
+(() => {
+const STATIC = location.search.includes('static');
+if(STATIC) document.documentElement.classList.add('static');
+const RM = STATIC || matchMedia('(prefers-reduced-motion: reduce)').matches;
+const stage = document.getElementById('stage');
+const slides = [...document.querySelectorAll('.slide')];
+const fr = v => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const PARTS = {1:{name:'Mariame',c:'var(--jade)'},2:{name:'Mathys',c:'var(--gold)'},3:{name:'Nour',c:'var(--blood)'},4:{name:'Beisong',c:'var(--coral)'}};
+const LIMIT = 135, TOTAL = 600;
+let si = 0, step = 0, scale = 1;
+
+function fit(){
+  scale = Math.min(innerWidth/1600, innerHeight/900);
+  stage.style.transform = `translate(-50%,-50%) scale(${scale})`;
+  sizeCanvas(amb); sizeCanvas(fxc);
+}
+
+const stepOf = el => { const s = el.closest('[data-step]'); return s ? +s.dataset.step : 0; };
+const maxStep = s => Math.max(0, ...[...s.querySelectorAll('[data-step]')].map(e => +e.dataset.step));
+
+function countUp(el, on){
+  const to = +el.dataset.to, pre = el.dataset.prefix||'', suf = el.dataset.suffix||'';
+  if(!on){ el._run = false; el.textContent = pre + fr(0) + suf; return; }
+  if(el._run) return; el._run = true;
+  const t0 = performance.now(), dur = RM ? 1 : 1500;
+  const tick = t => { const p = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-p,4);
+    el.textContent = pre + fr(to*e) + suf; if(p<1 && el._run) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+function resetSlide(s){
+  s.querySelectorAll('[data-step]').forEach(e=>e.classList.remove('go'));
+  s.querySelectorAll('.count').forEach(c=>countUp(c,false));
+}
+function render(){
+  slides.forEach((s,i)=>{
+    const act = i===si;
+    s.classList.toggle('active',act); s.classList.toggle('past',i<si);
+    if(act){
+      clearTimeout(s._reset);
+      s.querySelectorAll('[data-step]').forEach(e=>e.classList.toggle('go', +e.dataset.step<=step));
+      s.querySelectorAll('.count').forEach(c=>countUp(c, stepOf(c)<=step));
+    } else if(s._wasActive){
+      clearTimeout(s._reset);
+      s._reset = setTimeout(()=>{ if(slides[si]!==s) resetSlide(s); }, 1100);
+    }
+    s._wasActive = act;
+  });
+  const s = slides[si], part = +s.dataset.part;
+  setPart(part);
+  document.getElementById('notesHead').textContent = PARTS[part].name + ' · ' + (s.dataset.chapter||'');
+  document.getElementById('notesText').textContent = s.dataset.notes||'';
+  const total = slides.reduce((a,x)=>a+maxStep(x)+1,0);
+  const done = slides.slice(0,si).reduce((a,x)=>a+maxStep(x)+1,0)+step+1;
+  document.querySelector('#progress i').style.width = (done/total*100)+'%';
+  dotEls.forEach((d,i)=>d.classList.toggle('cur',i===si));
+  scrim.style.opacity = s.dataset.dim ?? 1;
+  ambientMode(s.dataset.scene);
+  const h = hooks[s.dataset.hook]; if(h) h(s, step);
+  try{ history.replaceState(null,'','#s'+(si+1)); }catch(e){}
+}
+function go(i, st=0){ si = Math.max(0,Math.min(slides.length-1,i)); step = st; render(); }
+function next(){
+  hideHint(); startClock();
+  if(step < maxStep(slides[si])) { step++; render(); }
+  else if(si < slides.length-1) go(si+1,0);
+}
+function prev(){
+  if(step>0){ step--; render(); }
+  else if(si>0) go(si-1, maxStep(slides[si-1]));
+}
+
+/* HUD: speaker chip, per-speaker clock, total clock */
+const scrim = document.getElementById('scrim');
+const dots = document.getElementById('dots'), dotEls = [];
+slides.forEach((s,i)=>{
+  if(i>0 && s.dataset.part!==slides[i-1].dataset.part){ dots.appendChild(document.createElement('b')); }
+  const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Slide '+(i+1)+': '+(s.dataset.chapter||'')); b.onclick=e=>{e.stopPropagation(); go(i,0);}; dots.appendChild(b); dotEls.push(b);
+});
+const partsBar = document.getElementById('parts');
+[1,2,3,4].forEach(p=>{ const n = slides.filter(s=>+s.dataset.part===p).length; const sp=document.createElement('span'); sp.style.flex=n; sp.style.background=PARTS[p].c; sp.style.opacity=.55; partsBar.appendChild(sp); });
+const spEl = document.getElementById('speaker'), spName = document.getElementById('spName');
+const partEl = document.getElementById('partTimer'), totalEl = document.getElementById('totalTimer');
+let curPart = null, tTotal = null, tPart = null, ticking = false;
+const mmss = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+function setPart(p){
+  if(p===curPart) return; curPart = p;
+  spEl.style.setProperty('--pc', PARTS[p].c); spEl.querySelector('i').textContent = p; spName.textContent = PARTS[p].name;
+  if(tTotal!==null) tPart = Date.now();
+  tick();
+}
+function tick(){
+  const now = Date.now();
+  const ps = tPart===null ? 0 : Math.floor((now-tPart)/1000), ts = tTotal===null ? 0 : Math.floor((now-tTotal)/1000);
+  partEl.textContent = mmss(ps)+' / 02:15'; partEl.classList.toggle('late', ps>LIMIT);
+  totalEl.textContent = mmss(ts)+' / 10:00'; totalEl.classList.toggle('late', ts>TOTAL);
+}
+function startClock(){ if(tTotal===null){ tTotal = tPart = Date.now(); if(!ticking){ ticking=true; setInterval(tick,1000); } tick(); } }
+partEl.addEventListener('click', e=>{ e.stopPropagation(); startClock(); tPart = Date.now(); tick(); });
+totalEl.addEventListener('click', e=>{ e.stopPropagation(); tTotal = tPart = Date.now(); if(!ticking){ ticking=true; setInterval(tick,1000); } tick(); });
+const hint = document.getElementById('hint');
+function hideHint(){ hint.style.opacity = 0; }
+
+addEventListener('keydown', e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){ e.preventDefault(); next(); }
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){ e.preventDefault(); prev(); }
+  else if(e.key==='Home') go(0); else if(e.key==='End') go(slides.length-1, maxStep(slides[slides.length-1]));
+  else if(e.key==='n'||e.key==='N'){ const n=document.getElementById('notes'); n.hidden=!n.hidden; }
+  else if(e.key==='f'||e.key==='F'){ try{ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(()=>{}); }catch(err){} }
+  else if(['1','2','3','4'].includes(e.key)){ go(slides.findIndex(s=>s.dataset.part===e.key)); }
+});
+document.getElementById('viewport').addEventListener('click', e=>{ (e.clientX < innerWidth*0.2) ? prev() : next(); });
+let tx=null; addEventListener('touchstart',e=>{ tx=e.touches[0].clientX; },{passive:true});
+addEventListener('touchend',e=>{ if(tx===null) return; const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>50) (dx<0?next:prev)(); tx=null; });
+
+/* canvases */
+const amb = document.getElementById('ambient'), actx = amb.getContext('2d');
+const fxc = document.getElementById('fx'), fctx = fxc.getContext('2d');
+const DPR = Math.min(2, devicePixelRatio||1);
+function sizeCanvas(c){ c.width = innerWidth*DPR; c.height = innerHeight*DPR; c.getContext('2d').setTransform(DPR,0,0,DPR,0,0); }
+
+/* living Andes: night (Mariame) → dusk (Mathys) → storm (Nour) → dawn and sunrise (Beisong) */
+const SCENES = {
+  night:   {top:[8,14,20],  bot:[28,40,52],  sun:[230,226,210], sunY:.22, sunA:.45, far:[44,58,70],  near:[10,16,16], snow:[200,214,226], snowA:.35, mist:[170,190,200], mistA:.08, star:1},
+  dusk:    {top:[22,22,40], bot:[120,64,60], sun:[240,150,100], sunY:.62, sunA:.7, far:[70,60,78],  near:[14,16,18], snow:[230,180,170], snowA:.45, mist:[220,170,150], mistA:.12, star:.5},
+  storm:   {top:[16,8,12],  bot:[70,22,28],  sun:[200,80,70],   sunY:.75, sunA:.25, far:[52,30,38],  near:[10,8,10],  snow:[160,120,130], snowA:.3, mist:[140,70,80],  mistA:.12, star:.15},
+  dawn:    {top:[24,30,48], bot:[214,128,88], sun:[255,206,140], sunY:.56, sunA:1,  far:[102,96,118], near:[20,26,26], snow:[255,214,190], snowA:.7,  mist:[255,220,200], mistA:.2,  star:.25},
+  sunrise: {top:[42,66,92], bot:[244,190,128], sun:[255,232,180], sunY:.30, sunA:1,  far:[118,132,146],near:[26,40,36], snow:[255,246,236], snowA:.9,  mist:[255,244,228], mistA:.28, star:0}
+};
+const cur = JSON.parse(JSON.stringify(SCENES.night)); let tgt = SCENES.night;
+function ambientMode(name){ tgt = SCENES[name]||SCENES.night; if(RM) Object.assign(cur, JSON.parse(JSON.stringify(tgt))); }
+const lerp=(a,b,k)=>a+(b-a)*k;
+function stepScene(k){ for(const key in tgt){ const v=tgt[key]; if(Array.isArray(v)) cur[key]=cur[key].map((c,i)=>lerp(c,v[i],k)); else cur[key]=lerp(cur[key],v,k); } }
+const rgb=(c,a=1)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+const mix=(a,b,k)=>a.map((v,i)=>lerp(v,b[i],k));
+let seedN=11; const rnd=()=>{ seedN=(seedN*16807)%2147483647; return seedN/2147483647; };
+const LAYERS=[0,1,2,3].map(i=>{
+  const base=.56+i*.08, peaks=[], n=7+i*3;
+  for(let p=0;p<n;p++) peaks.push({c:rnd()*1.3, h:(.16+rnd()*.2)*(1-i*.2), w:.05+rnd()*.06});
+  const pts=[]; for(let x=0;x<=1.3;x+=.004){ let y=0; for(const p of peaks){ const d=Math.abs(x-p.c)/p.w; y=Math.max(y,p.h*Math.max(0,1-d*.9)); } y+=.006*Math.sin(x*90+i)+.012*Math.sin(x*23+i*3); pts.push([x,base-y]); }
+  return {pts, base};
+});
+const stars=[...Array(140)].map(()=>({x:rnd(), y:rnd()*.5, r:.4+rnd()*1.2, p:rnd()*6}));
+const mists=[...Array(6)].map(()=>({x:rnd()*1.3, y:.6+rnd()*.2, w:.3+rnd()*.3, h:.04+rnd()*.04, v:.00005+rnd()*.00008}));
+let condors=[], nextCondor=1500;
+let mx = innerWidth/2, my = innerHeight/2;
+addEventListener('pointermove', e=>{ mx=e.clientX; my=e.clientY; });
+
+function drawAmbient(t){
+  const W=innerWidth, H=innerHeight; stepScene(RM?1:.02);
+  const px=(mx/W-.5), py=(my/H-.5);
+  const g=actx.createLinearGradient(0,0,0,H*.8); g.addColorStop(0,rgb(cur.top)); g.addColorStop(1,rgb(cur.bot));
+  actx.fillStyle=g; actx.fillRect(0,0,W,H);
+  if(cur.star>.01) for(const s of stars){ actx.fillStyle=`rgba(255,255,255,${cur.star*(.4+.4*Math.sin(t/900+s.p))})`; actx.beginPath(); actx.arc(s.x*W, s.y*H, s.r, 0, 6.28); actx.fill(); }
+  const sx=W*.84-px*12, sy=H*cur.sunY, sr=Math.min(W,H)*.055;
+  const sg=actx.createRadialGradient(sx,sy,0,sx,sy,sr*7); sg.addColorStop(0,rgb(cur.sun,.5*cur.sunA)); sg.addColorStop(1,rgb(cur.sun,0));
+  actx.fillStyle=sg; actx.fillRect(0,0,W,H);
+  actx.fillStyle=rgb(cur.sun,.92*cur.sunA); actx.beginPath(); actx.arc(sx,sy,sr,0,6.28); actx.fill();
+  LAYERS.forEach((L,i)=>{
+    const k=i/(LAYERS.length-1), col=mix(cur.far,cur.near,k), off=(px*(10+i*18))/W + .1 + (RM?0:t*.0000012*(i+1))%0.15;
+    const yy = y => y*H + py*(4+i*7);
+    actx.fillStyle=rgb(col); actx.beginPath(); actx.moveTo(0,H);
+    for(const [x,y] of L.pts){ const X=(x-off)*W; if(X<-20||X>W+20) continue; actx.lineTo(X, yy(y)); }
+    actx.lineTo(W,H); actx.closePath(); actx.fill();
+    if(i<2){
+      actx.save(); actx.beginPath(); actx.rect(0,0,W,yy(L.base-.13)); actx.clip();
+      actx.fillStyle=rgb(cur.snow,cur.snowA*(1-i*.4)); actx.beginPath(); actx.moveTo(0,H);
+      for(const [x,y] of L.pts){ const X=(x-off)*W; if(X<-20||X>W+20) continue; actx.lineTo(X, yy(y)); }
+      actx.lineTo(W,H); actx.closePath(); actx.fill(); actx.restore();
+    }
+    const hz=actx.createLinearGradient(0,H*.4,0,H*.85); hz.addColorStop(0,rgb(cur.mist,0)); hz.addColorStop(1,rgb(cur.mist,cur.mistA*(1-k)));
+    actx.fillStyle=hz; actx.fillRect(0,H*.4,W,H*.45);
+    if(i===2) for(const m of mists){ m.x-= RM?0:m.v*16; if(m.x<-.4) m.x=1.4;
+      const mxp=m.x*W - px*20, myp=m.y*H, rr=m.w*W*.5; const mg=actx.createRadialGradient(mxp,myp,0,mxp,myp,rr);
+      mg.addColorStop(0,rgb(cur.mist,cur.mistA*1.4)); mg.addColorStop(1,rgb(cur.mist,0));
+      actx.save(); actx.translate(mxp,myp); actx.scale(1,m.h/m.w*2.2); actx.translate(-mxp,-myp);
+      actx.fillStyle=mg; actx.beginPath(); actx.arc(mxp,myp,rr,0,6.28); actx.fill(); actx.restore(); }
+  });
+  if(!RM && t>nextCondor){ nextCondor=t+9000+Math.random()*10000; condors.push({x:-60, y:H*(.14+Math.random()*.18), v:.35+Math.random()*.2, ph:Math.random()*6, s:1+Math.random()*.6}); }
+  condors=condors.filter(b=>b.x<W+80);
+  actx.strokeStyle=rgb(cur.near,.85); actx.lineWidth=2;
+  for(const b of condors){ b.x+=b.v; const yb=b.y+Math.sin(t/2200+b.ph)*10, f=Math.sin(t/1400+b.ph)*3, w=22*b.s;
+    actx.beginPath(); actx.moveTo(b.x-w,yb-4-f); actx.quadraticCurveTo(b.x-w*.45,yb-6,b.x,yb); actx.quadraticCurveTo(b.x+w*.45,yb-6,b.x+w,yb-4-f); actx.stroke(); }
+}
+
+/* sparks */
+let sparks = [];
+function burst(x,y,n=90){
+  if(RM) return;
+  const cols=['#E9B949','#D9572B','#4FA36E','#F5EEE2','#EE8A5E'];
+  for(let i=0;i<n;i++){ const a=Math.random()*6.28, v=2+Math.random()*6;
+    sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,c:cols[i%cols.length],s:2+Math.random()*2.5}); }
+}
+function burstAt(el,n){ const r=el.getBoundingClientRect(); burst(r.left+r.width/2, r.top+r.height/2, n); }
+function drawFx(){
+  fctx.clearRect(0,0,innerWidth,innerHeight);
+  sparks = sparks.filter(p=>p.life>0);
+  for(const p of sparks){ p.x+=p.vx; p.y+=p.vy; p.vy+=.05; p.vx*=.97; p.life-=.016;
+    fctx.globalAlpha=Math.max(0,p.life); fctx.fillStyle=p.c; fctx.beginPath(); fctx.arc(p.x,p.y,p.s,0,6.28); fctx.fill(); }
+  fctx.globalAlpha=1;
+}
+function loop(t){ drawAmbient(t); drawFx(); requestAnimationFrame(loop); }
+
+/* cycle diagram: four nodes on a ring, arrows between them, optional cut marks */
+function buildCycle(el, nodes, cuts){
+  const R=230, C=320, pos=a=>[C+R*Math.cos(a), C+R*Math.sin(a)];
+  const angs=[-Math.PI/2, 0, Math.PI/2, Math.PI];
+  let svg=`<svg viewBox="0 0 640 640" aria-hidden="true"><circle class="ring" cx="${C}" cy="${C}" r="${R}"/>`;
+  angs.forEach((a,i)=>{ const a0=a+0.42, a1=angs[(i+1)%4]+(i===3?2*Math.PI:0)-0.42; const [x0,y0]=pos(a0),[x1,y1]=pos(a1);
+    svg+=`<path class="arc" data-i="${i}" style="stroke:${nodes[i].arc}" d="M${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1}"/>`;
+    const [hx,hy]=pos(a1), ang=a1*180/Math.PI+90; svg+=`<path class="arc" data-i="${i}" style="stroke:${nodes[i].arc};stroke-dasharray:none" d="M-10 -9 L2 0 L-10 9" transform="translate(${hx} ${hy}) rotate(${ang})" fill="none"/>`;
+  });
+  svg+='</svg>';
+  let html=svg;
+  angs.forEach((a,i)=>{ const [x,y]=pos(a); html+=`<div class="cnode" style="left:${x}px;top:${y}px;--c:${nodes[i].c}"><div>${nodes[i].flag?`<span class="flag">${nodes[i].flag}</span>`:''}<b>${nodes[i].t}</b><small>${nodes[i].s}</small></div></div>`; });
+  (cuts||[]).forEach(c=>{ const a=angs[c.i]+Math.PI/4; const [x,y]=[C+(R)*Math.cos(a), C+(R)*Math.sin(a)];
+    html+=`<div class="cut" data-step="${c.step}" data-fx="fade" data-arc="${c.i}" style="left:${x}px;top:${y}px"><i><svg viewBox="0 0 34 34"><circle cx="9" cy="9" r="5" fill="none" stroke="#0D1211" stroke-width="3"/><circle cx="9" cy="25" r="5" fill="none" stroke="#0D1211" stroke-width="3"/><path d="M13 12 L30 26 M13 22 L30 8" stroke="#0D1211" stroke-width="3" stroke-linecap="round"/></svg></i></div>`; });
+  el.innerHTML=html;
+}
+buildCycle(document.getElementById('cycN'), [
+  {t:'Drugs', s:'go north', flag:'Mexico → US', c:'var(--gold)', arc:'#E9B949'},
+  {t:'Profits', s:'billions', flag:'US market', c:'var(--gold)', arc:'#E9B949'},
+  {t:'Guns', s:'go south', flag:'US → Mexico', c:'var(--coral)', arc:'#D9572B'},
+  {t:'Cartels', s:'stronger', flag:'Mexico', c:'var(--blood)', arc:'#D9572B'}
+]);
+buildCycle(document.getElementById('cycB'), [
+  {t:'Demand', s:'consumer markets', c:'var(--gold)', arc:'#E9B949'},
+  {t:'Money', s:'laundered', c:'var(--gold)', arc:'#E9B949'},
+  {t:'Weapons', s:'trafficked', c:'var(--coral)', arc:'#D9572B'},
+  {t:'Cartels', s:'and coca fields', c:'var(--blood)', arc:'#D9572B'}
+], [{i:0,step:1},{i:1,step:2},{i:2,step:3}]);
+
+/* hooks */
+const hooks = {};
+hooks.world = (s, st) => { s.querySelectorAll('.route').forEach(r=>r.classList.toggle('on', st >= +r.dataset.r)); };
+hooks.balance = (s, st) => { const b=s.querySelector('.balance'); b.classList.toggle('tilt2', st>=1); };
+hooks.routes = (s, st) => {
+  const A=s.querySelector('#rA'), B=s.querySelector('#rB'), C=s.querySelector('#rC'), X=s.querySelector('#xA');
+  A.classList.add('on'); A.classList.toggle('dead', st>=1); X.classList.toggle('go', st>=1);
+  B.classList.toggle('on', st>=2); C.classList.toggle('on', st>=2);
+  if(st===1 && !RM) setTimeout(()=>{ if(slides[si]===s) burstAt(X,40); }, 300);
+};
+hooks.cycleN = (s, st) => { s.querySelectorAll('.arc').forEach(a=>{ const i=+a.dataset.i; a.classList.toggle('on', (i===0||i===2) ? st>=1 : st>=2); a.classList.toggle('heat', st>=3); }); if(st===3) burstAt(s.querySelector('.cycle'),60); };
+hooks.cycleB = (s, st) => {
+  s.querySelectorAll('.arc').forEach(a=>{ const i=+a.dataset.i; a.classList.add('on'); a.classList.toggle('snipped', i<3 && st>=i+1); });
+  const c=s.querySelector(`.cut[data-step="${st}"]`); if(c && st>0) setTimeout(()=>{ if(slides[si]===s) burstAt(c,40); }, 300);
+};
+hooks.fund = (s, st) => { if(st===2) setTimeout(()=>{ if(slides[si]===s) burstAt(s.querySelector('.core'),60); }, 600); };
+let finDone=false;
+hooks.finale = s => { if(finDone) return; finDone=true; setTimeout(()=>{ if(slides[si]===s) burstAt(s.querySelector('.h-xl'),160); }, 700); };
+
+addEventListener('pointermove', e=>{
+  if(RM) return;
+  const dx=(e.clientX/innerWidth-.5), dy=(e.clientY/innerHeight-.5);
+  slides[si].querySelectorAll('.core,.finale .h-xl,.cycle,.map').forEach(el=>{ el.style.translate = `${dx*-14}px ${dy*-9}px`; });
+});
+
+addEventListener('resize', fit);
+fit();
+const m = location.hash.match(/^#s(\d+)(?:\.(\d+))?$/); go(m ? +m[1]-1 : 0, m && m[2] ? +m[2] : 0);
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
