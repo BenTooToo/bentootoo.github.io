@@ -226,11 +226,14 @@ kbd{font-family:var(--f-mono);border:1px solid var(--line-d);border-radius:5px;p
 .cuts .fig > span{font-size:15px;color:var(--mist)}
 
 /* ---------- fund ---------- */
-.flowf{display:grid;grid-template-columns:1fr 340px 1fr;align-items:center;margin-top:56px;position:relative}
+.flowf{display:grid;grid-template-columns:1fr 560px 1fr;align-items:center;margin-top:56px;position:relative}
 .ins,.outs{display:grid;gap:16px;position:relative;z-index:1}
 .side{border-radius:22px;padding:20px 24px}
 .side .k{font-family:var(--f-mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
-.side h3{font-size:27px;margin-top:6px}
+.side h3{font-size:27px}
+.farrows{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3}
+.fa{fill:none;stroke:#E9B949;stroke-width:5;stroke-linecap:round;stroke-dasharray:14 10;marker-end:url(#ah);animation:flow 1s linear infinite}
+.fa.out{stroke:#4FA36E;marker-end:url(#ahg)}
 .side p{font-size:17px;color:var(--soft);margin-top:4px;line-height:1.4}
 .core{justify-self:center;width:290px;height:290px;border-radius:50%;display:grid;place-items:center;text-align:center;padding:36px;box-sizing:border-box;border:2px solid rgba(233,185,73,.8);box-shadow:0 0 0 14px rgba(233,185,73,.08),0 0 80px -10px rgba(233,185,73,.35);position:relative;z-index:2}
 .core h3{font-size:32px;font-weight:800;line-height:1.05}
@@ -474,16 +477,18 @@ html.static *{transition:none!important;animation-duration:0s!important;animatio
   <h2 class="h-m">Our proposal: a <span class="grad">Shared Responsibility Fund</span>.</h2>
   <div class="flowf">
     <div class="ins">
-      <div class="side glass" data-step="1" data-fx="left"><span class="k gold">Paid by</span><h3>Consumer countries</h3><p>In line with their share of demand.</p></div>
-      <div class="side glass" data-step="1" data-fx="left" style="--d:1"><span class="k gold">Paid by</span><h3>Seized criminal assets</h3><p>Drug money turned into public good.</p></div>
+      <div class="side glass" id="in0" data-step="1" data-fx="left"><h3>Consumer countries</h3><p>In line with their share of demand.</p></div>
+      <div class="side glass" id="in1" data-step="1" data-fx="left" style="--d:1"><h3>Seized criminal assets</h3><p>Drug money turned into public good.</p></div>
     </div>
     <div class="core glass pop" data-step="2" data-fx="scale"><div><div class="k">UN fund</div><h3>Shared Responsibility</h3></div></div>
     <div class="outs">
-      <div class="side glass" data-step="3"><span class="k jade">Pays for</span><h3>Alternative development</h3><p>Legal crops, schools and roads where coca grows.</p></div>
-      <div class="side glass" data-step="3" style="--d:1"><span class="k jade">Pays for</span><h3>Prevention and treatment</h3><p>Where drugs are consumed.</p></div>
+      <div class="side glass" id="out0" data-step="3"><h3>Alternative development</h3><p>Legal crops, schools and roads where coca grows.</p></div>
+      <div class="side glass" id="out1" data-step="3" style="--d:1"><h3>Prevention and treatment</h3><p>Where drugs are consumed.</p></div>
     </div>
-    <div class="pipe l" data-step="2" data-fx="fade"></div>
-    <div class="pipe r" data-step="3" data-fx="fade"></div>
+    <svg class="farrows" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#E9B949"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#4FA36E"/></marker></defs>
+      <path class="fa" data-step="2" data-fx="fade" data-from="in0"/><path class="fa" data-step="2" data-fx="fade" data-from="in1"/>
+      <path class="fa out" data-step="3" data-fx="fade" data-to="out0"/><path class="fa out" data-step="3" data-fx="fade" data-to="out1"/>
+    </svg>
   </div>
   <div class="report glass" data-step="4"><b>Every year</b>Each country reports its results to the UN Commission on Narcotic Drugs.</div>
 </section>
@@ -756,6 +761,19 @@ buildCycle(document.getElementById('cycB'), [
   {t:'Cartels', s:'and coca fields', c:'var(--blood)', arc:'#D9572B'}
 ], [{i:0,step:1},{i:1,step:2},{i:2,step:3}]);
 
+/* fund slide: arrows from the two sources into the fund, and from the fund to what it pays for */
+function fundArrows(s){
+  const f=s.querySelector('.flowf'), core=s.querySelector('.core');
+  const box=el=>{ let x=0,y=0,e=el; while(e && e!==f){ x+=e.offsetLeft; y+=e.offsetTop; e=e.offsetParent; } return {x,y,w:el.offsetWidth,h:el.offsetHeight}; };
+  const c=box(core), cx=c.x+c.w/2, cy=c.y+c.h/2, r=c.w/2+6;
+  s.querySelectorAll('.fa').forEach(p=>{
+    const out=p.classList.contains('out'), b=box(s.querySelector('#'+(out?p.dataset.to:p.dataset.from)));
+    const ex = out ? b.x-8 : b.x+b.w+8, ey=b.y+b.h/2;
+    const a=Math.atan2(ey-cy, ex-cx), px=cx+r*Math.cos(a), py=cy+r*Math.sin(a);
+    const mx=(ex+px)/2;
+    p.setAttribute('d', out ? `M${px} ${py} C${mx} ${py} ${mx} ${ey} ${ex-6} ${ey}` : `M${ex} ${ey} C${mx} ${ey} ${mx} ${py} ${px} ${py}`);
+  });
+}
 /* hooks */
 const hooks = {};
 hooks.world = (s, st) => { s.querySelectorAll('.route').forEach(r=>r.classList.toggle('on', st >= +r.dataset.r)); };
@@ -771,7 +789,7 @@ hooks.cycleB = (s, st) => {
   s.querySelectorAll('.arc').forEach(a=>{ const i=+a.dataset.i; a.classList.add('on'); a.classList.toggle('snipped', i<3 && st>=i+1); });
   const c=s.querySelector(`.cut[data-step="${st}"]`); if(c && st>0) setTimeout(()=>{ if(slides[si]===s) burstAt(c,40); }, 300);
 };
-hooks.fund = (s, st) => { if(st===2) setTimeout(()=>{ if(slides[si]===s) burstAt(s.querySelector('.core'),60); }, 600); };
+hooks.fund = (s, st) => { fundArrows(s); if(st===2) setTimeout(()=>{ if(slides[si]===s) burstAt(s.querySelector('.core'),60); }, 600); };
 let finDone=false;
 hooks.finale = s => { if(finDone) return; finDone=true; setTimeout(()=>{ if(slides[si]===s) burstAt(s.querySelector('.h-xl'),160); }, 700); };
 
@@ -782,6 +800,7 @@ addEventListener('pointermove', e=>{
 });
 
 addEventListener('resize', fit);
+try{ document.fonts.ready.then(()=>{ const f=document.querySelector('.flowf'); if(f) fundArrows(f.closest('.slide')); }); }catch(e){}
 fit();
 const m = location.hash.match(/^#s(\d+)(?:\.(\d+))?$/); go(m ? +m[1]-1 : 0, m && m[2] ? +m[2] : 0);
 requestAnimationFrame(loop);
