@@ -520,7 +520,7 @@ html.static *{transition:none!important;animation-duration:0s!important;animatio
   <div class="tr">
     <span id="speaker"><i>1</i><span id="spName">Mariame</span></span>
     <span class="pill" id="partTimer" title="This speaker's time (click to reset)">00:00 / 02:15</span>
-    <span class="pill" id="totalTimer" title="Total time (click to reset)">00:00 / 10:00</span>
+    <span class="pill" id="totalTimer" title="Total time (click to reset)">00:00 / 10:45</span>
   </div>
   <div id="dots"></div>
   <div id="parts"></div>
@@ -538,7 +538,7 @@ const stage = document.getElementById('stage');
 const slides = [...document.querySelectorAll('.slide')];
 const fr = v => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 const PARTS = {1:{name:'Mariame',c:'var(--jade)'},2:{name:'Mathys',c:'var(--gold)'},3:{name:'Nour',c:'var(--blood)'},4:{name:'Beisong',c:'var(--coral)'}};
-const LIMIT = 135, TOTAL = 600;
+const LIMITS = {1:135,2:135,3:135,4:240}, TOTAL = 645;
 let si = 0, step = 0, scale = 1;
 
 function fit(){
@@ -623,8 +623,8 @@ function setPart(p){
 function tick(){
   const now = Date.now();
   const ps = tPart===null ? 0 : Math.floor((now-tPart)/1000), ts = tTotal===null ? 0 : Math.floor((now-tTotal)/1000);
-  partEl.textContent = mmss(ps)+' / 02:15'; partEl.classList.toggle('late', ps>LIMIT);
-  totalEl.textContent = mmss(ts)+' / 10:00'; totalEl.classList.toggle('late', ts>TOTAL);
+  const lim = LIMITS[curPart||1]; partEl.textContent = mmss(ps)+' / '+mmss(lim); partEl.classList.toggle('late', ps>lim);
+  totalEl.textContent = mmss(ts)+' / '+mmss(TOTAL); totalEl.classList.toggle('late', ts>TOTAL);
 }
 function startClock(){ if(tTotal===null){ tTotal = tPart = Date.now(); if(!ticking){ ticking=true; setInterval(tick,1000); } tick(); } }
 partEl.addEventListener('click', e=>{ e.stopPropagation(); startClock(); tPart = Date.now(); tick(); });
