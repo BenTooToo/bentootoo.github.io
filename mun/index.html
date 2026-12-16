@@ -217,7 +217,8 @@ kbd{font-family:var(--f-mono);border:1px solid var(--line-d);border-radius:5px;p
 
 /* ---------- three cuts (Beisong) ---------- */
 .cuts{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:46px}
-.cuts .card{min-height:500px;display:flex;flex-direction:column}
+.cuts .card{min-height:470px;display:flex;flex-direction:column}
+.cuts .card .ic{width:110px;height:110px;margin:22px 0 18px}
 .cuts ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:19px;line-height:1.4;color:var(--soft)}
 .cuts li{display:flex;gap:10px}
 .cuts li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--c);margin-top:10px}
@@ -446,7 +447,7 @@ html.static *{transition:none!important;animation-duration:0s!important;animatio
   </div>
 </section>
 
-<section class="slide" data-part="4" data-scene="dawn" data-chapter="Three cuts" data-dim=".88" data-notes="First, cut the money: [click] share financial intelligence between countries, apply the standards of the FATF, and seize criminal assets. Second, cut the weapons: [click] trace every firearm, from the factory to the border. Remember: 70 % of the guns traced in Mexico came from the United States. Third, cut the reasons to buy and to grow: [click] prevention and treatment in consumer countries, and real alternatives for farmers in ours. In Peru, more than 8,000 coca-growing families moved to cocoa and coffee with UN support.">
+<section class="slide" data-part="4" data-scene="dawn" data-chapter="Three cuts" data-dim=".88" data-notes="First, cut the money: [click] share financial intelligence between countries, apply the standards of the FATF, and seize criminal assets. Second, cut the weapons: [click] trace every firearm, from the factory to the border. Guns bought legally abroad end up with armed groups in Colombia and Ecuador: every country that sells weapons must know where they go. Third, cut the reasons to buy and to grow: [click] prevention and treatment in consumer countries, and real alternatives for farmers in ours. In Peru, more than 8,000 coca-growing families moved to cocoa and coffee with UN support.">
   <h2 class="h-l">Cut every link of the chain.</h2>
   <div class="cuts">
     <div class="card glass pop" data-step="1" data-fx="scale" style="--c:var(--gold)">
@@ -454,21 +455,18 @@ html.static *{transition:none!important;animation-duration:0s!important;animatio
       <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="18" width="52" height="30" rx="4" fill="none" stroke="#F5EEE2" stroke-width="3"/><circle cx="32" cy="33" r="8" fill="none" stroke="#E9B949" stroke-width="3.5"/><path d="M10 56 L54 10" stroke="#E9B949" stroke-width="4" stroke-linecap="round"/></svg>
       <h3>Follow the money</h3>
       <ul><li>Share financial intelligence between countries</li><li>Apply the FATF anti-laundering standards everywhere</li><li>Seize criminal assets</li></ul>
-      <div class="fig"><b>Seize it</b><span>and turn it into public good (next slide)</span></div>
     </div>
     <div class="card glass pop" data-step="2" data-fx="scale" style="--c:var(--coral)">
       <span class="k">Cut 2 · Weapons</span>
       <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 24 H48 L56 30 V36 H30 L26 50 H16 L20 36 H8Z" fill="none" stroke="#F5EEE2" stroke-width="3" stroke-linejoin="round"/><path d="M10 58 L56 8" stroke="#D9572B" stroke-width="4" stroke-linecap="round"/></svg>
       <h3>Trace every gun</h3>
-      <ul><li>Mark and trace firearms from factory to buyer</li><li>Control what crosses the borders southward</li><li>Apply the UN Firearms Protocol</li></ul>
-      <div class="fig"><b class="num">70 %</b><span>of guns traced in Mexico came from the US (GAO)</span></div>
+      <ul><li>Mark and trace firearms from factory to buyer</li><li>Control arms crossing our borders</li><li>Apply the UN Firearms Protocol</li></ul>
     </div>
     <div class="card glass pop" data-step="3" data-fx="scale" style="--c:var(--jade)">
       <span class="k">Cut 3 · Demand and supply</span>
       <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 58 V8" stroke="#F5EEE2" stroke-width="3" stroke-linecap="round"/><path d="M32 22 C18 22 10 14 10 6 C24 6 32 12 32 22Z" fill="#4FA36E"/><path d="M32 36 C46 36 54 28 54 20 C40 20 32 26 32 36Z" fill="#4FA36E"/><path d="M32 50 C20 50 14 44 14 38 C26 38 32 42 32 50Z" fill="#E9B949"/></svg>
       <h3>Remove the reasons</h3>
       <ul><li>Prevention and treatment where drugs are bought</li><li>Real alternatives where coca is grown: cocoa, coffee, roads, land titles</li></ul>
-      <div class="fig"><b class="num"><span class="count" data-to="8000" data-prefix="+ ">0</span></b><span>Peruvian families left coca with UNODC support</span></div>
     </div>
   </div>
 </section>
