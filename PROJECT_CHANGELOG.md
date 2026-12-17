@@ -25,6 +25,9 @@
 - 本2兔同意公开往年题原卷截图：新增 `res/img/`（9 张 SUJET 2025 原卷图），`res/annale.js` 恢复显示原图。
 - 本2兔 agreed to make the past-exam figures public: added `res/img/` (9 figures from SUJET 2025); `res/annale.js` shows the original figures again.
 - 本2兔 accepte de rendre publiques les figures de l’annale : ajout de `res/img/` (9 figures du SUJET 2025) ; `res/annale.js` affiche de nouveau les figures d’origine.
+- 本2兔要求题目置顶：`res/index.html` 中 QCM、计算题和写作题的题目在滚动时固定在导航栏下方；写作题题目区可收起或展开。
+- 本2兔 asked for the question to stay on screen: in `res/index.html`, QCM, calculation and written-exercise prompts stick below the navigation bar while scrolling; the written-exercise prompt can be collapsed or expanded.
+- 本2兔 demande que l’énoncé reste visible : dans `res/index.html`, les énoncés des QCM, calculs et exercices rédigés restent fixés sous la barre de navigation pendant le défilement ; l’énoncé des exercices rédigés peut être replié ou déplié.
 
 ## 2026-12-16
 
