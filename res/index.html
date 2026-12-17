@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Réseaux révision express</title>
+<meta name="claude:search" content="Site de révision pour l'examen d'architecture des réseaux (IPv4, sous-réseaux, VLSM, IPv6, VLAN, STP, HSRP, routage statique, RIP, OSPF, NAT, ARP, ICMP, TCP, DNS). Fiches par chapitre, banque de QCM à répétition espacée, générateurs d'exercices de calcul corrigés automatiquement et exercices rédigés type examen avec corrigés. Ressemble à une appli de flashcards et à un cahier de TD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0c);--ink:light-dark(#0c0c0c,#f2f2f2);--mint:#aee3ff;--mintInk:light-dark(#0c0c0c,#aee3ff);--line:light-dark(#e3e3e3,#2a2a2a);--soft:light-dark(#f5f5f5,#171717);--bad:light-dark(#c62828,#ff8a80);--good:light-dark(#11803c,#7ee2a4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:28px}h4{font-size:18px;margin-top:1.2em}
+code,pre{font-family:'JetBrains Mono',monospace;font-size:14px}
+code{background:var(--soft);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--soft);padding:12px;border-radius:8px;overflow-x:auto;white-space:pre}
+table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:14px}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--soft)}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);display:flex;gap:4px;padding:8px 16px;overflow-x:auto}
+nav a{flex:none;color:var(--bg);text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:600;font-size:15px}
+nav a.on{background:var(--mint);color:#0c0c0c}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 80px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:2px solid var(--ink);border-radius:14px;overflow:hidden;margin-bottom:24px}
+.hero>div{padding:24px}.hero .m{background:var(--mint);color:#0c0c0c}
+.big{font:700 64px/1 'Space Grotesk',sans-serif}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.big{font-size:48px}}
+button,select{font:600 16px Inter,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.p{background:var(--ink);color:var(--bg)}button:focus-visible,a:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card{border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.chips label{border:2px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:14px;user-select:none}
+.chips input{display:none}.chips input:checked+span{font-weight:700}.chips label:has(input:checked){border-color:var(--ink);background:var(--mint);color:#0c0c0c}
+.q{font-size:19px;font-weight:600;margin:8px 0 12px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;font-weight:400;border-width:2px;border-color:var(--line);padding:12px 14px}
+.opt b{display:inline-block;width:1.6em}
+.opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 15%,transparent)}
+.opt.ko{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,transparent)}
+.opt.sel{border-color:var(--ink)}
+.exp{border-left:4px solid var(--mint);padding:8px 14px;background:var(--soft);border-radius:0 8px 8px 0;margin-top:12px}
+.meta{font-size:13px;opacity:.75}
+.bar{height:10px;background:var(--soft);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--mintInk)}
+.stat{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 5em;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+@media(max-width:600px){.stat{grid-template-columns:minmax(0,1fr) 4em}.stat .bar{grid-column:1/-1;order:3}}
+.fiche{border-top:2px solid var(--ink);padding-top:12px;margin-top:28px}
+.fiche .lead{font-size:17px}
+.toc{display:flex;gap:6px;overflow-x:auto;padding:4px 0}.toc a{flex:none;font-size:14px;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none}
+.steps li{margin:6px 0}
+.warn{background:color-mix(in srgb,#f5c542 22%,transparent);border-radius:10px;padding:12px 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.cc{display:block;border:2px solid var(--line);border-radius:12px;padding:16px;color:var(--ink);text-decoration:none}
+.cc:hover{border-color:var(--ink)}.cc h3{font-size:19px;margin-bottom:8px}
+.chnav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:24px}
+textarea{width:100%;min-height:90px;font:14px 'JetBrains Mono',monospace;border:2px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink)}
+@media(max-width:600px){main{padding:16px 12px 80px}.q{font-size:17px}.opt{padding:12px 10px}h1{font-size:30px}pre{font-size:13px}nav{padding:6px 8px}nav a{padding:10px 10px;font-size:14px}}
+.hide{display:none}
+.ex label{display:block;margin:10px 0 4px;font-weight:600}.ex input{font:16px 'JetBrains Mono',monospace;width:100%;max-width:520px;min-height:44px;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.ex input.okv{border-color:var(--good)}.ex input.kov{border-color:var(--bad)}.ex .att{font-size:14px;color:var(--bad)}
+.a4{columns:2 340px;column-gap:24px;font-size:13px;line-height:1.35}.a4 h4{font-size:14px;margin:.6em 0 .2em;break-after:avoid}.a4 pre{font-size:11px;padding:6px;white-space:pre-wrap}.a4 table{font-size:12px}.a4 td,.a4 th{padding:2px 4px}.a4 p,.a4 ul{margin:.2em 0}.a4 ul{padding-left:1.1em}
+@media print{nav,.noprint{display:none}main{max-width:none;padding:0}.a4{font-size:9pt}}
+</style>
+</head>
+<body>
+<nav id="nav">
+<a href="#accueil">★ 必做 Essentiel</a><a href="#fiches">Chapitres</a><a href="#drill">QCM</a><a href="#exos">Calculs</a><a href="#redac">Rédaction</a><a href="#exam">Examen blanc</a><a href="#a4">Fiche A4</a><a href="#stats">Progrès</a>
+</nav>
+<main>
+<section id="v-accueil">
+ <div class="hero">
+  <div class="m"><p class="meta">Architecture de réseaux · R. Briki · ITR29</p><h1>必做 · Parcours essentiel</h1><p>只做这里的题就够了：<b>往年题 SUJET 2025 + 它考到的知识点</b>，按顺序做，大约 3 小时。其余内容都收在最下面的「可选」里，有时间再看。</p></div>
+  <div><div class="big" id="eDone">0 / 0</div><p>必做已完成</p><div class="bar"><i id="eBar" style="width:0%"></i></div><p class="meta" style="margin-top:10px">写作题：看过答案算完成 · QCM：最近一次答对算完成 · 计算题：做对 1 次算完成</p></div>
+ </div>
+ <div id="essBox"></div>
+ <details class="card" id="more"><summary><b>可选 / Pour aller plus loin</b> — 全部章节、全部 147 道 QCM、所有计算和写作题、老师说过的考试信息（顶部菜单也能直接进入）</summary>
+ <div class="hero" style="margin-top:16px">
+  <div class="m"><p class="meta">Architecture de réseaux · R. Briki · CI1 FISA ITR29</p><h1>Révision Réseaux</h1><p>考试要写真正的答案：计算题 + 配置题 + 解释题。这里有：按章节的 fiches、QCM 刷题（测概念）、<b>自动出题自动改的计算练习</b>（子网、VLSM、IPv6、EUI-64、性能、TCP）、<b>考试风格的写作题</b>（带详细答案），以及一页可以抄到 fiche de révision 上的 A4 速记。</p></div>
+  <div><div class="big" id="hNb">0</div><p>QCM 题目</p><div class="big" id="hMa">0%</div><p>已掌握（连续答对 ≥ 2 次）</p><div class="big" id="hEx">0</div><p>计算题做对的次数</p><div class="row"><button class="p" onclick="location.hash='exos'">做计算题</button><button onclick="location.hash='redac'">写作题</button></div></div>
+ </div>
+ <div class="warn"><b>老师在录屏里说的考试相关内容：</b><br>
+ · <b>配置题会给命令附录</b>，但原理、行为解释题<b>没有附录</b>（05 OSPF 课 0:47:05：« Si vous avez des configs à faire, je vous donnerai une annexe avec les commandes… questions sur le fonctionnement… pas d'annexe »）。<br>
+ · <b>不能用计算器</b>（04 课 0:33:09：« On n'a pas le droit à la calculatrice »）→ 2 的幂、十六进制都要手算。<br>
+ · IPv6：有两个 :: 的地址要写 « impossible »（04 课 0:24:16），考试里的地址是规范的，前缀是 4 的倍数。<br>
+ · <b>往年题 SUJET 2025 已下载并全部做了详解</b> → 「Rédaction」里带 ★ 的 12 题 + QCM 里 [Sujet 2025] 的 25 题。结构：QCM 18 题（多选，多为 /23 /26 广播/网络地址判断）→ Ex.2 DHCP 地址判断 + VLSM（含路由器间 /30 链路）+ IPv6 简写/展开 + IPv4/IPv6 对比 → Ex.3 两张路由表 → Ex.4 OSPF 选择理由、VLAN、DHCP 中继、HSRP → Étude de cas（IPv6、DNS AAAA、防火墙路由表、HSRP、VLAN+DHCP）。卷面没写时长、分值和允许的资料。<br>
+ · 答题要写出精确的理由，« exprimer comme ça, tu n'auras pas tous les points »（02 课 1:22:38）。<br>
+ · 课件里那份打过分的测验（adressage-routage.xlsx，满分 20 分）：子网表 + 路由表。<br>
+ · fiche de révision：一张 A4，可以很紧凑 → 见「Fiche A4」（PDF 可直接打印）。</div>
+ <h2 style="margin-top:28px">完整复习计划（可选，时间多时）</h2>
+ <ol class="steps">
+  <li><b>2 h · 先做往年题 SUJET 2025</b>：「Rédaction」里 ★ 题按顺序，先在纸上写完再看答案——这是最接近考试的材料。</li>
+  <li><b>1 h · 地址计算</b>：读 Fiche「Adressage」→ 计算题 Sub、Découpage、VLSM、Réseau/broadcast/hôte 各做 5 道，全对再往下。写作题「Tables de routage」和「Adresse fixe DHCP」。</li>
+  <li><b>45 min · IPv6</b>：Fiche → 计算题 4 种 IPv6 题各 3 道 → 写作题「Série IPv6」。</li>
+  <li><b>1 h · 抓包分析</b>：Fiche「ARP, ICMP」→ 写作题 Analyse p.3、p.4、Étude ICMP（不看答案自己先写）→ 计算题 Hex→IP。</li>
+  <li><b>45 min · 路由</b>：Fiche「Routage statique」和「RIP & OSPF」→ 写作题 RIP 收敛、OSPF → QCM 这两章。</li>
+  <li><b>45 min · LAN + NAT</b>：Fiche「VLAN, STP, HSRP」和「NAT」→ 写作题 HSRP、VLAN、NAT（配置会有附录，重点是知道该用哪条命令、为什么）。</li>
+  <li><b>45 min · TCP + 性能 + DNS</b>：Fiche → 计算题 Performance、TCP → 写作题 Perf、TCP、Questions de cours。</li>
+  <li><b>30 min · Examen blanc</b>（QCM 30 题）+ 只刷错题。最后打印「Fiche A4」PDF（双面），边复习边在空白处补充。</li>
+ </ol>
+ </details>
+ <p class="meta" id="sync">进度保存在本浏览器里。在 Claude 里打开本页时，QCM 进度会在你登录同一账号的设备之间同步。</p>
+</section>
+
+<section id="v-fiches" class="hide">
+ <h1>Chapitres</h1>
+ <p>按章节学习：每章先看速记，再刷本章题目，直到掌握度满格。</p>
+ <div class="grid" id="chapList"></div>
+</section>
+
+<section id="v-ch" class="hide">
+ <div id="chBox"></div>
+</section>
+
+<section id="v-drill" class="hide">
+ <div id="drillSetup">
+  <h1>Entraînement</h1>
+  <p>选章节（默认全部）。<b>智能模式</b>：优先出错题和到期题，然后是新题；答错的题 3–4 题后会再次出现，连续答对后间隔越来越长。</p>
+  <div class="chips" id="chapChips"></div>
+  <div class="row"><button onclick="allChips(true)">全选</button><button onclick="allChips(false)">全不选</button></div>
+  <div class="row" style="margin-top:16px"><button class="p" onclick="startDrill('smart')">智能模式开始</button><button onclick="startDrill('wrong')">只刷错题</button><button onclick="startDrill('new')">只刷新题</button></div>
+ </div>
+ <div id="drillBox" class="hide"></div>
+</section>
+
+<section id="v-exam" class="hide">
+ <div id="examSetup"><h1>Examen blanc</h1><p>随机抽题、全部章节、答完前不显示对错，结束后给出分数和逐题解析。错题也会计入错题本。</p>
+ <div class="row"><select id="exN"><option>20</option><option selected>30</option><option>50</option></select><button class="p" onclick="startExam()">开始</button></div></div>
+ <div id="examBox" class="hide"></div>
+</section>
+
+<section id="v-exos" class="hide">
+ <h1>Calculs — exercices générés</h1>
+ <p>每次点「Nouveau」都会随机出一道新题，填完点「Vérifier」自动批改；做不出来就看「Correction」里的完整步骤。不用计算器！</p>
+ <div class="chips" id="genChips"></div>
+ <div id="exBox"></div>
+</section>
+<section id="v-redac" class="hide">
+ <h1>Rédaction — exercices type examen</h1>
+ <p>先在草稿框里自己写（会自动保存在本浏览器），再点「Voir le corrigé」对照。这些题来自课件、TD 和录屏里做过的练习。</p>
+ <div class="toc" id="rdToc"></div>
+ <div id="rdBox"></div>
+</section>
+<section id="v-a4" class="hide">
+ <h1 class="noprint">Fiche A4 (recto-verso)</h1>
+ <p class="meta noprint">A4 正反面，高密度三栏，考试重点优先。<a href="fiche_A4.pdf" target="_blank"><b>下载 PDF（直接打印，双面）</b></a> · <a href="fiche_A4.html" target="_blank">打印版 HTML</a>。下面是同样的内容。</p>
+ <div class="a4" id="a4Box"></div>
+</section>
+<section id="v-stats" class="hide">
+ <h1>Progrès & erreurs</h1>
+ <div id="statsBox"></div>
+ <h2 style="margin-top:28px">错题本</h2>
+ <div id="wrongBox"></div>
+ <h2 style="margin-top:28px">换设备：导出 / 导入进度</h2>
+ <p class="meta">进度只存在当前浏览器。换电脑或手机时：在旧设备点“复制进度码”，在新设备粘贴后点“导入”。</p>
+ <div class="row"><button id="exp">复制进度码</button><button id="imp">导入</button></div>
+ <textarea id="pcode" placeholder="进度码"></textarea>
+ <div class="row" style="margin-top:24px"><button id="rst">清空进度</button></div>
+</section>
+</main>
+<script src="questions.js"></script>
+<script src="fiches.js"></script>
+<script src="exos.js"></script>
+<script src="annale.js"></script>
+<script src="a4.js"></script>
+<script>
+{
+const Q=window.QUESTIONS, CH=window.CHAPTERS, F=window.FICHES;
+const GENS=window.GENS||[],REDAC=window.REDAC||[];
+const XK='reseaux-exos-v1';let X={};try{X=JSON.parse(localStorage.getItem(XK))||{}}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hash=s=>{let h=5381;for(const c of s)h=(h*33+c.charCodeAt(0))|0;return 'q'+(h>>>0).toString(36)};
+Q.forEach(q=>q.id=q.id||hash(q.q+(q.code||'')));  // id figé : le texte peut évoluer (gloses) sans perdre la progression
+const chapName=id=>(CH.find(c=>c.id===id)||{}).t||id;
+const KEY='reseaux-srs-v1';
+let S={n:0,q:{}};
+try{S=JSON.parse(localStorage.getItem(KEY))||S}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const st=id=>S.q[id]||(S.q[id]={b:0,r:0,w:0,due:0,seen:0,streak:0});
+const GAP=[3,6,15,35,80,200];
+function apply_(q,ok,chosen){const s=st(q.id);S.n++;s.seen++;
+ if(ok){s.r++;s.streak++;s.b=Math.min(s.b+1,5);s.due=S.n+GAP[s.b]}
+ else{s.w++;s.streak=0;s.b=0;s.due=S.n+3;if(chosen)s.last=chosen}
+ return s}
+function record(q,ok,chosen){const ch=chosen!=null&&chosen>=0?q.o[chosen]:'';const s=apply_(q,ok,ch);save();push(q,s)}
+// ---- synchro entre appareils (base de données de l'artifact Claude ; absente sur les autres hébergements)
+let DB=null;const pending=[];
+async function push(q,s){if(!DB)return;try{await DB.doc('srs/'+q.id).set({...s,t:Date.now(),c:q.c,q:q.q.slice(0,300),ans:q.o[0].slice(0,300)});await DB.doc('meta/state').set({n:S.n,t:Date.now()})}catch(e){}}
+(async()=>{try{if(!window.claude||!claude.use)return;const db=await claude.use('db');if(!db)return;
+ const meta=await db.doc('meta/state').get();const all=await db.collection('srs').get();
+ if(all.metadata&&all.metadata.fromCache)return;
+ for(const d of all.docs){const r=d.data(),l=S.q[d.id];if(!l||(r.seen||0)>(l.seen||0)){const {t,c,q,ans,...rest}=r;S.q[d.id]={...rest}}}
+ if(meta.exists)S.n=Math.max(S.n,meta.data().n||0);save();DB=db;
+ for(const q of Q){const l=S.q[q.id];const remote=all.docs.find(d=>d.id===q.id);if(l&&(!remote||(remote.data().seen||0)<(l.seen||0)))push(q,l)}
+ const el=document.getElementById('sync');if(el)el.textContent='已开启跨设备同步（同一 Claude 账号）';
+ if(!document.getElementById('v-stats').classList.contains('hide'))stats();home()}catch(e){}})();
+const mastered=q=>{const s=S.q[q.id];return s&&s.streak>=2};
+const isWrong=q=>{const s=S.q[q.id];return s&&s.w>0&&s.streak<2};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+// ---- navigation
+const views=['accueil','fiches','drill','exos','redac','exam','a4','stats'];
+function route(){const hv=location.hash.slice(1);
+ if(hv.startsWith('ch-')&&CH.some(c=>'ch-'+c.id===hv)){views.forEach(x=>document.getElementById('v-'+x).classList.add('hide'));document.getElementById('v-ch').classList.remove('hide');document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#fiches'));chapter(hv.slice(3));window.scrollTo(0,0);return}
+ document.getElementById('v-ch').classList.add('hide');
+ const v=views.includes(hv)?hv:'accueil';
+ views.forEach(x=>document.getElementById('v-'+x).classList.toggle('hide',x!==v));
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
+ if(v==='accueil')home(); if(v==='stats')stats(); if(v==='fiches')chapList(); if(v==='exos')exList(); if(v==='redac')rdList(); if(v==='a4')document.getElementById('a4Box').innerHTML=window.A4||''; window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+const ESS_PICK=["Quelle est l'adresse réseau de 172.16.45.200/20","Quelle est l'adresse de diffusion (broadcast) de 192.168.10.77/27","Avec le masque 255.255.254.0, laquelle","192.168.4.255/23 est","Situation 4 du cours","Un poste a 192.168.5.20/23","L'adresse 2001::25de::cade","Une adresse commençant par FE80::/10","Un fournisseur dispose d'un préfixe /48","Un routeur reçoit un paquet pour 10.1.2.3","Comment OSPF calcule-t-il le coût","Deux switchs doivent faire passer 3 VLAN","Quels paramètres doit-on configurer pour HSRP","www, smtp et pop désignent","Dans l'enregistrement SOA, à quoi sert"];
+const ESS={rd:REDAC.filter(r=>r.id.startsWith('s25_')).map(r=>r.id),qs:Q.filter(q=>q.q.startsWith('[Sujet 2025]')).map(q=>q.id),qk:ESS_PICK.map(t=>(Q.find(q=>q.q.startsWith(t))||{}).id).filter(Boolean),
+ gen:[['sub','网络地址 / 广播 / 可用范围'],['cls','网络、广播还是主机？'],['vlsm','VLSM 按主机数划分'],['v6c','IPv6 简写'],['v6e','IPv6 展开（含非法地址）'],['v6p','IPv6 取前缀']].filter(g=>GENS.some(x=>x.id===g[0]))};
+const qDone=id=>!!(S.q[id]&&S.q[id].streak>=1),rDone=id=>!!(RD[id]&&RD[id].seen),gDone=id=>!!(X[id]&&X[id].ok>0);
+function essential(){const n1=ESS.rd.filter(rDone).length,n2=ESS.qs.filter(qDone).length,n3=ESS.qk.filter(qDone).length,n4=ESS.gen.filter(g=>gDone(g[0])).length;
+ const N=ESS.rd.length+ESS.qs.length+ESS.qk.length+ESS.gen.length,d=n1+n2+n3+n4;
+ document.getElementById('eDone').textContent=d+' / '+N;document.getElementById('eBar').style.width=(100*d/N)+'%';
+ const ck=b=>b?'✓ ':'○ ';
+ document.getElementById('essBox').innerHTML=`
+ <div class="card"><p class="meta">第 1 步 · 约 90 分钟 · ${n1}/${ESS.rd.length}</p><h2>往年题 SUJET 2025：写作题</h2><p>每题先在纸上（或草稿框）写答案，再点「Voir le corrigé」对照。这一步最重要。</p>
+ <div class="grid">${ESS.rd.map(id=>{const r=REDAC.find(x=>x.id===id);return `<a class="cc" href="#redac" onclick="event.preventDefault();goRd('${id}')"><b>${ck(rDone(id))}</b>${esc(r.t.replace('★ Sujet 2025 — ',''))}</a>`}).join('')}</div></div>
+ <div class="card"><p class="meta">第 2 步 · 约 25 分钟 · ${n2}/${ESS.qs.length}</p><h2>往年题 QCM（25 题）</h2><p>只出还没答对的题，答错的过 2 题会再出，直到全部答对。</p><div class="bar"><i style="width:${100*n2/ESS.qs.length}%"></i></div><div class="row" style="margin-top:12px"><button class="p" onclick="drillIds(ESS.qs)" ${n2===ESS.qs.length?'disabled':''}>${n2?'继续':'开始'}（剩 ${ESS.qs.length-n2} 题）</button></div></div>
+ <div class="card"><p class="meta">第 3 步 · 约 15 分钟 · ${n3}/${ESS.qk.length}</p><h2>15 道关键 QCM</h2><p>往年题考到的知识点：/20 /23 /27 地址、VLSM、DHCP 固定地址、IPv6 规则、最长前缀匹配、OSPF 成本、trunk、HSRP、CNAME、SOA 序列号。</p><div class="bar"><i style="width:${100*n3/ESS.qk.length}%"></i></div><div class="row" style="margin-top:12px"><button class="p" onclick="drillIds(ESS.qk)" ${n3===ESS.qk.length?'disabled':''}>${n3?'继续':'开始'}（剩 ${ESS.qk.length-n3} 题）</button></div></div>
+ <div class="card"><p class="meta">第 4 步 · 约 30 分钟 · ${n4}/${ESS.gen.length}</p><h2>6 种计算题（各做对 1 次）</h2><p>自动出题、自动批改，不用计算器。</p>
+ <div class="row">${ESS.gen.map(g=>`<button onclick="goGen('${g[0]}')">${ck(gDone(g[0]))}${esc(g[1])}</button>`).join('')}</div></div>
+ <div class="card"><p class="meta">第 5 步 · 约 10 分钟</p><h2>打印并看一遍 Fiche A4</h2><p>正反两面，最上面「0. Annale 2025」是往年题的陷阱汇总。</p><div class="row"><a class="cc" href="#a4">打开 Fiche A4</a><a class="cc" href="fiche_A4.pdf" target="_blank">下载 PDF</a></div></div>`}
+window.ESS=ESS;
+function home(){essential();document.getElementById('hNb').textContent=Q.length;document.getElementById('hEx').textContent=Object.values(X).reduce((a,x)=>a+x.ok,0);
+ document.getElementById('hMa').textContent=Math.round(100*Q.filter(mastered).length/Q.length)+'%'}
+
+// ---- chapitres
+const chStat=id=>{const qs=Q.filter(q=>q.c===id);return {n:qs.length,m:qs.filter(mastered).length,w:qs.filter(isWrong).length,seen:qs.filter(q=>S.q[q.id]).length}};
+function chapList(){document.getElementById('chapList').innerHTML=CH.map((c,i)=>{const s=chStat(c.id);
+ return `<a class="cc" href="#ch-${c.id}"><p class="meta">Chapitre ${i+1}</p><h3>${esc(c.t)}</h3><div class="bar"><i style="width:${100*s.m/s.n}%"></i></div><p class="meta">掌握 ${s.m}/${s.n} · 见过 ${s.seen} · 错题 ${s.w}</p></a>`}).join('')}
+function chapter(id){const i=CH.findIndex(c=>c.id===id),c=CH[i],s=chStat(id),pv=CH[i-1],nx=CH[i+1];
+ document.getElementById('chBox').innerHTML=`<p class="meta"><a href="#fiches">Chapitres</a> / ${i+1}</p><h1>${esc(c.t)}</h1>
+ <div class="card"><div class="bar"><i style="width:${100*s.m/s.n}%"></i></div><p class="meta">掌握 ${s.m}/${s.n} · 错题 ${s.w}</p>
+ <div class="row"><button class="p" onclick="drillChap('${id}','smart')">刷本章（${s.n} 题）</button><button onclick="drillChap('${id}','wrong')" ${s.w?'':'disabled'}>只刷本章错题（${s.w}）</button></div></div>
+ <div class="fiche">${F[id]||''}</div>
+ ${GENS.some(g=>g.c===id)||REDAC.some(r=>r.c===id)?`<div class="card"><h3>本章练习</h3><div class="row">${GENS.filter(g=>g.c===id).map(g=>`<button onclick="goGen('${g.id}')">${esc(g.t)}</button>`).join('')}${REDAC.filter(r=>r.c===id).map(r=>`<button onclick="goRd('${r.id}')">✍ ${esc(r.t)}</button>`).join('')}</div></div>`:''}
+ <div class="row" style="margin-top:16px"><button class="p" onclick="drillChap('${id}','smart')">看完了，刷本章</button></div>
+ <div class="chnav">${pv?`<a class="cc" href="#ch-${pv.id}">← ${esc(pv.t)}</a>`:'<span></span>'}${nx?`<a class="cc" href="#ch-${nx.id}">${esc(nx.t)} →</a>`:''}</div>`}
+
+// ---- drill
+const chips=document.getElementById('chapChips');
+chips.innerHTML=CH.map(c=>`<label><input type="checkbox" value="${c.id}" checked><span>${esc(c.t)} (${Q.filter(q=>q.c===c.id).length})</span></label>`).join('');
+window.allChips=v=>chips.querySelectorAll('input').forEach(i=>i.checked=v);
+window.drillChap=(id,mode)=>{chips.querySelectorAll('input').forEach(i=>i.checked=i.value===id);location.hash='drill';setTimeout(()=>startDrill(mode||'smart'),0)};
+let D=null;
+window.drillIds=ids=>{location.hash='drill';setTimeout(()=>{D={mode:'ess',ids,sel:CH.map(c=>c.id),ok:0,ko:0,cur:null,last:[]};document.getElementById('drillSetup').classList.add('hide');document.getElementById('drillBox').classList.remove('hide');nextQ()},0)};
+window.startDrill=mode=>{const sel=[...chips.querySelectorAll('input:checked')].map(i=>i.value);
+ if(!sel.length){allChips(true);return startDrill(mode)}
+ D={mode,sel,ok:0,ko:0,cur:null,last:[]};
+ document.getElementById('drillSetup').classList.add('hide');document.getElementById('drillBox').classList.remove('hide');nextQ()};
+function pick(){const pool=Q.filter(q=>D.sel.includes(q.c)&&!D.last.includes(q.id));
+ if(D.mode==='ess'){const todo=D.ids.map(id=>Q.find(q=>q.id===id)).filter(q=>q&&!(S.q[q.id]&&S.q[q.id].streak>=1));const t=todo.filter(q=>!D.last.includes(q.id));return t[0]||todo[0]||null}
+ if(D.mode==='wrong'){const w=pool.filter(isWrong);if(!w.length)return null;const due=w.filter(q=>st(q.id).due<=S.n);return shuffle(due.length?due:w)[0]}
+ if(D.mode==='new'){const n=pool.filter(q=>!S.q[q.id]);return n.length?shuffle(n)[0]:null}
+ const due=pool.filter(q=>S.q[q.id]&&S.q[q.id].due<=S.n).sort((a,b)=>st(a.id).b-st(b.id).b);
+ if(due.length&&st(due[0].id).b<2)return shuffle(due.filter(q=>st(q.id).b===st(due[0].id).b))[0];
+ const nw=pool.filter(q=>!S.q[q.id]);if(nw.length)return shuffle(nw)[0];
+ if(due.length)return due[0];
+ return pool.sort((a,b)=>st(a.id).due-st(b.id).due)[0]||null}
+function qHtml(q,order){return `<p class="meta">${esc(chapName(q.c))}</p><div class="q">${esc(q.q)}</div>${q.code?`<pre>${esc(q.code)}</pre>`:''}`+
+ order.map((k,i)=>`<button class="opt" data-k="${k}"><b>${'ABCD'[i]}.</b>${esc(q.o[k])}</button>`).join('')}
+function nextQ(){const q=pick();const box=document.getElementById('drillBox');
+ const head=`<div class="row" style="justify-content:space-between"><span class="meta">本轮 ✓ ${D.ok} · ✗ ${D.ko} · 已掌握 ${Q.filter(mastered).length}/${Q.length}</span><button onclick="stopDrill()">结束本轮</button></div>`;
+ if(!q){box.innerHTML=head+`<div class="card"><h2>${D.mode==='ess'?'这一组全部做对了 🎉':D.mode==='wrong'?'错题已清零 🎉':'这个模式下暂时没有题了'}</h2><p>${D.mode==='ess'?'<a href="#accueil">回到必做清单</a>':'换个模式或章节继续。'}</p></div>`;return}
+ D.cur=q;D.order=shuffle([0,1,2,3]);D.done=false;
+ box.innerHTML=head+`<div class="card" id="qc">${qHtml(q,D.order)}<div id="after"></div></div>`;
+ box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k))}
+function answer(k){if(D.done)return;D.done=true;const q=D.cur,ok=k===0;record(q,ok,k);ok?D.ok++:D.ko++;
+ D.last.push(q.id);if(D.last.length>2)D.last.shift();
+ document.querySelectorAll('#qc .opt').forEach(b=>{const kk=+b.dataset.k;if(kk===0)b.classList.add('ok');else if(kk===k)b.classList.add('ko');b.disabled=true});
+ document.getElementById('after').innerHTML=`<div class="exp"><b>${ok?'✓ 正确':'✗ 错误'}</b> — ${esc(q.e)}</div><div class="row" style="margin-top:12px"><button class="p" id="nx">下一题（Entrée）</button></div>`;
+ document.getElementById('nx').onclick=nextQ;document.getElementById('nx').focus()}
+window.stopDrill=()=>{D=null;document.getElementById('drillSetup').classList.remove('hide');document.getElementById('drillBox').classList.add('hide')};
+addEventListener('keydown',e=>{if(!D||location.hash!=='#drill')return;
+ if(!D.done&&'1234abcd'.includes(e.key.toLowerCase())){const i='1234'.includes(e.key)?+e.key-1:'abcd'.indexOf(e.key.toLowerCase());answer(D.order[i])}});
+
+// ---- exam
+let E=null;
+window.startExam=()=>{const n=+document.getElementById('exN').value;
+ E={qs:shuffle(Q).slice(0,n).map(q=>({q,order:shuffle([0,1,2,3]),a:null})),i:0,t0:Date.now()};
+ document.getElementById('examSetup').classList.add('hide');document.getElementById('examBox').classList.remove('hide');showE()};
+function showE(){const it=E.qs[E.i],box=document.getElementById('examBox');
+ box.innerHTML=`<div class="row" style="justify-content:space-between"><span class="meta">Question ${E.i+1}/${E.qs.length}</span><span class="meta" id="tm"></span></div><div class="bar"><i style="width:${100*E.i/E.qs.length}%"></i></div><div class="card">${qHtml(it.q,it.order)}</div><div class="row"><button ${E.i?'':'disabled'} id="pv">Précédente</button><button class="p" id="nx2">${E.i<E.qs.length-1?'Suivante':'Terminer'}</button></div>`;
+ box.querySelectorAll('.opt').forEach(b=>{if(+b.dataset.k===it.a)b.classList.add('sel');b.onclick=()=>{it.a=+b.dataset.k;box.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b))}});
+ document.getElementById('pv').onclick=()=>{E.i--;showE()};
+ document.getElementById('nx2').onclick=()=>{if(E.i<E.qs.length-1){E.i++;showE()}else endExam()};
+ tick()}
+function tick(){const el=document.getElementById('tm');if(!el||!E)return;const s=(Date.now()-E.t0)/1000|0;el.textContent=`${s/60|0} min ${String(s%60).padStart(2,'0')}`;setTimeout(tick,1000)}
+function endExam(){const sc=E.qs.filter(x=>x.a===0).length;E.qs.forEach(x=>record(x.q,x.a===0,x.a));
+ const box=document.getElementById('examBox');const pct=Math.round(100*sc/E.qs.length);
+ box.innerHTML=`<div class="hero"><div class="m"><div class="big">${sc}/${E.qs.length}</div><p>${pct}% · ${(20*sc/E.qs.length).toFixed(1)}/20</p></div><div><p>${pct>=80?'很好，继续保持，去刷错题。':pct>=60?'不错，重点看下面的错题解析。':'先回到 Fiches 复习最弱的章节，再刷题。'}</p><button class="p" onclick="E=null;document.getElementById('examSetup').classList.remove('hide');document.getElementById('examBox').classList.add('hide')">再来一次</button></div></div>`+
+ E.qs.map((x,i)=>`<div class="card"><p class="meta">${i+1}. ${esc(chapName(x.q.c))} — ${x.a===0?'✓':'✗'}</p><div class="q">${esc(x.q.q)}</div>${x.q.code?`<pre>${esc(x.q.code)}</pre>`:''}${x.order.map((k,j)=>`<div class="opt ${k===0?'ok':k===x.a?'ko':''}"><b>${'ABCD'[j]}.</b>${esc(x.q.o[k])}</div>`).join('')}<div class="exp">${esc(x.q.e)}</div></div>`).join('');
+ window.scrollTo(0,0)}
+
+// ---- exercices générés
+const xsave=()=>{try{localStorage.setItem(XK,JSON.stringify(X))}catch(e){}};
+const xs=id=>X[id]||(X[id]={ok:0,n:0});
+let G=null;
+function exList(){const ch=document.getElementById('genChips');
+ ch.innerHTML=GENS.map(g=>`<label><input type="radio" name="gen" value="${g.id}" ${G&&G.g.id===g.id?'checked':''}><span>${esc(g.t)} · ${xs(g.id).ok}/${xs(g.id).n}</span></label>`).join('');
+ ch.querySelectorAll('input').forEach(i=>i.onchange=()=>{newGen(i.value);exList()});
+ if(!G)newGen(GENS[0].id);}
+window.goGen=id=>{location.hash='exos';setTimeout(()=>{newGen(id);exList()},0)};
+function newGen(id){const g=GENS.find(x=>x.id===id);G={g,p:g.g(),done:false};drawGen()}
+function drawGen(){const {g,p}=G;
+ document.getElementById('exBox').innerHTML=`<div class="card ex"><p class="meta">${esc(chapName(g.c))} · ${esc(g.t)}</p><div class="q">${p.q}</div>
+ ${p.f.map((f,i)=>`<label for="gf${i}">${esc(f.l)}</label><input id="gf${i}" autocomplete="off" spellcheck="false"><div class="att" id="ga${i}"></div>`).join('')}
+ <div class="row" style="margin-top:14px"><button class="p" id="gChk">Vérifier</button><button id="gSol">Correction</button><button id="gNew">Nouveau</button></div><div id="gOut"></div></div>`;
+ document.getElementById('gChk').onclick=checkGen;document.getElementById('gNew').onclick=()=>{newGen(g.id);exList()};
+ document.getElementById('gSol').onclick=showSol;
+ document.querySelectorAll('#exBox input').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter')checkGen()});
+ const f0=document.getElementById('gf0');if(f0)f0.focus()}
+function checkGen(){const {g,p}=G;let all=true;
+ p.f.forEach((f,i)=>{const el=document.getElementById('gf'+i);let ok=false;try{ok=f.ok(el.value)}catch(e){}el.classList.toggle('okv',ok);el.classList.toggle('kov',!ok);if(!ok)all=false});
+ if(!G.done){G.done=true;const s=xs(g.id);s.n++;if(all)s.ok++;xsave()}
+ document.getElementById('gOut').innerHTML=all?'<div class="exp"><b>✓ 全对！</b> 点「Nouveau」再来一道。</div>':'<div class="exp"><b>✗ 有错</b>（红框）。可以改了再点 Vérifier（只算第一次的成绩），或者看 Correction。</div>'}
+function showSol(){const {p}=G;p.f.forEach((f,i)=>document.getElementById('ga'+i).textContent='→ '+f.a);
+ document.getElementById('gOut').innerHTML=`<div class="exp"><b>Correction</b><br>${p.s}</div>`;if(!G.done){G.done=true;const s=xs(G.g.id);s.n++;xsave()}}
+// ---- rédaction
+const RK='reseaux-redac-v1';let RD={};try{RD=JSON.parse(localStorage.getItem(RK))||{}}catch(e){}
+const rdSave=()=>{try{localStorage.setItem(RK,JSON.stringify(RD))}catch(e){}};
+function rdList(){document.getElementById('rdToc').innerHTML=REDAC.map(r=>`<a href="#redac" data-r="${r.id}">${esc(r.t)}${RD[r.id]&&RD[r.id].seen?' ✓':''}</a>`).join('');
+ document.querySelectorAll('#rdToc a').forEach(a=>a.onclick=e=>{e.preventDefault();goRd(a.dataset.r)});
+ if(!document.getElementById('rdBox').innerHTML)drawRd(REDAC[0].id)}
+window.goRd=id=>{if(location.hash!=='#redac')location.hash='redac';setTimeout(()=>{drawRd(id);rdList();window.scrollTo(0,0)},0)};
+function drawRd(id){const r=REDAC.find(x=>x.id===id),i=REDAC.indexOf(r),nx=REDAC[i+1],pv=REDAC[i-1];const d=RD[id]||{};
+ document.getElementById('rdBox').innerHTML=`<div class="card"><p class="meta">${esc(chapName(r.c))} · ${i+1}/${REDAC.length}</p><h2>${esc(r.t)}</h2>${r.q}
+ <label class="meta" for="rdT">Mon brouillon</label><textarea id="rdT" rows="8">${esc(d.txt||'')}</textarea>
+ <div class="row" style="margin-top:12px"><button class="p" id="rdS">Voir le corrigé</button></div><div id="rdA" class="${d.open?'':'hide'} fiche">${r.a}</div>
+ <div class="chnav">${pv?`<button onclick="goRd('${pv.id}')">← ${esc(pv.t)}</button>`:'<span></span>'}${nx?`<button onclick="goRd('${nx.id}')">${esc(nx.t)} →</button>`:''}</div></div>`;
+ const ta=document.getElementById('rdT');ta.oninput=()=>{RD[id]={...(RD[id]||{}),txt:ta.value};rdSave()};
+ document.getElementById('rdS').onclick=()=>{const a=document.getElementById('rdA');a.classList.toggle('hide');RD[id]={...(RD[id]||{}),seen:true,open:!a.classList.contains('hide')};rdSave()}}
+
+// ---- stats
+function stats(){document.getElementById('statsBox').innerHTML=`<h3>计算题</h3>`+GENS.map(g=>{const x=xs(g.id);return `<div class="stat"><span>${esc(g.t)}</span><div class="bar"><i style="width:${x.n?100*x.ok/x.n:0}%"></i></div><span>${x.ok}/${x.n}</span></div>`}).join('')+`<h3 style="margin-top:20px">QCM</h3><p>累计作答 ${S.n} 次 · 已掌握 ${Q.filter(mastered).length}/${Q.length} · 错题本 ${Q.filter(isWrong).length} 题</p>`+
+ CH.map(c=>{const qs=Q.filter(q=>q.c===c.id),m=qs.filter(mastered).length,seen=qs.filter(q=>S.q[q.id]).length,r=qs.reduce((a,q)=>a+(S.q[q.id]?.r||0),0),t=qs.reduce((a,q)=>a+(S.q[q.id]?.seen||0),0);
+ return `<div class="stat"><span>${esc(c.t)}<br><span class="meta">见过 ${seen}/${qs.length} · 正确率 ${t?Math.round(100*r/t):0}%</span></span><div class="bar"><i style="width:${100*m/qs.length}%"></i></div><span>${m}/${qs.length}</span></div>`}).join('');
+ const w=Q.filter(isWrong).sort((a,b)=>S.q[b.id].w-S.q[a.id].w);
+ document.getElementById('wrongBox').innerHTML=w.length?w.map(q=>`<div class="card"><p class="meta">${esc(chapName(q.c))} · 错 ${S.q[q.id].w} 次</p><div class="q">${esc(q.q)}</div>${q.code?`<pre>${esc(q.code)}</pre>`:''}${S.q[q.id].last?`<p><b>你选的：</b>${esc(S.q[q.id].last)}</p>`:''}<p><b>答案：</b>${esc(q.o[0])}</p><div class="exp">${esc(q.e)}</div></div>`).join(''):'<p>暂无错题。</p>'}
+let armed=false;document.getElementById('rst').onclick=e=>{if(!armed){armed=true;e.target.textContent='再点一次确认清空';return}S={n:0,q:{}};save();armed=false;e.target.textContent='清空进度';stats()};
+
+document.getElementById('exp').onclick=async e=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));const ta=document.getElementById('pcode');ta.value=code;ta.select();try{await navigator.clipboard.writeText(code);e.target.textContent='已复制'}catch(x){e.target.textContent='已显示在下方，请手动复制'}};
+document.getElementById('imp').onclick=e=>{try{const o=JSON.parse(decodeURIComponent(escape(atob(document.getElementById('pcode').value.trim()))));if(!o.q)throw 0;S=o;save();e.target.textContent='已导入';stats()}catch(x){e.target.textContent='进度码无效'}};
+route();
+}
+</script>
+</body>
+</html>
