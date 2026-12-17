@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Fiche A4 Réseaux</title>
+<style>
+@page{size:A4;margin:5mm}
+*{box-sizing:border-box}
+body{margin:0;font:6.55pt/1.2 "Arial Narrow","Segoe UI",Arial,sans-serif;color:#000;background:#fff}
+.sheet{columns:3;column-gap:3mm;column-rule:0.3pt solid #999}
+h3{column-span:all;font-size:8pt;margin:0 0 1mm;padding:0.6mm 1.5mm;background:#000;color:#fff}
+h3.pb{break-before:page}
+h4{font-size:7.2pt;margin:1.2mm 0 .4mm;border-bottom:0.6pt solid #000;break-after:avoid}
+p{margin:0 0 .7mm;text-align:justify}
+table{border-collapse:collapse;width:100%;margin:.4mm 0 .8mm;font-size:6.2pt}
+td,th{border:0.3pt solid #777;padding:0 1mm;text-align:left;vertical-align:top}
+th{background:#ddd}
+pre{font:5.9pt/1.15 Consolas,monospace;margin:.4mm 0 .8mm;white-space:pre-wrap;background:#eee;padding:.6mm}
+code{font:6pt Consolas,monospace}
+b{font-weight:700}
+</style></head><body><div class="sheet" id="s"></div>
+<script src="a4.js"></script><script>document.getElementById('s').innerHTML=window.A4</script>
+</body></html>

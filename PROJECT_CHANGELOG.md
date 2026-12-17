@@ -7,6 +7,22 @@
 - 个人主页本身的功能、结构或重要视觉更新仍记录在 `devlog.js`。
 - 本文件不在网站导航或页面中提供入口。
 
+## 2026-12-17
+
+### 网络架构复习网站 / Network architecture revision site / Site de révision Architecture de réseaux
+
+**用户决定 / User decisions / Décisions utilisateur**
+
+- 和 COO 一样，为 Architecture de réseaux 考试做分章节复习网站（考试要写真正的答案，可以带一张 A4 fiche）；题量控制在 100 题以内的必做路线；发布到 bentootoo.com/res。
+- As for COO, build a chapter-based revision site for the Architecture de réseaux exam (written answers, one A4 cheat sheet allowed); keep a must-do path well under 100 questions; publish it at bentootoo.com/res.
+- Comme pour COO, créer un site de révision par chapitre pour l’examen d’Architecture de réseaux (réponses rédigées, une fiche A4 autorisée) ; garder un parcours essentiel bien en dessous de 100 questions ; publication sur bentootoo.com/res.
+
+**AI 实现 / AI implementation / Réalisation IA**
+
+- 新增独立目录 `res/`：`index.html`（★ 必做 58 项）、`fiches.js`、`questions.js`（147 道 QCM）、`exos.js`（计算题生成器和写作题）、`annale.js`（往年题 12 道写作题）、`a4.js`、`fiche_A4.html`、`fiche_A4.pdf` 和 `CONTEXT.md`；未加入网站导航，不放课件和原卷截图。
+- Added the standalone folder `res/`: `index.html` (58-item must-do path), `fiches.js`, `questions.js` (147 multiple-choice questions), `exos.js` (calculation generators and written exercises), `annale.js` (12 written past-exam questions), `a4.js`, `fiche_A4.html`, `fiche_A4.pdf` and `CONTEXT.md`; not linked from the site navigation, with no course files or past-exam scans.
+- Ajout du dossier autonome `res/` : `index.html` (parcours essentiel de 58 éléments), `fiches.js`, `questions.js` (147 QCM), `exos.js` (générateurs de calculs et exercices rédigés), `annale.js` (12 questions rédigées de l’annale), `a4.js`, `fiche_A4.html`, `fiche_A4.pdf` et `CONTEXT.md` ; sans lien dans la navigation du site, sans fichiers du cours ni scans de l’annale.
+
 ## 2026-12-16
 
 ### MUN：毒品贩运与共同责任 / MUN: drug trafficking and shared responsibility / MUN : trafic de drogue et responsabilité partagée
