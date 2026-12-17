@@ -58,10 +58,10 @@ textarea{width:100%;min-height:90px;font:14px 'JetBrains Mono',monospace;border:
 @media(max-width:600px){main{padding:16px 12px 80px}.q{font-size:17px}.opt{padding:12px 10px}h1{font-size:30px}pre{font-size:13px}nav{padding:6px 8px}nav a{padding:10px 10px;font-size:14px}}
 .hide{display:none}
 .sq{position:sticky;top:var(--navh,56px);z-index:4;background:var(--bg);margin:0 -20px;padding:8px 20px;border-bottom:2px solid var(--ink);max-height:45vh;overflow:auto;box-shadow:0 6px 10px -8px rgba(0,0,0,.35)}
-.sq .q{margin:4px 0 6px}.sq img{max-height:30vh;width:auto;max-width:100%}
-.sq.min{max-height:5.2em;overflow:hidden}
+.sq img{max-height:34vh;width:auto;max-width:100%}
+.sq.min{max-height:3.4em;overflow:hidden}
 .sqt{float:right;min-height:32px;padding:2px 10px;font-size:13px;margin-left:8px}
-@media(max-width:600px){.sq{padding:6px 20px;max-height:40vh}.sq h2{font-size:20px}}
+@media(max-width:600px){.sq{padding:6px 20px;max-height:42vh}}
 .ex label{display:block;margin:10px 0 4px;font-weight:600}.ex input{font:16px 'JetBrains Mono',monospace;width:100%;max-width:520px;min-height:44px;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .ex input.okv{border-color:var(--good)}.ex input.kov{border-color:var(--bad)}.ex .att{font-size:14px;color:var(--bad)}
 .a4{columns:2 340px;column-gap:24px;font-size:13px;line-height:1.35}.a4 h4{font-size:14px;margin:.6em 0 .2em;break-after:avoid}.a4 pre{font-size:11px;padding:6px;white-space:pre-wrap}.a4 table{font-size:12px}.a4 td,.a4 th{padding:2px 4px}.a4 p,.a4 ul{margin:.2em 0}.a4 ul{padding-left:1.1em}
@@ -267,7 +267,7 @@ function pick(){const pool=Q.filter(q=>D.sel.includes(q.c)&&!D.last.includes(q.i
  const nw=pool.filter(q=>!S.q[q.id]);if(nw.length)return shuffle(nw)[0];
  if(due.length)return due[0];
  return pool.sort((a,b)=>st(a.id).due-st(b.id).due)[0]||null}
-function qHtml(q,order){return `<div class="sq"><p class="meta">${esc(chapName(q.c))}</p><div class="q">${esc(q.q)}</div>${q.code?`<pre>${esc(q.code)}</pre>`:''}</div>`+
+function qHtml(q,order){return `<p class="meta">${esc(chapName(q.c))}</p><div class="q">${esc(q.q)}</div>${q.code?`<pre>${esc(q.code)}</pre>`:''}`+
  order.map((k,i)=>`<button class="opt" data-k="${k}"><b>${'ABCD'[i]}.</b>${esc(q.o[k])}</button>`).join('')}
 function nextQ(){const q=pick();const box=document.getElementById('drillBox');
  const head=`<div class="row" style="justify-content:space-between"><span class="meta">本轮 ✓ ${D.ok} · ✗ ${D.ko} · 已掌握 ${Q.filter(mastered).length}/${Q.length}</span><button onclick="stopDrill()">结束本轮</button></div>`;
@@ -313,7 +313,7 @@ function exList(){const ch=document.getElementById('genChips');
 window.goGen=id=>{location.hash='exos';setTimeout(()=>{newGen(id);exList()},0)};
 function newGen(id){const g=GENS.find(x=>x.id===id);G={g,p:g.g(),done:false};drawGen()}
 function drawGen(){const {g,p}=G;
- document.getElementById('exBox').innerHTML=`<div class="card ex"><div class="sq"><p class="meta">${esc(chapName(g.c))} · ${esc(g.t)}</p><div class="q">${p.q}</div></div>
+ document.getElementById('exBox').innerHTML=`<div class="card ex"><p class="meta">${esc(chapName(g.c))} · ${esc(g.t)}</p><div class="q">${p.q}</div>
  ${p.f.map((f,i)=>`<label for="gf${i}">${esc(f.l)}</label><input id="gf${i}" autocomplete="off" spellcheck="false"><div class="att" id="ga${i}"></div>`).join('')}
  <div class="row" style="margin-top:14px"><button class="p" id="gChk">Vérifier</button><button id="gSol">Correction</button><button id="gNew">Nouveau</button></div><div id="gOut"></div></div>`;
  document.getElementById('gChk').onclick=checkGen;document.getElementById('gNew').onclick=()=>{newGen(g.id);exList()};
@@ -334,12 +334,17 @@ function rdList(){document.getElementById('rdToc').innerHTML=REDAC.map(r=>`<a hr
  if(!document.getElementById('rdBox').innerHTML)drawRd(REDAC[0].id)}
 window.goRd=id=>{if(location.hash!=='#redac')location.hash='redac';setTimeout(()=>{drawRd(id);rdList();window.scrollTo(0,0)},0)};
 function drawRd(id){const r=REDAC.find(x=>x.id===id),i=REDAC.indexOf(r),nx=REDAC[i+1],pv=REDAC[i-1];const d=RD[id]||{};
- document.getElementById('rdBox').innerHTML=`<div class="card"><div class="sq" id="rdQ"><button class="sqt" onclick="this.parentNode.classList.toggle('min');this.textContent=this.parentNode.classList.contains('min')?'展开题目':'收起题目'">收起题目</button><p class="meta">${esc(chapName(r.c))} · ${i+1}/${REDAC.length}</p><h2>${esc(r.t)}</h2>${r.q}</div>
+ document.getElementById('rdBox').innerHTML=`<div class="card"><div id="rdPin"></div><p class="meta">${esc(chapName(r.c))} · ${i+1}/${REDAC.length}</p><h2>${esc(r.t)}</h2><div id="rdBody">${r.q}</div>
  <label class="meta" for="rdT">Mon brouillon</label><textarea id="rdT" rows="8">${esc(d.txt||'')}</textarea>
  <div class="row" style="margin-top:12px"><button class="p" id="rdS">Voir le corrigé</button></div><div id="rdA" class="${d.open?'':'hide'} fiche">${r.a}</div>
  <div class="chnav">${pv?`<button onclick="goRd('${pv.id}')">← ${esc(pv.t)}</button>`:'<span></span>'}${nx?`<button onclick="goRd('${nx.id}')">${esc(nx.t)} →</button>`:''}</div></div>`;
- const ta=document.getElementById('rdT');ta.oninput=()=>{RD[id]={...(RD[id]||{}),txt:ta.value};rdSave()};
+ pinImgs();const ta=document.getElementById('rdT');ta.oninput=()=>{RD[id]={...(RD[id]||{}),txt:ta.value};rdSave()};
  document.getElementById('rdS').onclick=()=>{const a=document.getElementById('rdA');a.classList.toggle('hide');RD[id]={...(RD[id]||{}),seen:true,open:!a.classList.contains('hide')};rdSave()}}
+
+function pinImgs(){const b=document.getElementById('rdBody'),pin=document.getElementById('rdPin');const ims=[...b.querySelectorAll('img')];if(!ims.length)return;
+ const L=ims.map(im=>({src:im.getAttribute('src'),alt:im.alt||''}));ims.forEach(im=>{const p=im.closest('p');(p&&p.textContent.trim()===''?p:im).remove()});
+ pin.className='sq';let k=0;const draw=()=>{pin.innerHTML=`<div class="row" style="gap:6px;margin-bottom:6px">${L.length>1?L.map((x,j)=>`<button class="sqt${j===k?' p':''}" data-j="${j}" style="float:none;margin:0">图 ${j+1}</button>`).join(''):'<span class="meta">原卷图（点图放大）</span>'}<button class="sqt" id="pinT" style="margin-left:auto">${pin.classList.contains('min')?'展开图片':'收起图片'}</button></div><a href="${L[k].src}" target="_blank" rel="noopener"><img src="${L[k].src}" alt="${esc(L[k].alt)}" style="display:block;margin:0 auto;border:1px solid #ccc;border-radius:6px"></a>`;
+  pin.querySelectorAll('[data-j]').forEach(x=>x.onclick=()=>{k=+x.dataset.j;draw()});document.getElementById('pinT').onclick=()=>{pin.classList.toggle('min');draw()}};draw()}
 
 // ---- stats
 function stats(){document.getElementById('statsBox').innerHTML=`<h3>计算题</h3>`+GENS.map(g=>{const x=xs(g.id);return `<div class="stat"><span>${esc(g.t)}</span><div class="bar"><i style="width:${x.n?100*x.ok/x.n:0}%"></i></div><span>${x.ok}/${x.n}</span></div>`}).join('')+`<h3 style="margin-top:20px">QCM</h3><p>累计作答 ${S.n} 次 · 已掌握 ${Q.filter(mastered).length}/${Q.length} · 错题本 ${Q.filter(isWrong).length} 题</p>`+
