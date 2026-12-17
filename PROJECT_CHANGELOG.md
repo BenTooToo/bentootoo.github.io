@@ -28,6 +28,9 @@
 - 本2兔要求原卷图片置顶：`res/index.html` 写作题中的原卷图片在滚动时固定在导航栏下方，多张图可切换，可收起，点图放大；题目文字正常滚动。
 - 本2兔 asked for the exam figures to stay on screen: in `res/index.html`, the past-exam figures of written exercises stick below the navigation bar while scrolling, with tabs when there are several, a collapse button and tap-to-enlarge; the question text scrolls normally.
 - 本2兔 demande que les figures de l’annale restent visibles : dans `res/index.html`, les figures des exercices rédigés restent fixées sous la barre de navigation pendant le défilement, avec onglets s’il y en a plusieurs, bouton pour les replier et agrandissement au toucher ; le texte de l’énoncé défile normalement.
+- 本2兔看不懂往年题 QCM：`res/annale.js` 中 18 道题改为完整题干加 a/b/c… 选项，答案表同时给出字母和选项内容。
+- 本2兔 could not follow the past-exam QCM: in `res/annale.js`, the 18 questions now have full stems with lettered options, and the answer table gives both the letters and the option text.
+- 本2兔 ne comprenait pas le QCM de l’annale : dans `res/annale.js`, les 18 questions ont désormais un énoncé complet et des options lettrées, et le tableau des réponses donne les lettres et le texte des options.
 
 ## 2026-12-16
 
