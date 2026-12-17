@@ -11,7 +11,7 @@
 
 ## 资料来源
 
-- 课件、往年题 PDF、Packet Tracer 文件和录屏都在本地 `D:\Projets\Study\Reseaux`（cours/、videos/、transcripts/）。课件和原卷有版权，**不放进这个公开仓库**，所以公开版不显示原卷截图。
+- 课件、往年题 PDF、Packet Tracer 文件和录屏都在本地 `D:\Projets\Study\Reseaux`（cours/、videos/、transcripts/）。课件 PDF 不放进这个公开仓库；往年题的 9 张原卷图在 `img/`（用户同意公开）。
 - 录屏转写用的是 Whisper small，准确度一般；和课件冲突时以课件为准。
 
 ## 网站结构

@@ -19,9 +19,12 @@
 
 **AI 实现 / AI implementation / Réalisation IA**
 
-- 新增独立目录 `res/`：`index.html`（★ 必做 58 项）、`fiches.js`、`questions.js`（147 道 QCM）、`exos.js`（计算题生成器和写作题）、`annale.js`（往年题 12 道写作题）、`a4.js`、`fiche_A4.html`、`fiche_A4.pdf` 和 `CONTEXT.md`；未加入网站导航，不放课件和原卷截图。
-- Added the standalone folder `res/`: `index.html` (58-item must-do path), `fiches.js`, `questions.js` (147 multiple-choice questions), `exos.js` (calculation generators and written exercises), `annale.js` (12 written past-exam questions), `a4.js`, `fiche_A4.html`, `fiche_A4.pdf` and `CONTEXT.md`; not linked from the site navigation, with no course files or past-exam scans.
-- Ajout du dossier autonome `res/` : `index.html` (parcours essentiel de 58 éléments), `fiches.js`, `questions.js` (147 QCM), `exos.js` (générateurs de calculs et exercices rédigés), `annale.js` (12 questions rédigées de l’annale), `a4.js`, `fiche_A4.html`, `fiche_A4.pdf` et `CONTEXT.md` ; sans lien dans la navigation du site, sans fichiers du cours ni scans de l’annale.
+- 新增独立目录 `res/`：`index.html`（★ 必做 58 项）、`fiches.js`、`questions.js`（147 道 QCM）、`exos.js`（计算题生成器和写作题）、`annale.js`（往年题 12 道写作题）、`a4.js`、`fiche_A4.html`、`fiche_A4.pdf` 和 `CONTEXT.md`；未加入网站导航，不放课件。
+- Added the standalone folder `res/`: `index.html` (58-item must-do path), `fiches.js`, `questions.js` (147 multiple-choice questions), `exos.js` (calculation generators and written exercises), `annale.js` (12 written past-exam questions), `a4.js`, `fiche_A4.html`, `fiche_A4.pdf` and `CONTEXT.md`; not linked from the site navigation, with no course files.
+- Ajout du dossier autonome `res/` : `index.html` (parcours essentiel de 58 éléments), `fiches.js`, `questions.js` (147 QCM), `exos.js` (générateurs de calculs et exercices rédigés), `annale.js` (12 questions rédigées de l’annale), `a4.js`, `fiche_A4.html`, `fiche_A4.pdf` et `CONTEXT.md` ; sans lien dans la navigation du site, sans fichiers du cours.
+- 本2兔同意公开往年题原卷截图：新增 `res/img/`（9 张 SUJET 2025 原卷图），`res/annale.js` 恢复显示原图。
+- 本2兔 agreed to make the past-exam figures public: added `res/img/` (9 figures from SUJET 2025); `res/annale.js` shows the original figures again.
+- 本2兔 accepte de rendre publiques les figures de l’annale : ajout de `res/img/` (9 figures du SUJET 2025) ; `res/annale.js` affiche de nouveau les figures d’origine.
 
 ## 2026-12-16
 

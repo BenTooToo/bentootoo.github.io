@@ -1,7 +1,7 @@
 // Annale « SUJET 2025 » (Moodle ITR29 → sujet d'évaluation) — corrigés détaillés
 // 解题思路用中文，术语和答卷写法保留法语。图片来自原卷（img/）。
 {
-const IMG=(f,alt)=>'<p class="meta">（原卷图：'+alt+'。公开版不放原卷截图，请看 SUJET 2025 原件。）</p>';
+const IMG=(f,alt)=>'<p><img src="img/'+f+'.png" alt="'+alt+'" style="max-width:100%;border:1px solid #ccc;border-radius:6px"></p>';
 const SRC='<p class="meta">来源：Moodle ITR29 → « sujet d\'évaluation »（SUJET 2025，16 页：QCM 18 题 + Exercice 2/3/4 + Étude de cas Armatis-LC）。卷面没写时长和分值。</p>';
 
 window.REDAC.unshift(
