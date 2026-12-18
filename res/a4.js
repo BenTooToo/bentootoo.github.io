@@ -3,6 +3,16 @@ window.A4=`
 <h3>RECTO — Adressage · IPv6 · LAN · Routage</h3>
 <h4>0. Annale SUJET 2025 (structure + pièges)</h4>
 <p><b>Plan</b> : QCM 18 (multi-réponses) → Ex2 DHCP (adresses OK ?) + VLSM + IPv6 compacter/développer + comparaison v4/v6 → Ex3 2 tables de routage → Ex4 OSPF (justifier), VLAN, DHCP+relais, HSRP → Étude de cas (IPv6, DNS AAAA, table firewall, HSRP, 802.1Q + DHCP). <b>Pièges QCM</b> : OSI : N <b>fournit</b> à N+1, <b>utilise</b> N−1. Couche 4 = TCP, UDP (ICMP = 3, ARP/STP = 2). En-tête UDP = ports + longueur + checksum. Hôte → équipement distant : <b>IP dst = finale, MAC dst = passerelle</b>. ping nom (caches vides) = ARP + DNS + IP + ICMP, <b>pas de TCP</b>. Trunk = liens multi-VLAN (switch↔switch, switch↔routeur stick), pas routeur↔routeur ni port d'un seul VLAN. /23 : x.0.255 et x.1.0 = hôtes. /16 : bc = a.b.255.255.</p>
+<h4>0b. Modèle OSI (7 couches) ↔ TCP/IP (4)</h4>
+<table><tr><th>N</th><th>Couche · rôle</th><th>PDU · adresse · équip.</th><th>Protocoles</th></tr>
+<tr><td>7</td><td><b>Application</b> : services pour l'utilisateur</td><td>données</td><td>HTTP, DNS, DHCP, SMTP, FTP, SSH</td></tr>
+<tr><td>6</td><td><b>Présentation</b> : format, chiffrement, compression</td><td>données</td><td>ASCII, JPEG, (TLS)</td></tr>
+<tr><td>5</td><td><b>Session</b> : ouvrir/gérer/fermer le dialogue</td><td>données</td><td>RPC, NetBIOS</td></tr>
+<tr><td>4</td><td><b>Transport</b> : bout en bout entre processus ; TCP fiable</td><td>segment / datagramme · <b>port</b></td><td>TCP, UDP</td></tr>
+<tr><td>3</td><td><b>Réseau</b> : adressage logique + routage</td><td>paquet · <b>IP</b> · routeur, L3</td><td>IPv4/6, ICMP, RIP, OSPF</td></tr>
+<tr><td>2</td><td><b>Liaison</b> : trame dans le LAN, FCS</td><td>trame · <b>MAC</b> · switch</td><td>Ethernet, 802.1Q, Wi-Fi, STP, PPP, (ARP)</td></tr>
+<tr><td>1</td><td><b>Physique</b> : bits → signal</td><td>bit · hub, câble</td><td>RJ45, fibre, radio</td></tr></table>
+<p>N <b>fournit</b> à N+1, <b>utilise</b> N−1, dialogue avec la couche N distante ; plusieurs protocoles/couche. <b>Encapsulation</b> : données +en-tête TCP = segment +IP = paquet +MAC/FCS = trame → bits. <b>TCP/IP</b> : Application (5-7) · Transport (4) · Internet (3) · Accès réseau (1-2). Mémo 1→7 « <i>Pour Le Réseau Tout Se Passe Automatiquement</i> ».</p>
 <h4>1. Sous-réseaux IPv4 (sans calculatrice)</h4>
 <table><tr><th>/</th><th>masque</th><th>bloc</th><th>hôtes</th><th>wildcard</th></tr>
 <tr><td>8</td><td>255.0.0.0</td><td>—</td><td>16 M</td><td>0.255.255.255</td></tr>

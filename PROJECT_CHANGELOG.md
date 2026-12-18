@@ -7,6 +7,22 @@
 - 个人主页本身的功能、结构或重要视觉更新仍记录在 `devlog.js`。
 - 本文件不在网站导航或页面中提供入口。
 
+## 2026-12-18
+
+### 网络架构复习网站 / Network architecture revision site / Site de révision Architecture de réseaux
+
+**用户决定 / User decisions / Décisions utilisateur**
+
+- 本2兔要求把 OSI 七层详细列出并加入 fiche de révision。
+- 本2兔 asked for the seven OSI layers to be laid out in detail and added to the revision sheet.
+- 本2兔 demande que les sept couches OSI soient détaillées et ajoutées à la fiche de révision.
+
+**AI 实现 / AI implementation / Réalisation IA**
+
+- `res/a4.js` 新增「0b. Modèle OSI」：七层表（角色、PDU、地址/设备、协议）、层间规则、封装顺序、TCP/IP 对应和记忆口诀；重新导出 `res/fiche_A4.pdf`，仍为两页。
+- `res/a4.js` gains section "0b. Modèle OSI": a seven-layer table (role, PDU, address/device, protocols), the rules between layers, the encapsulation order, the TCP/IP mapping and a mnemonic; `res/fiche_A4.pdf` re-exported, still two pages.
+- `res/a4.js` reçoit la section « 0b. Modèle OSI » : tableau des sept couches (rôle, PDU, adresse/équipement, protocoles), règles entre couches, ordre d’encapsulation, correspondance TCP/IP et moyen mnémotechnique ; `res/fiche_A4.pdf` réexporté, toujours sur deux pages.
+
 ## 2026-12-17
 
 ### 网络架构复习网站 / Network architecture revision site / Site de révision Architecture de réseaux
