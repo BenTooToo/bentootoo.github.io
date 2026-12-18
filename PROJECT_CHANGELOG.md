@@ -25,6 +25,9 @@
 - 本2兔说 fiche 的「0. Annale SUJET 2025」用不上：从 `res/a4.js` 删除该节，OSI 改为第 0 节，重新导出 `res/fiche_A4.pdf`。
 - 本2兔 said the fiche section "0. Annale SUJET 2025" is not useful: removed it from `res/a4.js`, OSI becomes section 0, `res/fiche_A4.pdf` re-exported.
 - 本2兔 juge inutile la section « 0. Annale SUJET 2025 » de la fiche : supprimée de `res/a4.js`, OSI devient la section 0, `res/fiche_A4.pdf` réexporté.
+- 本2兔认为「找块」最重要：`res/a4.js` 第 1 节的方法段改写为 5 步「TROUVER LE BLOC」（哪个字节被切、块 = 256 − 该字节、网络 = 块头、广播 = 下一块 − 1）并附 /20 例题；PDF 仍为两页。
+- 本2兔 finds "finding the block" the key step: the method paragraph of section 1 in `res/a4.js` is now a 5-step "TROUVER LE BLOC" (which byte is cut, block = 256 − that byte, network = block start, broadcast = next block − 1) with a /20 example; the PDF stays two pages.
+- Pour 本2兔, « trouver le bloc » est l’étape clé : le paragraphe de méthode de la section 1 de `res/a4.js` devient « TROUVER LE BLOC » en 5 étapes (octet coupé, bloc = 256 − cet octet, réseau = début du bloc, broadcast = bloc suivant − 1) avec un exemple /20 ; le PDF reste sur deux pages.
 
 ## 2026-12-17
 
