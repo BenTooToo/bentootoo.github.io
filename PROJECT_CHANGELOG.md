@@ -22,6 +22,9 @@
 - `res/a4.js` 新增「0b. Modèle OSI」：七层表（角色、PDU、地址/设备、协议）、层间规则、封装顺序、TCP/IP 对应和记忆口诀；重新导出 `res/fiche_A4.pdf`，仍为两页。
 - `res/a4.js` gains section "0b. Modèle OSI": a seven-layer table (role, PDU, address/device, protocols), the rules between layers, the encapsulation order, the TCP/IP mapping and a mnemonic; `res/fiche_A4.pdf` re-exported, still two pages.
 - `res/a4.js` reçoit la section « 0b. Modèle OSI » : tableau des sept couches (rôle, PDU, adresse/équipement, protocoles), règles entre couches, ordre d’encapsulation, correspondance TCP/IP et moyen mnémotechnique ; `res/fiche_A4.pdf` réexporté, toujours sur deux pages.
+- 本2兔说 fiche 的「0. Annale SUJET 2025」用不上：从 `res/a4.js` 删除该节，OSI 改为第 0 节，重新导出 `res/fiche_A4.pdf`。
+- 本2兔 said the fiche section "0. Annale SUJET 2025" is not useful: removed it from `res/a4.js`, OSI becomes section 0, `res/fiche_A4.pdf` re-exported.
+- 本2兔 juge inutile la section « 0. Annale SUJET 2025 » de la fiche : supprimée de `res/a4.js`, OSI devient la section 0, `res/fiche_A4.pdf` réexporté.
 
 ## 2026-12-17
 

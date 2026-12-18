@@ -1,9 +1,7 @@
 // Fiche A4 recto-verso très dense — Architecture de réseaux (R. Briki, ITR29)
 window.A4=`
 <h3>RECTO — Adressage · IPv6 · LAN · Routage</h3>
-<h4>0. Annale SUJET 2025 (structure + pièges)</h4>
-<p><b>Plan</b> : QCM 18 (multi-réponses) → Ex2 DHCP (adresses OK ?) + VLSM + IPv6 compacter/développer + comparaison v4/v6 → Ex3 2 tables de routage → Ex4 OSPF (justifier), VLAN, DHCP+relais, HSRP → Étude de cas (IPv6, DNS AAAA, table firewall, HSRP, 802.1Q + DHCP). <b>Pièges QCM</b> : OSI : N <b>fournit</b> à N+1, <b>utilise</b> N−1. Couche 4 = TCP, UDP (ICMP = 3, ARP/STP = 2). En-tête UDP = ports + longueur + checksum. Hôte → équipement distant : <b>IP dst = finale, MAC dst = passerelle</b>. ping nom (caches vides) = ARP + DNS + IP + ICMP, <b>pas de TCP</b>. Trunk = liens multi-VLAN (switch↔switch, switch↔routeur stick), pas routeur↔routeur ni port d'un seul VLAN. /23 : x.0.255 et x.1.0 = hôtes. /16 : bc = a.b.255.255.</p>
-<h4>0b. Modèle OSI (7 couches) ↔ TCP/IP (4)</h4>
+<h4>0. Modèle OSI (7 couches) ↔ TCP/IP (4)</h4>
 <table><tr><th>N</th><th>Couche · rôle</th><th>PDU · adresse · équip.</th><th>Protocoles</th></tr>
 <tr><td>7</td><td><b>Application</b> : services pour l'utilisateur</td><td>données</td><td>HTTP, DNS, DHCP, SMTP, FTP, SSH</td></tr>
 <tr><td>6</td><td><b>Présentation</b> : format, chiffrement, compression</td><td>données</td><td>ASCII, JPEG, (TLS)</td></tr>
