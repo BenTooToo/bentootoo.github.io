@@ -28,6 +28,9 @@
 - 本2兔认为「找块」最重要：`res/a4.js` 第 1 节的方法段改写为 5 步「TROUVER LE BLOC」（哪个字节被切、块 = 256 − 该字节、网络 = 块头、广播 = 下一块 − 1）并附 /20 例题；PDF 仍为两页。
 - 本2兔 finds "finding the block" the key step: the method paragraph of section 1 in `res/a4.js` is now a 5-step "TROUVER LE BLOC" (which byte is cut, block = 256 − that byte, network = block start, broadcast = next block − 1) with a /20 example; the PDF stays two pages.
 - Pour 本2兔, « trouver le bloc » est l’étape clé : le paragraphe de méthode de la section 1 de `res/a4.js` devient « TROUVER LE BLOC » en 5 étapes (octet coupé, bloc = 256 − cet octet, réseau = début du bloc, broadcast = bloc suivant − 1) avec un exemple /20 ; le PDF reste sur deux pages.
+- 「找块」段落改为与复习网站一致的加框版本（Trouver le bloc，3 步 + /20 例题），PDF 同步。
+- The "find the block" paragraph now matches the revision site's framed version (Trouver le bloc, 3 steps + /20 example); PDF synced.
+- Le paragraphe « trouver le bloc » reprend la version encadrée du site de révision (Trouver le bloc, 3 étapes + exemple /20) ; PDF synchronisé.
 
 ## 2026-12-17
 
