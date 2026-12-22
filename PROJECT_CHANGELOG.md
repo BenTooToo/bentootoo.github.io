@@ -37,6 +37,20 @@
 - English: Added `library/epub.js`, which unzips and parses an epub in the browser with no third-party library; the text is kept only in the device's IndexedDB and never uploaded. The toolbar gains a “Text” tab, a page counter and an “Import epub” button; several files picked at once are matched to shelf books by title, and files can also be dropped on the page. While reading, the book grows to fill the screen with text set across both pages; a click on a page, the arrow keys, the wheel or the toolbar arrows turn the page with a turning leaf, and the last page read is remembered. Both repositories are currently public and the homepage is publicly deployed, while most of these epubs are still in copyright, so no book text was committed or published. The user then said the page was for their eyes only, so a personal route was added: opened locally (file:// or localhost), the page reads texts from the git-ignored `library/local/` folder, produced from the user's own epubs by `tools/import-epubs.mjs` in the open-library repository and kept on the user's computer only.
 - Français : Ajout de `library/epub.js`, qui décompresse et lit un epub dans le navigateur sans bibliothèque tierce ; le texte reste uniquement dans l’IndexedDB de l’appareil, sans envoi. La barre d’outils gagne un onglet « Texte », un compteur de pages et un bouton « Importer un epub » ; plusieurs fichiers choisis d’un coup sont associés aux livres de l’étagère par leur titre, et l’on peut aussi déposer les fichiers sur la page. En lecture, le livre grandit jusqu’à remplir l’écran, le texte composé sur les deux pages ; un clic sur une page, les flèches, la molette ou les flèches de la barre tournent la page avec une feuille qui se retourne, et la dernière page lue est mémorisée. Les deux dépôts sont actuellement publics et la page d’accueil est déployée publiquement, alors que la plupart de ces epub sont encore sous droits : aucun texte de livre n’a donc été versé au dépôt ni publié. L’utilisateur ayant précisé que la page n’était vue que par lui, une voie personnelle a été ajoutée : ouverte en local (file:// ou localhost), la page lit les textes du dossier `library/local/`, ignoré par git, produits à partir de ses propres epub par `tools/import-epubs.mjs` du dépôt open-library et conservés uniquement sur son ordinateur.
 
+### 图书馆：咖啡系列后四卷上架 / Library: four more café volumes on the shelf / Bibliothèque : quatre tomes de plus de la série du café
+
+**用户决定 / User decisions / Décisions de l’utilisateur**
+
+- 中文：把 Drive「biblio」里的内容都放进去（漫画除外）。
+- English: Put in everything from the Drive “biblio” folder (manga excluded).
+- Français : Tout mettre du dossier Drive « biblio » (hors mangas).
+
+**AI 实现 / AI implementation / Mise en œuvre par l’IA**
+
+- 中文：`library/books.js` 新增川口俊和咖啡系列第二到第五卷，书架共 23 本；书名核对过中、英、法、日文版本，简介为新写的一句话。
+- English: `library/books.js` gains volumes two to five of Toshikazu Kawaguchi's café series, 23 books in all; titles were checked against the Chinese, English, French and Japanese editions and the one-line summaries are newly written.
+- Français : `library/books.js` reçoit les tomes deux à cinq de la série du café de Toshikazu Kawaguchi, soit 23 livres ; les titres ont été vérifiés dans les éditions chinoise, anglaise, française et japonaise, et les résumés d’une ligne sont rédigés pour l’occasion.
+
 ## 2026-12-15
 
 ### 图书馆：放置预览与翻开的书 / Library: drop preview and opened book / Bibliothèque : aperçu de dépose et livre ouvert
