@@ -9,7 +9,7 @@ const devlogContent = {
         date: "2026-12-13",
         version: "v0.5.6",
         done: [
-          "新增[图书馆](library.html)页面并加入全站目录栏：一间铺满整屏、平涂描边风格的温暖书房，有雕花木书架、石砌火炉、彩绘地毯、窗外夜景和蜡烛；读过和想读的书竖着插在架上，书名清楚地印在书脊上；鼠标移到书上会轻轻发亮，单击在右上角弹出简洁的小卡片，点卡片左下角的种类小方块，下面会短暂弹出一个灰色小说明；点开的书会在书架前翻开，书页上印着书名或书里的句子；书和小摆件都能直接拖到书架别的位置，拖动时能放下的地方会显示它的半透明缩影；可以从火柴盒里拿一根火柴，在盒子侧面划燃，再点亮蜡烛。支持中文、英文和法文。"
+          "新增[图书馆](library.html)页面并加入全站目录栏：一间铺满整屏、平涂描边风格的温暖书房，有雕花木书架、石砌火炉、彩绘地毯、窗外夜景和蜡烛；读过和想读的书竖着插在架上，书名清楚地印在书脊上；鼠标移到书上会轻轻发亮，单击在右上角弹出简洁的小卡片，点卡片左下角的种类小方块，下面会短暂弹出一个灰色小说明；点开的书会自己从书架里飞出来，在书架前翻开，下方出现一条工具栏，可以在摘抄、评价和随笔之间切换书页上的内容；书和小摆件都能直接拖到书架别的位置，拖动时能放下的地方会显示它的半透明缩影；可以从火柴盒里拿一根火柴，在盒子侧面划燃，再点亮蜡烛。支持中文、英文和法文。"
         ]
       },
       {
@@ -207,7 +207,7 @@ const devlogContent = {
         date: "2026-12-13",
         version: "v0.5.6",
         done: [
-          "Added a [Library](library.html) page to the site navigation: a full-screen cosy reading room drawn in flat colours with ink outlines, with a carved wooden bookcase, a stone fireplace, a painted rug, a night window and candles; the books I have read and want to read stand upright with their titles clearly printed on the spines; books glow softly on hover, a click opens a small, simple card in the top right corner where clicking a category box briefly pops up a small grey note below it, and the chosen book opens in front of the shelf with its title page and a few lines printed inside; and books and ornaments can be dragged to other spots on the shelves, with a faint copy showing where they will land; you can take a match, strike it on the side of the box and light the candles. Available in Chinese, English and French."
+          "Added a [Library](library.html) page to the site navigation: a full-screen cosy reading room drawn in flat colours with ink outlines, with a carved wooden bookcase, a stone fireplace, a painted rug, a night window and candles; the books I have read and want to read stand upright with their titles clearly printed on the spines; books glow softly on hover, a click opens a small, simple card in the top right corner where clicking a category box briefly pops up a small grey note below it, and the chosen book flies out of the shelf and opens in front of it, with a toolbar below to switch its page between excerpts, a review and notes; and books and ornaments can be dragged to other spots on the shelves, with a faint copy showing where they will land; you can take a match, strike it on the side of the box and light the candles. Available in Chinese, English and French."
         ]
       },
       {
@@ -405,7 +405,7 @@ const devlogContent = {
         date: "2026-12-13",
         version: "v0.5.6",
         done: [
-          "Ajout d’une page [Bibliothèque](library.html) dans la navigation du site : un salon de lecture chaleureux en plein écran, en aplats cernés d’encre, avec une bibliothèque en bois sculpté, une cheminée en pierre, un tapis peint, une fenêtre de nuit et des bougies ; les livres lus et à lire sont rangés debout, le titre bien lisible sur le dos ; au survol un livre s’éclaire doucement, un clic ouvre une petite fiche épurée en haut à droite où un clic sur une case de catégorie fait brièvement apparaître une petite bulle grise en dessous, et le livre choisi s’ouvre devant l’étagère sur sa page de titre et quelques lignes ; et livres et bibelots se déplacent d’un glisser sur les étagères, une silhouette pâle montrant où ils seront posés ; on peut prendre une allumette, la frotter sur le côté de la boîte et allumer les bougies. En chinois, anglais et français."
+          "Ajout d’une page [Bibliothèque](library.html) dans la navigation du site : un salon de lecture chaleureux en plein écran, en aplats cernés d’encre, avec une bibliothèque en bois sculpté, une cheminée en pierre, un tapis peint, une fenêtre de nuit et des bougies ; les livres lus et à lire sont rangés debout, le titre bien lisible sur le dos ; au survol un livre s’éclaire doucement, un clic ouvre une petite fiche épurée en haut à droite où un clic sur une case de catégorie fait brièvement apparaître une petite bulle grise en dessous, et le livre choisi sort de l’étagère en volant puis s’ouvre devant elle, avec en bas une barre d’outils pour passer des extraits à l’avis et au carnet ; et livres et bibelots se déplacent d’un glisser sur les étagères, une silhouette pâle montrant où ils seront posés ; on peut prendre une allumette, la frotter sur le côté de la boîte et allumer les bougies. En chinois, anglais et français."
         ]
       },
       {

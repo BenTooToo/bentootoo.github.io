@@ -7,6 +7,22 @@
 - 个人主页本身的功能、结构或重要视觉更新仍记录在 `devlog.js`。
 - 本文件不在网站导航或页面中提供入口。
 
+## 2026-12-22
+
+### 图书馆：书从书架飞出再翻开，下方工具栏 / Library: the book flies out, then opens, with a toolbar / Bibliothèque : le livre sort de l’étagère, s’ouvre, barre d’outils
+
+**用户决定 / User decisions / Décisions de l’utilisateur**
+
+- 中文：点书以后，应该是书架上那本书自己飞出来再展开，而不是凭空出现一个复制品。书翻开后下方出现工具栏，里面有摘抄节选、本2兔的评价、随笔等。
+- English: Clicking a book must make the shelf book itself fly out and then open, not a copy appearing from nowhere. Once open, a toolbar appears below with excerpts, 本2兔's review, notes and so on.
+- Français : Au clic, c’est le livre de l’étagère lui-même qui doit sortir en volant puis s’ouvrir, et non une copie surgie de nulle part. Une fois ouvert, une barre d’outils apparaît en bas : extraits, avis de 本2兔, carnet, etc.
+
+**AI 实现 / AI implementation / Mise en œuvre par l’IA**
+
+- 中文：`library/library.js` 里翻书动画分两段：前一段由书架上的书本身沿弧线飞到阅读位置，同时转成封面朝前并放大；后一段在同一位置换成可翻开的书并掀开封面。合上时倒放，书飞回原位。新增 `#tools` 工具栏（摘抄 / 评价 / 随笔），选中的栏目印在右页，对应 `books.js` 的 `quotes`、`review`、`essay` 字段；没填的栏目显示「这一页还空着」。评价和随笔目前都没有内容，等用户提供。手机上书卡在上、工具栏在下。
+- English: The opening animation in `library/library.js` now has two parts: first the shelf book itself flies along an arc to the reading spot while turning cover-forward and growing, then it is swapped at the same spot for the book that opens its cover. Closing plays it backwards and the book flies home. A new `#tools` bar (excerpts / review / notes) chooses what the right page shows, from the `quotes`, `review` and `essay` fields of `books.js`; an unfilled tab shows “This page is still blank”. Reviews and notes are empty for now, pending the user's texts. On phones the card sits on top and the toolbar at the bottom.
+- Français : L’animation d’ouverture dans `library/library.js` se fait en deux temps : le livre de l’étagère vole d’abord en arc jusqu’au point de lecture en tournant sa couverture vers nous et en grandissant, puis il est remplacé au même endroit par le livre qui s’ouvre. La fermeture rejoue le tout à l’envers. Une nouvelle barre `#tools` (extraits / avis / carnet) choisit ce que montre la page de droite, d’après les champs `quotes`, `review` et `essay` de `books.js` ; un onglet vide affiche « Cette page est encore blanche ». Avis et carnets sont vides pour l’instant, en attente des textes de l’utilisateur. Sur téléphone, la fiche est en haut et la barre en bas.
+
 ## 2026-12-15
 
 ### 图书馆：放置预览与翻开的书 / Library: drop preview and opened book / Bibliothèque : aperçu de dépose et livre ouvert
