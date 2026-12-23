@@ -12,7 +12,7 @@
   open(m.font).then(b=>new FontFace('Noel Text',b).load()).then(f=>document.fonts.add(f)).catch(console.error);
   m.photos.forEach(p=>{let url;p.load=()=>url||=open(p.file).then(b=>URL.createObjectURL(new Blob([b],{type:'image/jpeg'})))});
   window.TEXT=m.text;window.NOEL=m;
-  for(const src of ['tree.js','music.js','app.js'])await new Promise((ok,no)=>{const s=document.createElement('script');s.src=src+'?v=a0a1c4';s.onload=ok;s.onerror=no;document.body.append(s)});
+  for(const src of ['tree.js','music.js','app.js'])await new Promise((ok,no)=>{const s=document.createElement('script');s.src=src+'?v=f6cbb5';s.onload=ok;s.onerror=no;document.body.append(s)});
   gate.remove();
  }catch(e){console.error(e);fail()}
 })();
