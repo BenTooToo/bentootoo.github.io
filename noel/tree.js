@@ -1,11 +1,11 @@
-// 圣诞树：每个彩球里是一张照片，相册翻到哪里，彩球就亮到哪里。
+// 圣诞树：相册翻到哪里，彩球就亮到哪里。
 const Tree=(()=>{
  const W=960,H=1080,CX=480;
  const TIERS=[[150,400,170],[290,600,265],[460,830,365]]; // 顶点 y、底边 y、半宽
  const SLOTS=[[480,285,38],[432,375,40],[540,392,42],[392,492,43],[494,500,46],[592,515,42],[330,590,40],[440,612,47],[552,628,46],[655,592,38],[300,722,46],[412,742,50],[530,752,50],[642,726,48],[222,800,38],[740,802,38]];
- const RIM=['#e8b04b','#d6484f','#f4d9c0','#e8b04b','#e58a86'];
+ const BALLS=[['#d6484f','#8f1f2e','#ffd46e'],['#f0bd55','#b27a23','#fff1e0'],['#fbe6d2','#cf9f86','#d6484f'],['#e58a86','#a84a50','#fff1e0'],['#b52a3a','#6f1424','#f0bd55']]; // 亮面、暗面、花纹
  const base=document.createElement('canvas');base.width=W;base.height=H;
- const images=[];let level=0;
+ let level=0;
  function tier(c,[top,bottom,half],inset=0){
   const n=7,w=half-inset;c.beginPath();c.moveTo(CX,top+inset);
   c.quadraticCurveTo(CX+w*.34,(top+bottom)/2+20,CX+w,bottom-inset);
@@ -46,22 +46,22 @@ const Tree=(()=>{
  function draw(c,t){
   c.clearRect(0,0,W,H);c.drawImage(base,0,0);bulbs(c,t);
   const shown=level*SLOTS.length;
-  SLOTS.forEach(([x,y,r],i)=>{
-   const lit=Math.max(0,Math.min(1,shown-i)),im=images[i],sway=Math.sin(t*1.1+i)*.05;
+  SLOTS.forEach(([x,y,size],i)=>{
+   const lit=Math.max(0,Math.min(1,shown-i)),r=size*(.6+.13*(i*7%3)),[light,dark,mark]=BALLS[(i*3+(i>>2))%5],sway=Math.sin(t*1.1+i)*.06;
    c.save();c.translate(x,y-r-8);c.rotate(sway);c.translate(0,r+8);
-   if(lit){const g=c.createRadialGradient(0,0,r*.8,0,0,r*1.75);g.addColorStop(0,'#ffd98a');g.addColorStop(1,'#ffd98a00');c.globalAlpha=.75*lit;c.fillStyle=g;c.beginPath();c.arc(0,0,r*1.75,0,7);c.fill();c.globalAlpha=1}
-   c.fillStyle='#e8b04b';c.fillRect(-7,-r-11,14,12);
-   c.fillStyle=RIM[i%5];c.beginPath();c.arc(0,0,r+4,0,7);c.fill();
-   c.beginPath();c.arc(0,0,r-2,0,7);c.clip();
-   if(im?.complete&&im.naturalWidth){const w=im.naturalWidth,h=im.naturalHeight,[fx,fy,fr]=im.face||[.5,.4,.5],q=Math.min(fr*w,w/2,h/2),x0=Math.max(q,Math.min(w-q,fx*w)),y0=Math.max(q,Math.min(h-q,fy*h));c.drawImage(im,x0-q,y0-q,2*q,2*q,-r,-r,2*r,2*r)}
-   else{c.fillStyle='#8c2636';c.fillRect(-r,-r,2*r,2*r)}
-   c.fillStyle=`rgba(40,14,26,${.42*(1-lit)})`;c.fillRect(-r,-r,2*r,2*r);
-   c.strokeStyle='#ffffff66';c.lineWidth=4;c.beginPath();c.arc(0,0,r-9,3.6,4.5);c.stroke();
+   if(lit){const g=c.createRadialGradient(0,0,r*.8,0,0,r*2);g.addColorStop(0,'#ffd98a');g.addColorStop(1,'#ffd98a00');c.globalAlpha=.7*lit;c.fillStyle=g;c.beginPath();c.arc(0,0,r*2,0,7);c.fill();c.globalAlpha=1}
+   c.fillStyle='#e8b04b';c.fillRect(-6,-r-9,12,12);
+   const g=c.createRadialGradient(-r*.35,-r*.4,r*.1,0,0,r*1.05);g.addColorStop(0,light);g.addColorStop(.55,light);g.addColorStop(1,dark);
+   c.beginPath();c.arc(0,0,r,0,7);c.fillStyle=g;c.fill();c.save();c.clip();
+   c.strokeStyle=c.fillStyle=mark;c.lineWidth=r*.15;
+   if(i%3===0)for(const k of [-.22,.22]){c.beginPath();c.ellipse(0,k*r,r*1.05,r*.26,0,0,Math.PI);c.stroke()}
+   else if(i%3===1)for(let k=-2;k<=2;k++){c.beginPath();c.arc(k*r*.42,r*(.22-.05*k*k),r*.1,0,7);c.fill()}
+   c.fillStyle=`rgba(40,14,26,${.3*(1-lit)})`;c.fillRect(-r,-r,2*r,2*r);c.restore();
+   c.fillStyle='#ffffffb0';c.beginPath();c.ellipse(-r*.38,-r*.45,r*.24,r*.13,-.7,0,7);c.fill();
    c.restore();
   });
   star(c,CX,128,52,level>=1,t);
  }
- function hit(x,y){let k=-1;SLOTS.forEach(([a,b,r],i)=>{if(Math.hypot(x-a,y-b)<r+12)k=i});return k}
  paintBase();
- return{W,H,draw,hit,slots:SLOTS.length,setImage:(i,im)=>{images[i]=im},setLevel:v=>{level=v}};
+ return{draw,setLevel:v=>{level=v}};
 })();

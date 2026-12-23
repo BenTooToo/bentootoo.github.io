@@ -23,6 +23,12 @@
 - Added the standalone `noel/` static page. Its content is stored in `noel/data/`, encrypted with AES-256-GCM, and opens only with the full link; the key and the unencrypted originals stay out of the repository. Added a noindex page directive, with no main-site navigation or project-library entry, homepage version increment or public development-log entry.
 - Ajout de la page statique autonome `noel/`. Son contenu est stocké dans `noel/data/`, chiffré en AES-256-GCM, et ne s’ouvre qu’avec le lien complet ; la clé et les originaux non chiffrés restent hors du dépôt. Ajout d’une directive noindex, sans entrée dans la navigation principale ni dans la bibliothèque de projets, ni nouveau numéro de version du site principal, ni entrée dans le journal public.
 
+**后续更新 / Follow-up update / Mise à jour complémentaire**
+
+- 用户决定：圣诞树上不再挂照片。AI 实现：`noel/tree.js` 改为普通彩球，仍随相册逐个点亮。
+- User decision: no more photos on the Christmas tree. AI implementation: `noel/tree.js` now draws plain baubles, which still light up as the album scrolls.
+- Décision utilisateur : plus de photos sur le sapin. Réalisation IA : `noel/tree.js` dessine désormais des boules classiques, qui s’allument toujours au fil de l’album.
+
 ## 2026-12-18
 
 ### 网络架构复习网站 / Network architecture revision site / Site de révision Architecture de réseaux
