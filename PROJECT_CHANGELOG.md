@@ -7,6 +7,22 @@
 - 个人主页本身的功能、结构或重要视觉更新仍记录在 `devlog.js`。
 - 本文件不在网站导航或页面中提供入口。
 
+## 2026-12-23
+
+### 圣诞网站 / Christmas website / Site de Noël
+
+**用户决定 / User decisions / Décisions utilisateur**
+
+- 本2兔决定：圣诞网站的内容先加密，再上传到公开仓库，发布在 `/noel/` 下。
+- 本2兔 decided that the Christmas website’s content is encrypted before being uploaded to the public repository, and published at `/noel/`.
+- 本2兔 décide que le contenu du site de Noël est chiffré avant d’être envoyé dans le dépôt public, puis publié sous `/noel/`.
+
+**AI 实现 / AI implementation / Réalisation IA**
+
+- 新增独立的 `noel/` 静态页面，内容以 AES-256-GCM 加密存放在 `noel/data/`，只有完整链接能打开；密钥和未加密的原件不进入仓库。添加禁止搜索引擎索引的页面标记，不在主站导航或项目库增加入口，不递增主站版本号，不新增公开开发日志。
+- Added the standalone `noel/` static page. Its content is stored in `noel/data/`, encrypted with AES-256-GCM, and opens only with the full link; the key and the unencrypted originals stay out of the repository. Added a noindex page directive, with no main-site navigation or project-library entry, homepage version increment or public development-log entry.
+- Ajout de la page statique autonome `noel/`. Son contenu est stocké dans `noel/data/`, chiffré en AES-256-GCM, et ne s’ouvre qu’avec le lien complet ; la clé et les originaux non chiffrés restent hors du dépôt. Ajout d’une directive noindex, sans entrée dans la navigation principale ni dans la bibliothèque de projets, ni nouveau numéro de version du site principal, ni entrée dans le journal public.
+
 ## 2026-12-18
 
 ### 网络架构复习网站 / Network architecture revision site / Site de révision Architecture de réseaux
