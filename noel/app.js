@@ -1,5 +1,6 @@
 const $=id=>document.getElementById(id);
 const SECONDS_PER_PHOTO=5;   // 自动翻相册时，每张照片大约停留几秒
+const COVER_MS=5000;         // 能自动播放时，封面停留多久再翻开相册
 const GIFT_DELAY_MS=3500;    // 读到信的结尾后，过多久弹出礼物
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let lang=(navigator.languages||[navigator.language||'zh']).map(l=>l.slice(0,2).toLowerCase()).find(l=>TEXT[l])||'zh';try{const s=localStorage.getItem('noel-language');if(TEXT[s])lang=s}catch{}
@@ -53,23 +54,39 @@ function wall(){
  localize();
 }).catch(console.error);
 
-function pause(){running=false;intro=null;controls()}
-function run(){
- const top=$('album').offsetTop;running=true;position=scrollY;
- if(scrollY<top-8)intro={from:scrollY,to:top,at:performance.now(),ms:reduced?0:1800};
+function pause(){if(started)document.body.classList.add('started');running=false;intro=null;controls()}
+function run(wait=0){
+ running=true;position=scrollY;
+ if(scrollY<$('album').offsetTop-8)intro={at:performance.now()+wait,ms:reduced?0:1800};
  controls();
 }
-$('start').onclick=()=>{
- if(started)return;started=true;document.body.classList.add('started');$('start').hidden=true;$('album').hidden=false;$('player').hidden=false;
+const waiting=()=>intro&&performance.now()<intro.at; // 音乐已响，还停在封面上
+function begin(auto){
+ if(started)return;started=true;$('start').hidden=true;$('album').hidden=false;$('player').hidden=false;
  Music.start();
- if(reduced)$('album').scrollIntoView();else run();
+ if(!auto)document.body.classList.add('started');
+ if(!reduced)run(auto?COVER_MS:0);else if(!auto)$('album').scrollIntoView();
  controls();
-};
+}
+// 先试着自动播放；浏览器不许的话，第一次点屏幕任意位置就开始（选语言除外）
+document.addEventListener('click',e=>{
+ if(e.target.closest('header'))return;
+ if(!started){e.preventDefault();e.stopPropagation();begin(false);return}
+ if(waiting()&&!e.target.closest('.player')){intro.at=performance.now();return}
+ if(Music.blocked&&!e.target.closest('.player')){if(e.target.closest('.album-photo')){e.preventDefault();e.stopPropagation()}Music.unblock()}
+},true);
+addEventListener('keydown',e=>{if(!started&&(e.key==='Enter'||e.key===' ')&&!e.target.closest('button,select')){e.preventDefault();e.stopImmediatePropagation();begin(false)}});
+async function tryAuto(){
+ if(document.hidden)return document.addEventListener('visibilitychange',tryAuto,{once:true});
+ if(await Music.allowed()&&!document.hidden)begin(true);
+ document.body.classList.remove('trying');
+}
 Music.onchange=()=>{controls();progress()};
 $('sound').onclick=()=>Music.toggle();
 $('motion').onclick=()=>{if(running)pause();else{if(finale)scrollTo(0,$('album').offsetTop);run()}};
 addEventListener('wheel',()=>{if(running)pause()},{passive:true});
-addEventListener('touchstart',e=>{if(running&&!e.target.closest('button,select,dialog'))pause()},{passive:true});
+addEventListener('touchmove',()=>{if(waiting())pause()},{passive:true});
+addEventListener('touchstart',e=>{if(running&&!waiting()&&!e.target.closest('button,select,dialog'))pause()},{passive:true});
 addEventListener('keydown',e=>{if(running&&['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key)&&!e.target.closest('button,select'))pause()});
 
 // 手机上播放器占住底部一条，内容要停在它上方
@@ -117,7 +134,9 @@ let before=performance.now(),treeAt=0;
 function frame(now){
  const dt=Math.min((now-before)/1000,.1);before=now;
  if(running&&!document.hidden){
-  if(intro){const p=intro.ms?Math.min(1,(now-intro.at)/intro.ms):1;scrollTo(0,intro.from+(intro.to-intro.from)*(1-(1-p)**3));position=scrollY;if(p===1)intro=null}
+  if(intro){if(now>=intro.at){
+   if(intro.to===undefined){document.body.classList.add('started');intro.from=scrollY;intro.to=$('album').offsetTop}
+   const p=intro.ms?Math.min(1,(now-intro.at)/intro.ms):1;scrollTo(0,intro.from+(intro.to-intro.from)*(1-(1-p)**3));position=scrollY;if(p===1)intro=null}}
   else{
    const sign=document.querySelector('.signature').getBoundingClientRect(),end=Math.min(document.documentElement.scrollHeight-innerHeight,scrollY+Math.max(0,sign.bottom-innerHeight+dockSpace()+40));
    position+=dt*$('albumPhotos').offsetHeight/(photos.length*SECONDS_PER_PHOTO);scrollTo(0,Math.min(end,position));if(position>=end)pause();
@@ -133,4 +152,4 @@ function frame(now){
  requestAnimationFrame(frame);
 }
 function confetti(n){const s=$('giftScene');for(let i=0;i<n;i++){const e=document.createElement('i');e.className='bit';const a=Math.PI*(1.12+Math.random()*.76),d=120+Math.random()*230;e.style.cssText=`--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;--r:${Math.random()*900-450}deg;background:${['#ffd46e','#d6484f','#fff1e0','#3f9472','#f0a7a0'][i%5]};animation-delay:${Math.random()*.12}s`;s.append(e);setTimeout(()=>e.remove(),2300)}}
-localize();requestAnimationFrame(frame);
+localize();requestAnimationFrame(frame);tryAuto();

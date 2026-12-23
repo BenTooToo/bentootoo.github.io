@@ -123,6 +123,7 @@ dialog::backdrop{background:#22060fe0}
  .album{padding-right:130px;padding-left:16px}.ending{margin-right:-114px}
 }
 @media(max-width:600px){
+ .start{padding-left:22px;padding-right:22px}
  .photo-wall{grid-template-columns:repeat(3,minmax(150px,1fr));inset:-100px;gap:12px}.photo-column{gap:12px}.photo-column:nth-child(n+4){display:none}.photo-column img{height:220px}
  .player button{padding:0 18px}
 }
@@ -138,6 +139,14 @@ dialog::backdrop{background:#22060fe0}
  .with-video .ending-tree{height:min(66svh,580px)}
 }
 @media(prefers-reduced-motion:reduce){*,#giftView[open],.box{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}}
+/* 还没开始时，整个页面都能点；cursor 也让 iPhone 认出这里可以点 */
+body:not(.started){cursor:pointer}
+.trying #start{visibility:hidden}
+/* 音乐已自动响起、还停在封面时：给底部播放器让出位置，圣诞树不被挡住 */
+@media(max-width:759px){
+ .with-video:not(.started) .cover{padding-bottom:226px}
+ .with-video:not(.started) .cover .tree-stage{height:min(56svh,100svh - 400px);margin-bottom:0}
+}
 
-.gate{position:fixed;inset:0;z-index:20;display:grid;place-content:center;padding:24px;text-align:center;background:var(--wine);font-size:1.125rem;line-height:1.9}
-.gate p{margin:0;visibility:hidden}.gate.failed p{visibility:visible}
+    .gate{position:fixed;inset:0;z-index:20;display:grid;place-content:center;padding:24px;text-align:center;background:var(--wine);font-size:1.125rem;line-height:1.9}
+    .gate p{margin:0;visibility:hidden}.gate.failed p{visibility:visible}

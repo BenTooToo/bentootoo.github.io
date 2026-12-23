@@ -34,6 +34,9 @@
 - 用户决定：把新提供的 15 张照片加入同一个相册。AI 实现：加密后加入 `noel/data/`，相册共 36 张，原链接不变；照片改为快要看到时才下载，手机封面的照片墙减为三列。
 - User decision: add 15 newly provided photos to the same album. AI implementation: added them, encrypted, to `noel/data/`, for 36 photos in all, with the original link unchanged; album photos now download only as they come near the screen, and the cover’s photo wall has three columns on phones.
 - Décision utilisateur : ajouter 15 nouvelles photos au même album. Réalisation IA : ajout, après chiffrement, dans `noel/data/`, soit 36 photos au total, sans changer le lien d’origine ; les photos de l’album ne se téléchargent qu’à l’approche de l’écran, et le mur de photos de la couverture passe à trois colonnes sur téléphone.
+- 用户决定：打开圣诞网站就自动播放音乐，不用点按钮。AI 实现：打开时先尝试自动播放，成功则封面停留 5 秒后自动翻开相册；浏览器拦截时，第一次点击页面任意位置（语言菜单除外）就开始播放并翻相册。
+- User decision: the Christmas website plays its music on opening, without a button press. AI implementation: the page first tries to play automatically and, if allowed, opens the album after five seconds on the cover; if the browser blocks it, the first tap anywhere except the language menu starts the music and the album.
+- Décision utilisateur : la musique du site de Noël démarre dès l’ouverture, sans appuyer sur un bouton. Réalisation IA : la page tente d’abord la lecture automatique et, si elle est autorisée, ouvre l’album après cinq secondes sur la couverture ; si le navigateur la bloque, le premier toucher n’importe où, sauf sur le menu des langues, lance la musique et l’album.
 
 ## 2026-12-18
 
