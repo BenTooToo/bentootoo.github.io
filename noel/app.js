@@ -2,7 +2,6 @@ const $=id=>document.getElementById(id);
 const SECONDS_PER_PHOTO=5;   // 自动翻相册时，每张照片大约停留几秒
 const GIFT_DELAY_MS=3500;    // 读到信的结尾后，过多久弹出礼物
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const audio=$('audio');
 let lang=(navigator.languages||[navigator.language||'zh']).map(l=>l.slice(0,2).toLowerCase()).find(l=>TEXT[l])||'zh';try{const s=localStorage.getItem('noel-language');if(TEXT[s])lang=s}catch{}
 let started=false,running=false,position=0,intro=null,photos=[],index=0,finale=false,giftTimer=0,giftSeen=false,giftOpened=false;
 const t=key=>TEXT[lang][key];
@@ -23,7 +22,9 @@ function localize(){
 }
 function controls(){
  $('motion').textContent=t(running?'pauseAlbum':'playAlbum');
- $('sound').classList.toggle('playing',!audio.paused);$('sound').setAttribute('aria-label',`${t(audio.paused?'soundOn':'soundOff')} ${t('song')}`);
+ const on=Music.playing();$('sound').classList.toggle('playing',on);$('soundLabel').textContent=Music.mode==='audio'?t('song'):t(on?'soundOff':'soundOn');
+ $('sound').setAttribute('aria-label',`${t(on?'soundOff':'soundOn')} ${Music.mode==='audio'?t('song'):''}`.trim());
+ $('video').firstChild?.setAttribute('title',t('video'));
 }
 $('language').onchange=e=>{lang=e.target.value;try{localStorage.setItem('noel-language',lang)}catch{}localize()};
 
@@ -52,16 +53,19 @@ function run(){
 }
 $('start').onclick=()=>{
  if(started)return;started=true;document.body.classList.add('started');$('start').hidden=true;$('album').hidden=false;$('player').hidden=false;
- audio.volume=.8;audio.play().catch(()=>{}).finally(controls);
+ Music.start();
  if(reduced)$('album').scrollIntoView();else run();
  controls();
 };
-audio.onplay=audio.onpause=controls;
-$('sound').onclick=()=>{audio.paused?audio.play().catch(()=>{}):audio.pause()};
+Music.onchange=()=>{controls();progress()};
+$('sound').onclick=()=>Music.toggle();
 $('motion').onclick=()=>{if(running)pause();else{if(finale)scrollTo(0,$('album').offsetTop);run()}};
 addEventListener('wheel',()=>{if(running)pause()},{passive:true});
 addEventListener('touchstart',e=>{if(running&&!e.target.closest('button,select,dialog'))pause()},{passive:true});
 addEventListener('keydown',e=>{if(running&&['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key)&&!e.target.closest('button,select'))pause()});
+
+// 手机上播放器占住底部一条，内容要停在它上方
+const dockSpace=()=>{const r=$('player').getBoundingClientRect();return r.width>innerWidth*.6?innerHeight-r.top:70};
 
 // 翻到结尾：树回到中央并全部点亮，信出现，然后弹出礼物
 function progress(){
@@ -69,7 +73,7 @@ function progress(){
  const a=$('albumPhotos').getBoundingClientRect(),e=$('ending').getBoundingClientRect(),end=e.top<innerHeight*.72;
  Tree.setLevel(end?1:Math.max(.001,Math.min(.99,(innerHeight*.6-a.top)/a.height)));
  if(end!==finale){finale=end;document.body.classList.toggle('finale',end);if(end)$('endingTree').append($('treeStage'));else $('cover').insertBefore($('treeStage'),$('start'))}
- const read=document.querySelector('.signature').getBoundingClientRect().top<innerHeight-70;
+ const read=document.querySelector('.signature').getBoundingClientRect().top<innerHeight-dockSpace();
  if(read&&!giftSeen&&!giftTimer)giftTimer=setTimeout(()=>{giftTimer=0;if(!giftSeen&&!$('photoView').open)showGift()},GIFT_DELAY_MS);
  if(!read&&giftTimer){clearTimeout(giftTimer);giftTimer=0}
 }
@@ -107,7 +111,7 @@ function frame(now){
  if(running&&!document.hidden){
   if(intro){const p=intro.ms?Math.min(1,(now-intro.at)/intro.ms):1;scrollTo(0,intro.from+(intro.to-intro.from)*(1-(1-p)**3));position=scrollY;if(p===1)intro=null}
   else{
-   const sign=document.querySelector('.signature').getBoundingClientRect(),end=Math.min(document.documentElement.scrollHeight-innerHeight,scrollY+Math.max(0,sign.bottom-innerHeight+110));
+   const sign=document.querySelector('.signature').getBoundingClientRect(),end=Math.min(document.documentElement.scrollHeight-innerHeight,scrollY+Math.max(0,sign.bottom-innerHeight+dockSpace()+40));
    position+=dt*$('albumPhotos').offsetHeight/(photos.length*SECONDS_PER_PHOTO);scrollTo(0,Math.min(end,position));if(position>=end)pause();
   }
  }

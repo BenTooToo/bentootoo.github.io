@@ -1,0 +1,47 @@
+// 音乐：优先用 YouTube 官方播放器；放不了时改放本地的《平安夜》。
+// 这里不加载 YouTube 的脚本，只嵌它的播放器并用 postMessage 通信，
+// 这样 YouTube 读不到本页的内容，也读不到链接 # 后面的钥匙。
+const VIDEO_ID='p3m3mcGnq3A',START_AT=95; // 从 1:35 开始，循环时也回到 1:35
+const Music=(()=>{
+ const HOST='https://www.youtube-nocookie.com',box=document.getElementById('video'),audio=document.getElementById('audio');
+ let frame=null,state=-1,alive=false,wantAudio=false,hello=0,timer=0;
+ const M={mode:'video',onchange(){},playing:()=>M.mode==='audio'?!audio.paused:state===1||state===3,start,toggle};
+ const send=o=>frame?.contentWindow?.postMessage(JSON.stringify({id:1,channel:'widget',...o}),HOST);
+ const command=(func,args=[])=>send({event:'command',func,args});
+ function start(){
+  // 先在点击里“解锁”本地录音，之后需要时 iPhone 才允许自动改放
+  audio.muted=true;audio.play().then(()=>{if(!wantAudio)audio.pause();audio.muted=false}).catch(()=>{audio.muted=false});
+  frame=document.createElement('iframe');
+  frame.allow='autoplay; encrypted-media; picture-in-picture';frame.referrerPolicy='strict-origin-when-cross-origin';frame.allowFullscreen=true;
+  frame.src=`${HOST}/embed/${VIDEO_ID}?`+new URLSearchParams({autoplay:1,playsinline:1,rel:0,start:START_AT,enablejsapi:1,origin:location.origin});
+  frame.onload=()=>{clearInterval(hello);let n=0;hello=setInterval(()=>{if(alive||++n>40)return clearInterval(hello);send({event:'listening'})},250)};
+  box.append(frame);document.body.classList.add('with-video');
+  timer=setTimeout(()=>{if(!alive)fallback(true);else timer=setTimeout(()=>{if(state!==1)fallback(false)},13000)},7000);
+  M.onchange();
+ }
+ function fallback(remove){
+  clearTimeout(timer);if(remove&&frame){clearInterval(hello);frame.remove();frame=null;document.body.classList.remove('with-video')}
+  M.mode='audio';wantAudio=true;audio.muted=false;audio.volume=.8;audio.currentTime=0;audio.play().catch(()=>{}).finally(()=>M.onchange());
+ }
+ function setState(s){
+  if(typeof s!=='number'||s===state)return;state=s;
+  if(s===1){clearTimeout(timer);wantAudio=false;audio.pause();M.mode='video'}
+  if(s===0){command('seekTo',[START_AT,true]);command('playVideo')}
+  M.onchange();
+ }
+ addEventListener('message',e=>{
+  if(e.origin!==HOST||!frame||e.source!==frame.contentWindow)return;
+  let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch{return}
+  if(!alive){alive=true;for(const n of ['onStateChange','onError','onAutoplayBlocked'])command('addEventListener',[n])}
+  if(d.event==='onError')fallback(true);
+  else if(d.event==='onAutoplayBlocked'){if(state!==1)fallback(false)}
+  else if(d.event==='onStateChange')setState(d.info);
+  else if(d.event==='infoDelivery'||d.event==='initialDelivery')setState(d.info?.playerState);
+ });
+ function toggle(){
+  if(M.mode==='audio')audio.paused?audio.play().catch(()=>{}):audio.pause();
+  else command(M.playing()?'pauseVideo':'playVideo');
+ }
+ audio.onplay=audio.onpause=()=>M.onchange();
+ return M;
+})();

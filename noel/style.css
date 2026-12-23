@@ -53,6 +53,20 @@ h1{margin:0;font:400 clamp(4.6rem,min(21vw,15svh),8.4rem)/1.05 'Noel Title','Noe
 .sound i{width:0;height:0;border:7px solid transparent;border-left:12px solid var(--gold);border-right:0}
 .sound.playing i{width:12px;height:14px;border:solid var(--gold);border-width:0 4px}
 
+/* 有 YouTube 播放器时：手机上固定在底部一条，宽屏上固定在右侧一列，都不盖住照片。YouTube 要求播放器至少 200px 见方。 */
+.video{display:none}
+.with-video .video{display:block;height:200px;border-radius:10px;overflow:hidden;background:#000}
+.video iframe{display:block;width:100%;height:100%;border:0}
+.with-video .player{left:0;right:0;bottom:0;transform:none;padding:8px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));border-radius:16px 16px 0 0;background:var(--deep);display:grid;grid-template:1fr auto auto/minmax(200px,1fr) 112px;column-gap:8px;white-space:normal}
+.with-video .video{grid-row:1/4}
+.with-video .player button{padding:4px 6px;min-height:46px;justify-content:center;font-size:.9375rem;line-height:1.25}
+.with-video .player #sound{grid-area:2/2}
+.with-video .player #motion{grid-area:3/2;border:0;border-top:1px solid #fff1e02e}
+.started.with-video .cover .tree-stage{z-index:6;right:20px;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 98px);height:100px}
+.with-video .album{padding-bottom:300px}
+.with-video .album-photo button{--w:min(100%,calc(min(74svh,100svh - 270px)*var(--ratio)))}
+.with-video .ending-tree{height:min(48svh,440px)}
+
 dialog{color:inherit;border:0;overscroll-behavior:contain}
 dialog::backdrop{background:#22060fe0}
 .close{position:absolute;z-index:3;right:10px;top:10px;width:44px;height:44px;border-radius:50%;font-size:1.7rem;line-height:1;background:#33091a99}
@@ -111,6 +125,17 @@ dialog::backdrop{background:#22060fe0}
 @media(max-width:600px){
  .photo-wall{grid-template-columns:repeat(3,minmax(150px,1fr));inset:-100px;gap:12px}.photo-column{gap:12px}.photo-column:nth-child(n+4){display:none}.photo-column img{height:220px}
  .player button{padding:0 18px}
+}
+@media(min-width:760px){
+ .with-video .player{left:auto;right:20px;bottom:20px;width:300px;padding:8px;border-radius:18px;grid-template:200px auto/1fr 1fr;row-gap:6px}
+ .with-video .video{grid-area:1/1/2/3}
+ .with-video .player #sound{grid-area:2/1}
+ .with-video .player #motion{grid-area:2/2;border:0;border-left:1px solid #fff1e02e}
+ .started.with-video .cover .tree-stage{right:70px;bottom:300px;height:min(230px,100svh - 380px)}
+ .with-video .album{width:auto;max-width:980px;margin:0 340px 0 max(0px,calc(50vw - 660px));padding:70px 16px 150px}
+ .with-video .album-photo button{--w:min(100%,calc(74svh*var(--ratio)))}
+ .with-video .ending{margin-right:0}
+ .with-video .ending-tree{height:min(66svh,580px)}
 }
 @media(prefers-reduced-motion:reduce){*,#giftView[open],.box{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}}
 

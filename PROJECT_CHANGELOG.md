@@ -28,6 +28,9 @@
 - 用户决定：圣诞树上不再挂照片。AI 实现：`noel/tree.js` 改为普通彩球，仍随相册逐个点亮。
 - User decision: no more photos on the Christmas tree. AI implementation: `noel/tree.js` now draws plain baubles, which still light up as the album scrolls.
 - Décision utilisateur : plus de photos sur le sapin. Réalisation IA : `noel/tree.js` dessine désormais des boules classiques, qui s’allument toujours au fil de l’album.
+- 用户决定：背景音乐改为指定的 YouTube 现场爵士录音，从 1:35 开始。AI 实现：新增 `noel/music.js`，嵌入 YouTube 官方播放器，无法播放时改放《平安夜》；不加载 YouTube 脚本，页面内容与密钥不会提供给 YouTube。
+- User decision: the background music is now a chosen live jazz recording on YouTube, starting at 1:35. AI implementation: added `noel/music.js`, which embeds YouTube’s official player and falls back to “Silent Night”; no YouTube script is loaded, so the page content and key are not exposed to YouTube.
+- Décision utilisateur : la musique de fond est désormais un enregistrement de jazz en direct choisi sur YouTube, à partir de 1:35. Réalisation IA : ajout de `noel/music.js`, qui intègre le lecteur officiel de YouTube et passe à « Douce nuit » en cas d’échec ; aucun script YouTube n’est chargé, le contenu de la page et la clé ne lui sont donc pas exposés.
 
 ## 2026-12-18
 
