@@ -31,6 +31,9 @@
 - 用户决定：背景音乐改为指定的 YouTube 现场爵士录音，从 1:35 开始。AI 实现：新增 `noel/music.js`，嵌入 YouTube 官方播放器，无法播放时改放《平安夜》；不加载 YouTube 脚本，页面内容与密钥不会提供给 YouTube。
 - User decision: the background music is now a chosen live jazz recording on YouTube, starting at 1:35. AI implementation: added `noel/music.js`, which embeds YouTube’s official player and falls back to “Silent Night”; no YouTube script is loaded, so the page content and key are not exposed to YouTube.
 - Décision utilisateur : la musique de fond est désormais un enregistrement de jazz en direct choisi sur YouTube, à partir de 1:35. Réalisation IA : ajout de `noel/music.js`, qui intègre le lecteur officiel de YouTube et passe à « Douce nuit » en cas d’échec ; aucun script YouTube n’est chargé, le contenu de la page et la clé ne lui sont donc pas exposés.
+- 用户决定：把新提供的 15 张照片加入同一个相册。AI 实现：加密后加入 `noel/data/`，相册共 36 张，原链接不变；照片改为快要看到时才下载，手机封面的照片墙减为三列。
+- User decision: add 15 newly provided photos to the same album. AI implementation: added them, encrypted, to `noel/data/`, for 36 photos in all, with the original link unchanged; album photos now download only as they come near the screen, and the cover’s photo wall has three columns on phones.
+- Décision utilisateur : ajouter 15 nouvelles photos au même album. Réalisation IA : ajout, après chiffrement, dans `noel/data/`, soit 36 photos au total, sans changer le lien d’origine ; les photos de l’album ne se téléchargent qu’à l’approche de l’écran, et le mur de photos de la couverture passe à trois colonnes sur téléphone.
 
 ## 2026-12-18
 
