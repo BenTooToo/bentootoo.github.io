@@ -27,7 +27,7 @@ function controls(){
 }
 $('language').onchange=e=>{lang=e.target.value;try{localStorage.setItem('noel-language',lang)}catch{}localize()};
 
-// 照片墙、相册、树上的彩球都来自 photos.json
+// 照片墙和相册都来自 photos.json
 (window.NOEL?Promise.resolve(NOEL.photos):fetch('photos.json').then(r=>{if(!r.ok)throw Error('photos.json '+r.status);return r.json()})).then(data=>{
  photos=data;
  for(let c=0;c<5;c++){
@@ -41,11 +41,8 @@ $('language').onchange=e=>{lang=e.target.value;try{localStorage.setItem('noel-la
   const b=document.createElement('button'),im=new Image();setSrc(im,p);im.alt='';im.width=p.width;im.height=p.height;im.loading=i<3?'eager':'lazy';im.decoding='async';
   b.append(im);b.onclick=()=>showPhoto(i);f.append(b,document.createElement('figcaption'));$('albumPhotos').append(f);
  });
- for(let k=0;k<Tree.slots;k++){const i=photoOfSlot(k),im=new Image();setSrc(im,data[i]);im.face=data[i].face;Tree.setImage(k,im)}
  localize();
 }).catch(console.error);
-// 彩球优先用标了 face 的照片（face: [x, y, 半径]，相对照片宽高的比例）
-const photoOfSlot=k=>{const faces=photos.map((p,i)=>p.face?i:-1).filter(i=>i>=0),pool=faces.length>=Tree.slots?faces:photos.map((_,i)=>i);return pool.length>=Tree.slots?pool[Math.floor(k*pool.length/Tree.slots)]:pool[k%pool.length]};
 
 function pause(){running=false;intro=null;controls()}
 function run(){
@@ -99,8 +96,6 @@ function openGift(){
 $('giftAgain').onclick=showGift;$('openGift').onclick=$('box').onclick=openGift;
 
 const canvas=$('tree'),ctx=canvas.getContext('2d');
-canvas.addEventListener('click',e=>{const r=canvas.getBoundingClientRect(),k=Tree.hit((e.clientX-r.left)*Tree.W/r.width,(e.clientY-r.top)*Tree.H/r.height);if(k>=0&&photos.length)showPhoto(photoOfSlot(k))});
-canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();canvas.style.cursor=Tree.hit((e.clientX-r.left)*Tree.W/r.width,(e.clientY-r.top)*Tree.H/r.height)>=0?'pointer':''});
 
 const snow=$('snow'),sc=snow.getContext('2d');let flakes=[],burst=0;
 function fit(){const d=Math.min(devicePixelRatio||1,2);snow.width=innerWidth*d;snow.height=innerHeight*d;sc.setTransform(d,0,0,d,0,0);const n=reduced?0:Math.min(90,Math.round(innerWidth*innerHeight/11000));flakes=Array.from({length:n},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2.4,s:14+Math.random()*26,p:Math.random()*6}))}
