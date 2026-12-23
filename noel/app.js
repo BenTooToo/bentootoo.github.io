@@ -28,18 +28,26 @@ function controls(){
 }
 $('language').onchange=e=>{lang=e.target.value;try{localStorage.setItem('noel-language',lang)}catch{}localize()};
 
-// 照片墙和相册都来自 photos.json
-(window.NOEL?Promise.resolve(NOEL.photos):fetch('photos.json').then(r=>{if(!r.ok)throw Error('photos.json '+r.status);return r.json()})).then(data=>{
- photos=data;
- for(let c=0;c<5;c++){
+// 照片墙和相册都来自 photos.json。照片只在快要看到时才下载，省流量
+const narrow=matchMedia('(max-width:600px)');
+const nearby=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){nearby.unobserve(e.target);setSrc(e.target,e.target.photo)}}),{rootMargin:'1800px 0px'});
+function wall(){
+ const cols=narrow.matches?3:5,rows=6,total=cols*rows;$('photoWall').replaceChildren();
+ for(let c=0;c<cols;c++){
   const col=document.createElement('div');col.className='photo-column';
-  const group=data.filter((_,i)=>i%5===c);while(group.length&&group.length<6)group.push(...group.slice(0,6-group.length));
-  group.forEach(p=>{const im=new Image();setSrc(im,p);im.alt='';im.decoding='async';if(p.focus)im.style.objectPosition=p.focus.map(v=>v*100+'%').join(' ');col.append(im)});
+  for(let r=0;r<rows;r++){
+   const k=r*cols+c,p=photos[photos.length>=total?Math.floor(k*photos.length/total):k%photos.length];
+   const im=new Image();setSrc(im,p);im.alt='';im.decoding='async';if(p.focus)im.style.objectPosition=p.focus.map(v=>v*100+'%').join(' ');col.append(im);
+  }
   $('photoWall').append(col);
  }
+}
+(window.NOEL?Promise.resolve(NOEL.photos):fetch('photos.json').then(r=>{if(!r.ok)throw Error('photos.json '+r.status);return r.json()})).then(data=>{
+ photos=data;
+ wall();narrow.addEventListener('change',wall);
  data.forEach((p,i)=>{
   const f=document.createElement('figure');f.className='album-photo';f.dataset.index=i;f.style.setProperty('--ratio',p.width/p.height);
-  const b=document.createElement('button'),im=new Image();setSrc(im,p);im.alt='';im.width=p.width;im.height=p.height;im.loading=i<3?'eager':'lazy';im.decoding='async';
+  const b=document.createElement('button'),im=new Image();im.photo=p;im.alt='';im.width=p.width;im.height=p.height;im.style.aspectRatio=`${p.width} / ${p.height}`;im.decoding='async';nearby.observe(im);
   b.append(im);b.onclick=()=>showPhoto(i);f.append(b,document.createElement('figcaption'));$('albumPhotos').append(f);
  });
  localize();
