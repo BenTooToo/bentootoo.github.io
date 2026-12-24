@@ -7,6 +7,22 @@
 - 个人主页本身的功能、结构或重要视觉更新仍记录在 `devlog.js`。
 - 本文件不在网站导航或页面中提供入口。
 
+## 2026-12-24
+
+### Squishy Bounce Battle
+
+**用户决定 / User decisions / Décisions utilisateur**
+
+- 本2兔决定：小游戏 Squishy Bounce Battle 上线，游戏内文字只用英文。
+- 本2兔 decided to put the small game Squishy Bounce Battle online, with in-game text in English only.
+- 本2兔 décide de mettre en ligne le petit jeu Squishy Bounce Battle, avec des textes en anglais uniquement.
+
+**AI 实现 / AI implementation / Réalisation IA**
+
+- 新增独立的 `squishy/` 静态页面：两人即时对战的软体弹射游戏，手机上面对面用手指，电脑上一人鼠标、一人键盘，也可以和电脑玩，共三张地图；音乐和音效均为 CC0，出处见 `squishy/audio/CREDITS.md`。添加禁止搜索引擎索引的页面标记，不在主站导航或项目库增加入口，不递增主站版本号，不新增公开开发日志。
+- Added the standalone `squishy/` static page: a real-time two-player soft-body launching game, played face to face with fingers on a phone, with mouse and keyboard on a computer, or against the computer, on three maps; music and sound effects are all CC0, credited in `squishy/audio/CREDITS.md`. Added a noindex page directive, with no main-site navigation or project-library entry, homepage version increment or public development-log entry.
+- Ajout de la page statique autonome `squishy/` : un jeu de lancer de personnages mous à deux en temps réel, face à face au doigt sur téléphone, à la souris et au clavier sur ordinateur, ou contre l’ordinateur, sur trois cartes ; musiques et effets sonores tous en CC0, crédités dans `squishy/audio/CREDITS.md`. Ajout d’une directive noindex, sans entrée dans la navigation principale ni dans la bibliothèque de projets, ni nouveau numéro de version du site principal, ni entrée dans le journal public.
+
 ## 2026-12-23
 
 ### 圣诞网站 / Christmas website / Site de Noël
