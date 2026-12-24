@@ -56,6 +56,9 @@
 - 用户决定：圣诞树和背景按提供的参考视频重做，保留照片背景，要有高端感。AI 实现：`noel/tree.js` 改为缓慢旋转的光点圣诞树，翻相册时从树底往上点亮；配色改为墨绿与金色，标题换成金色衬线字，照片墙保留。
 - User decision: redo the Christmas tree and background after a supplied reference video, keeping the photo background and giving it a premium feel. AI implementation: `noel/tree.js` now draws a slowly turning tree of light points that lights up from the base as the album scrolls; the palette is now deep green and gold with a gold serif title, and the photo wall stays.
 - Décision utilisateur : refaire le sapin et le fond d’après une vidéo de référence fournie, en gardant le fond de photos et en visant un rendu haut de gamme. Réalisation IA : `noel/tree.js` dessine désormais un sapin de points lumineux qui tourne lentement et s’allume depuis la base au fil de l’album ; la palette passe au vert profond et à l’or, avec un titre doré à empattements, et le mur de photos est conservé.
+- 用户反馈：手机上的 YouTube 音乐打不开。AI 实现：减轻圣诞树和雪花在手机上的绘制负担；YouTube 连接慢时不再移除播放器，先放《平安夜》，连上后自动换回。
+- User report: the YouTube music would not open on phones. AI implementation: made the tree and snow lighter to draw on phones; a slow YouTube player is no longer removed, and “Silent Night” plays until it connects.
+- Signalement utilisateur : la musique YouTube ne se lançait pas sur téléphone. Réalisation IA : dessin du sapin et de la neige allégé sur téléphone ; un lecteur YouTube lent n’est plus retiré, et « Douce nuit » joue en attendant sa connexion.
 
 ## 2026-12-18
 
