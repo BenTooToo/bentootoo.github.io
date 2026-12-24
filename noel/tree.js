@@ -39,15 +39,19 @@ const Tree=(()=>{
  }
  function draw(c,t){
   shown+=(level-shown)*.09;if(Math.abs(level-shown)<.002)shown=level;
-  zoom=Math.max(1,Math.min(1.8,300/(c.canvas.clientHeight||300))); // 缩在角落时光点放大一些，不然看不清
+  // 画布跟着显示大小走，手机上和缩在角落时少画一些：省下的力气留给滚动和 YouTube 播放器
+  const h=c.canvas.clientHeight||600,small=h<300,step=small?4:innerWidth<=600?2:1,px=Math.round(Math.min(H,h*Math.min(devicePixelRatio||1,small?2:1.5)));
+  if(Math.abs(c.canvas.height-px)>4){c.canvas.height=px;c.canvas.width=Math.round(px*W/H)}
+  c.setTransform(c.canvas.width/W,0,0,c.canvas.height/H,0,0);
+  zoom=Math.max(step>1?1.12:1,Math.min(1.9,300/h));
   c.clearRect(0,0,W,H);c.save();c.globalCompositeOperation='lighter';
   const turn=t*SPIN;
   RINGS.forEach((u,k)=>{
    const on=.16+.84*lit(u),r=half(u),yy=y(u),rgb=COLORS[k];
    c.globalAlpha=.12*on;c.strokeStyle=`rgb(${rgb})`;c.lineWidth=2;c.beginPath();c.ellipse(CX,yy,r,r*TILT,0,0,7);c.stroke();
-   for(const p of ringPoints[k]){const a=p.a+turn*.8,z=Math.sin(a);dot(c,dots[k],CX+Math.cos(a)*r,yy+z*r*TILT,p.size*(1+z*.25),on*p.alpha*(.62+.38*z)*(.75+.25*Math.sin(t*2+p.p)))}
+   for(let i=0;i<ringPoints[k].length;i+=Math.min(2,step)){const p=ringPoints[k][i],a=p.a+turn*.8,z=Math.sin(a);dot(c,dots[k],CX+Math.cos(a)*r,yy+z*r*TILT,p.size*(1+z*.25),on*p.alpha*(.62+.38*z)*(.75+.25*Math.sin(t*2+p.p)))}
   });
-  for(let i=0;i<points.length;i+=zoom>1.5?2:1){
+  for(let i=0;i<points.length;i+=step){
    const p=points[i];
    const a=p.a+turn,z=Math.sin(a),on=.1+.9*lit(p.u);
    dot(c,(p.haze?hazes:dots)[p.color],CX+Math.cos(a)*p.r,y(p.u)+z*p.r*TILT,p.size*(1+z*.2),on*p.alpha*(.66+.34*z)*(.72+.28*Math.sin(t*p.s+p.p)));

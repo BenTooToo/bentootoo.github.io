@@ -136,7 +136,7 @@ function meteor(now){
  const x=innerWidth*(.58+.34*p),y=innerHeight*(.1+.1*p),l=90*Math.sin(p*Math.PI),g=sc.createLinearGradient(x,y,x-l,y-l*.4);g.addColorStop(0,'#f4fff9');g.addColorStop(1,'#8fe0c500');
  sc.globalAlpha=Math.sin(p*Math.PI)*.8;sc.strokeStyle=g;sc.lineWidth=1.6;sc.lineCap='round';sc.beginPath();sc.moveTo(x,y);sc.lineTo(x-l,y-l*.4);sc.stroke();
 }
-function fit(){const d=Math.min(devicePixelRatio||1,2);snow.width=innerWidth*d;snow.height=innerHeight*d;sc.setTransform(d,0,0,d,0,0);const n=reduced?0:Math.min(90,Math.round(innerWidth*innerHeight/11000));flakes=Array.from({length:n},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()<.16?5+Math.random()*6:1.2+Math.random()*2,s:7+Math.random()*15,p:Math.random()*6}))}
+function fit(){const d=Math.min(devicePixelRatio||1,narrow.matches?1.25:2);snow.width=innerWidth*d;snow.height=innerHeight*d;sc.setTransform(d,0,0,d,0,0);const n=reduced?0:Math.min(90,Math.round(innerWidth*innerHeight/11000));flakes=Array.from({length:n},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()<.16?5+Math.random()*6:1.2+Math.random()*2,s:7+Math.random()*15,p:Math.random()*6}))}
 let fitWidth=0;addEventListener('resize',()=>{if(innerWidth!==fitWidth||Math.abs(innerHeight-snow.clientHeight)>140){fitWidth=innerWidth;fit()}});fitWidth=innerWidth;fit();
 
 let before=performance.now(),treeAt=0,treeCost=0;
@@ -152,7 +152,7 @@ function frame(now){
   }
  }
  // 手机慢时少画几次树，把时间留给滚动
- if(now-treeAt>Math.max(33,Math.min(120,treeCost*4))){treeAt=now;const at=performance.now();Tree.draw(ctx,reduced?0:now/1000);treeCost+=(performance.now()-at-treeCost)*.1}
+ if(now-treeAt>Math.max(canvas.clientHeight<300?100:narrow.matches?45:33,Math.min(160,treeCost*5))){treeAt=now;const at=performance.now();Tree.draw(ctx,reduced?0:now/1000);treeCost+=(performance.now()-at-treeCost)*.1}
  if(flakes.length){
   sc.clearRect(0,0,innerWidth,innerHeight);
   for(const f of flakes){f.y+=f.s*dt;f.p+=dt;if(f.y>innerHeight+5){f.y=-5;f.x=Math.random()*innerWidth}const d=f.r*4;sc.globalAlpha=f.r>4?.16:.62;sc.drawImage(softDot,f.x+Math.sin(f.p*.7)*12-d/2,f.y-d/2,d,d)}
