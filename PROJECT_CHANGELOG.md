@@ -7,6 +7,22 @@
 - 个人主页本身的功能、结构或重要视觉更新仍记录在 `devlog.js`。
 - 本文件不在网站导航或页面中提供入口。
 
+## 2026-12-24
+
+### 图书馆：书名要看得清 / Library: titles must be readable / Bibliothèque : des titres lisibles
+
+**用户决定 / User decisions / Décisions de l’utilisateur**
+
+- 中文：书上的书名根本不够清楚，看不清，必须先解决。
+- English: The titles on the books are not clear enough to read; this has to be fixed first.
+- Français : Les titres sur les livres ne sont pas assez nets pour être lus ; à régler en priorité.
+
+**AI 实现 / AI implementation / Mise en œuvre par l’IA**
+
+- 中文：书脊字号放大约三分之二（各书仍然一样大），标题改用高对比的浅色字压在深色底上；书的厚度按书名长短决定，长的法语书名也排得下；标题贴图改为平直映射，圆弧书脊边缘的字不再被挤窄；拉丁字母改用更粗壮的 Noto Serif。书架取景略微拉近。书飞出来时封面上印书名、原文标题和作者。
+- English: Spine type is about two thirds larger (still one size for every book), set in a high-contrast light colour on a dark panel; a book's thickness now follows the length of its title, so long French titles fit; the label is mapped flat so letters near the edge of the rounded spine are no longer squeezed; Latin titles use the sturdier Noto Serif. The camera sits slightly closer to the bookcase. The front cover of a book taken out now carries its title, original title and author.
+- Français : Les caractères du dos sont environ deux tiers plus grands (toujours une seule taille pour tous les livres), en clair très contrasté sur un cartouche sombre ; l’épaisseur d’un livre suit la longueur de son titre, si bien que les longs titres français tiennent ; l’étiquette est plaquée à plat pour que les lettres au bord du dos arrondi ne soient plus écrasées ; les titres latins passent en Noto Serif, plus robuste. La caméra est un peu plus proche de la bibliothèque. La couverture du livre sorti porte désormais le titre, le titre original et l’auteur.
+
 ## 2026-12-22
 
 ### 图书馆：书从书架飞出再翻开，下方工具栏 / Library: the book flies out, then opens, with a toolbar / Bibliothèque : le livre sort de l’étagère, s’ouvre, barre d’outils
