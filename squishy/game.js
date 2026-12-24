@@ -177,7 +177,7 @@ function buildAll(){
   for(const col of['#d9644e','#5b9cb8']){const cg=makeCandy(col);CANDY.push(Array.from({length:3},()=>{const c=softMesh(cg);world.add(c.g);return c}))}
   STAR=softMesh(makeStar());world.add(STAR.g);
   const rg=new THREE.RingGeometry(1.1,1.22,48);rg.rotateX(-PI/2);
-  for(let i=0;i<12;i++){const m=new THREE.Mesh(rg,new THREE.MeshBasicMaterial({color:'#fff',transparent:true,depthWrite:false}));m.renderOrder=2;m.position.y=.01;RING.push(m);world.add(m)}
+  for(let i=0;i<20;i++){const m=new THREE.Mesh(rg,new THREE.MeshBasicMaterial({color:'#fff',transparent:true,depthWrite:false}));m.renderOrder=2;m.position.y=.01;RING.push(m);world.add(m)}
   // 首页：雪地、松林、小屋
   const f=new Build();f.disc(0,-20,90,24,'#e3e9dc');f.disc(-9,-13,16,6,'#d3ddc9',.1,3);f.disc(12,-16,18,6,'#d3ddc9',.1,4,1);f.disc(0,-4,40,5.5,'#eef1e6',.05,4);f.disc(0,.5,60,3.2,'#f6f7ee');f.disc(-5,-5.5,6,1.1,'#dfe7d6',.14,3,2);f.disc(6,-2.6,5,.6,'#e3eadb',.14,3);
   gTitle.add(ground(f));
@@ -360,7 +360,7 @@ function aimPath(b,p){
 }
 function aimArt(b,ghost){ // ghost：键盘还没蓄力时，只画方向
   const p=ghost||b.pull;if(!p||p.p<.01)return;
-  if(p.p>=.1){if(!b.pv||++b.pv.n>=3)b.pv=aimPath(b,p);const{pts,run}=b.pv;
+  if(p.p>=.1){if(!b.pv||++b.pv.n>=max(3,drags.size*2)){b.pv=aimPath(b,p);b.pv.n=-(random()*2|0)}const{pts,run}=b.pv;
     let acc=0,last=[b.x,b.y];const end=pts[pts.length-1];g.fillStyle='#fffaf0';g.strokeStyle=TEAM[b.t].d;g.lineWidth=1.5;
     for(const z of pts){acc+=hypot(z[0]-last[0],z[1]-last[1]);last=z;if(acc>34){acc=0;if(hypot(z[0]-b.x,z[1]-b.y)>b.r+10){const[x,y]=toS(...z);dot(g,x,y,max(3,8*sc));g.stroke()}}}
     g.strokeStyle=TEAM[b.t].d;g.lineWidth=2;g.setLineDash([5,5]);g.beginPath();for(let i=0;i<=40;i++)g.lineTo(...toS(end[0]+cos(i/40*TAU)*b.r,end[1]+sin(i/40*TAU)*b.r));g.stroke();g.setLineDash([]);
@@ -392,7 +392,10 @@ function bars(){for(const k of[0,1]){const n=notes[k];if(n&&T>n.u)notes[k]=null;
   t=notes[k]&&!solo?notes[k].t:k&&kbShown()&&kb.used<2&&phase==='live'?'Hold Space, release to launch':`${own} ${S.cnt[k]}/5  ${'★'.repeat(wins[k])}${'☆'.repeat(NEED-wins[k])}`;if(barTxt[k]!==t){barTxt[k]=t;$(k?'turn':'hint').textContent=t}}}
 function toTitle(){scene='title';phase='idle';FX=[];glc.style.transform=cv.style.transform='';$('title').hidden=false;$('hud').hidden=$('hint').hidden=true;S={map:mapI,B:[],P:[],item:null,ar:{},grav:1700,touch:{},cnt:[0,0]};cpu=null;kb.b=null;drags.clear();face=false;document.body.classList.remove('rt','face');parts=[];layout();
   const w=S.ar.x1,h=S.ar.y1;Object.keys(CAST).sort(()=>random()-.5).forEach((id,i)=>S.B.push(mk(id,w*(.1+.8*(i%5)/4),h-300-(i/5|0)*260-random()*120,VH>VW?1.22:1)))}
-function start(m,k=mapI){mode=m;mapI=k;wins=[0,0];round=1;kb.used=0;scene='play';barTxt[0]=barTxt[1]='';document.body.classList.add('rt');$('turn').style.background=TEAM[1].c;$('title').hidden=true;$('hud').hidden=$('hint').hidden=false;newRound()}
+/* 安卓：对战时全屏，边缘滑动不容易误触返回和通知栏。iPhone 的浏览器不支持；iPad 全屏时往下拉会退出，所以也不用 */
+const ANDROID=/Android/i.test(navigator.userAgent);
+async function fullscreen(on){if(!ANDROID)return;try{if(on){if(!document.fullscreenElement)await document.documentElement.requestFullscreen({navigationUI:'hide'});await screen.orientation.lock(mode==='2p'?'portrait':'any')}else if(document.fullscreenElement)await document.exitFullscreen()}catch{}}
+function start(m,k=mapI){mode=m;mapI=k;wins=[0,0];round=1;kb.used=0;scene='play';barTxt[0]=barTxt[1]='';document.body.classList.add('rt');$('turn').style.background=TEAM[1].c;$('title').hidden=true;$('hud').hidden=$('hint').hidden=false;fullscreen(true);newRound()}
 function newRound(){FX=[];hits=0;S=newBoard(mapI);S.cnt=[0,0];shots=0;parts=[];cpu=null;kb.b=null;kb.go=kb.held=0;drags.clear();notes=[null,null];goalAt=[-9,-9];phase='ready';clock=round===1&&mode==='2p'&&!TOUCH?6.6:3.6; // 电脑上多留几秒看按键说明
   starT=round>1?5:1e9; // 第一局没有星星糖
   layout();bars();chime([0,4,7])}
@@ -457,9 +460,9 @@ const PULL=230;
 cv.addEventListener('pointerdown',e=>{
   if(!GL)return;const[x,y]=toL(e.clientX,e.clientY);
   if(scene==='title'){for(const b of S.B)if(hypot(b.x-x,b.y-y)<b.r*1.2){b.vy=-900-random()*400;b.vx=(b.x-x)*12+(random()-.5)*300;b.ouch=.4;boing(b.r,900)}return}
-  // 谁的手指先按到谁：按离得最近的角色，一队同一时间只能拉一只
-  if(phase!=='live'||$('dlg').open)return;const busy=new Set([...drags.values()].map(d=>d.b.t));if(kb.go)busy.add(1);let best=null,bd=mode==='1p'?46:34;
-    for(const b of S.B){if(b.in||b.pull||busy.has(b.t)||mode==='1p'&&b.t)continue;const q=toS(b.x,b.y,b.r*(face?.6:1.1)),d=hypot(q[0]-e.clientX,q[1]-e.clientY)-b.r*sc*1.1+(b.cd>0?12:0);if(d<bd){bd=d;best=b}}
+  // 谁的手指先按到谁：按离得最近的角色，每根手指各拉一只，几只一起拉也行
+  if(phase!=='live'||$('dlg').open)return;let best=null,bd=mode==='1p'?46:34;
+    for(const b of S.B){if(b.in||b.pull||b.hold||mode==='1p'&&b.t)continue;const q=toS(b.x,b.y,b.r*(face?.6:1.1)),d=hypot(q[0]-e.clientX,q[1]-e.clientY)-b.r*sc*1.1+(b.cd>0?12:0);if(d<bd){bd=d;best=b}}
     if(!best)return;if(best.cd>0){tone(220,170,.1,.1);return}
     best.hold=1;drags.set(e.pointerId,{b:best,x,y});tone(420,560,.08,.12);try{cv.setPointerCapture(e.pointerId)}catch{}
 });
@@ -484,14 +487,19 @@ function kbTick(dt){
 addEventListener('keydown',e=>{const k=KEYS[e.code];if(!k||scene!=='play'||mode!=='2p'||$('dlg').open)return;e.preventDefault();wake();if(e.repeat)return;kb.down.add(k);
   if(phase!=='live')return;if(!kb.b)kbPick(1);kb.used=max(kb.used,1);
   if(!kb.go&&(k==='U'||k==='N')){kbPick(k==='U'?-1:1);tone(420,560,.08,.12)}
-  if(k==='F'&&kb.b&&!kb.go){if(kb.b.cd>0||[...drags.values()].some(d=>d.b.t===1)){tone(220,170,.1,.1);return}kb.go=.001}});
+  if(k==='F'&&kb.b&&!kb.go){if(kb.b.cd>0||kb.b.hold){tone(220,170,.1,.1);return}kb.go=.001}});
 addEventListener('keyup',e=>{const k=KEYS[e.code];if(!k)return;kb.down.delete(k);if(scene!=='play'||mode!=='2p'||$('dlg').open)return;e.preventDefault();
   if(k==='F'&&kb.go){const b=kb.b,p=b.pull;kb.go=0;b.hold=0;if(p&&phase==='live'&&!b.in){kb.used=2;shoot(b,kb.a,p.p);kbPick(1)}else b.pull=null}});
-addEventListener('blur',()=>{kb.down.clear();if(kb.go){kb.go=0;if(kb.b){kb.b.pull=null;kb.b.hold=0}}});
+/* 被系统手势、来电、切换应用打断：全部松开，但不弹出去 */
+function cancelPulls(){for(const d of drags.values()){d.b.pull=null;d.b.hold=0}drags.clear();kb.down.clear();if(kb.go){kb.go=0;if(kb.b){kb.b.pull=null;kb.b.hold=0}}}
+addEventListener('blur',cancelPulls);document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelPulls()});
+cv.addEventListener('touchcancel',cancelPulls);
+// 屏幕上已经没有手指了，系统漏报的也收回来（稍等一下，让正常的松手先弹出去）
+let fingers=0;for(const t of['touchstart','touchend'])cv.addEventListener(t,e=>{fingers=e.touches.length;if(!fingers)setTimeout(()=>{if(!fingers&&drags.size)cancelPulls()},80)},{passive:true});
 /* 松开所有人 */
 function letGo(){for(const b of S.B){b.pull=null;b.hold=0}drags.clear();kb.down.clear();kb.go=0;cpu=null}
 addEventListener('gesturestart',e=>e.preventDefault());
-cv.addEventListener('contextmenu',e=>e.preventDefault());cv.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
+cv.addEventListener('contextmenu',e=>e.preventDefault());for(const t of['touchstart','touchmove'])cv.addEventListener(t,e=>e.preventDefault(),{passive:false});
 
 /* ---------- 弹窗 ---------- */
 $('cards').innerHTML=[0,1,2,3,4].flatMap(i=>[0,1].map(t=>{const k=['big','small','fast','bouncy','plain'][i],id=Object.keys(CAST).find(q=>CAST[q].t===t&&CAST[q].k===k),c=CAST[id];return`<div class="${t?'B':'A'}"><canvas width="198" height="198" data-id="${id}"></canvas><span><b>${c.n}</b>${c.d}</span></div>`})).join('');
@@ -505,9 +513,9 @@ function menu(k){
   const d=$('dlg'),w=k==='win',mp=k==='map';if(d.open)d.close();
   letGo();
   $('dh').textContent=w?(mode==='1p'?(S.win?'The computer wins!':'You win!'):TEAM[S.win].n+' wins!'):mp?'Pick a map':k==='who'?'Meet the squishies':'Paused';
-  $('dp').textContent=w?`${mode==='1p'?'You':TEAM[0].n} ${wins[0]} : ${wins[1]} ${mode==='1p'?'Computer':TEAM[1].n}`:'No turns, everyone plays at once! Pull back a squishy and let go. It rests for a moment, so grab another one. Get all 5 into the gift box of your color on the far side to win the round. First to win 3 rounds!'+(TOUCH?'':' For 2 players, Strawberry uses the mouse and Mint uses the keyboard: ← → aim, ↑ ↓ switch, hold Space and release to launch.');
+  $('dp').textContent=w?`${mode==='1p'?'You':TEAM[0].n} ${wins[0]} : ${wins[1]} ${mode==='1p'?'Computer':TEAM[1].n}`:'No turns, everyone plays at once! Pull back a squishy and let go, or use several fingers to launch a few together. Each one rests for a moment after a launch. Get all 5 into the gift box of your color on the far side to win the round. First to win 3 rounds!'+(TOUCH?'':' For 2 players, Strawberry uses the mouse and Mint uses the keyboard: ← → aim, ↑ ↓ switch, hold Space and release to launch.');
   $('dp').hidden=mp;$('maps').hidden=!mp;$('cards').hidden=k!=='who';
-  const home=['Home',toTitle],map=['Change map',()=>pick(mode)];
+  const home=['Home',()=>{fullscreen(false);toTitle()}],map=['Change map',()=>pick(mode)];
   const B=w?[['Play again',()=>start(mode),1],map,home]:mp?[['Back',()=>{if(phase==='over')menu('win')}]]:k==='who'?[['Got it',()=>{},1]]:[['Resume',()=>{},1],['Next song',nextSong,0,1],['Restart',()=>start(mode)],map,home];
   $('db').replaceChildren(...B.map(([t,f,go,stay])=>{const b=document.createElement('button');b.className='big'+(go?' go':'');b.textContent=t;b.onclick=()=>{if(!stay)d.close();f()};return b}));
   if(k==='who'&&GL)portraits();
