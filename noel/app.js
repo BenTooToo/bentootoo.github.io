@@ -66,9 +66,8 @@ const waiting=()=>intro&&performance.now()<intro.at; // 音乐已响，还停在
 function begin(auto){
  if(started)return;started=true;document.body.classList.add('begun');$('album').hidden=false;$('player').hidden=false;
  Music.start();
- const stay=auto||phone.matches; // 手机上先看一会儿圣诞树；再点一下就直接翻开
- if(!stay)document.body.classList.add('started');
- if(!reduced)run(stay?COVER_MS:0);else if(!stay)$('album').scrollIntoView();
+ // 先看一会儿圣诞树；再点一下就直接翻开
+ if(!reduced)run(COVER_MS);else if(!auto)$('album').scrollIntoView();
  controls();
 }
 // 先试着自动播放；浏览器不许的话，第一次点屏幕任意位置就开始（选语言除外）
@@ -105,8 +104,8 @@ function progress(){
  if(scrollY>innerHeight*.4)document.body.classList.add('started');
  const a=$('albumPhotos').getBoundingClientRect(),e=$('ending').getBoundingClientRect(),end=e.top<innerHeight*.72;
  if(end)ended=true;
- Tree.setLevel(end||!document.body.classList.contains('started')||phone.matches&&scrollY<innerHeight?1:Math.max(.001,Math.min(.99,(innerHeight*.6-a.top)/a.height)));
- if(end!==finale){finale=end;document.body.classList.toggle('finale',end);if(end)$('endingTree').append($('treeStage'));else $('cover').prepend($('treeStage'))}
+ Tree.setLevel(end||!document.body.classList.contains('started')||scrollY<innerHeight?1:Math.max(.001,Math.min(.99,(innerHeight*.6-a.top)/a.height)));
+ if(end!==finale){finale=end;document.body.classList.toggle('finale',end);if(end)$('endingTree').append($('treeStage'));else $('cover').insertBefore($('treeStage'),$('start'))}
  const read=document.querySelector('.signature').getBoundingClientRect().top<innerHeight-dockSpace();
  if(read&&!giftSeen&&!giftTimer)giftTimer=setTimeout(()=>{giftTimer=0;if(!giftSeen&&!$('photoView').open)showGift()},GIFT_DELAY_MS);
  if(!read&&giftTimer){clearTimeout(giftTimer);giftTimer=0}
@@ -161,8 +160,8 @@ function frame(now){
   }
  }
  // 手机慢时少画几次树，把时间留给滚动
- const unseen=phone.matches&&!finale&&scrollY>innerHeight; // 树不在屏幕上就不画
- if(!unseen&&now-treeAt>Math.max(canvas.clientHeight<300?100:narrow.matches?45:33,Math.min(160,treeCost*5))){treeAt=now;const at=performance.now();Tree.draw(ctx,reduced?0:now/1000);treeCost+=(performance.now()-at-treeCost)*.1}
+ const unseen=!finale&&scrollY>innerHeight; // 树不在屏幕上就不画
+ if(!unseen&&now-treeAt>Math.max(narrow.matches?45:33,Math.min(160,treeCost*5))){treeAt=now;const at=performance.now();Tree.draw(ctx,reduced?0:now/1000);treeCost+=(performance.now()-at-treeCost)*.1}
  if(flakes.length){
   sc.clearRect(0,0,innerWidth,innerHeight);
   for(const f of flakes){f.y+=f.s*dt;f.p+=dt;if(f.y>innerHeight+5){f.y=-5;f.x=Math.random()*innerWidth}const d=f.r*4;sc.globalAlpha=f.r>4?.16:.62;sc.drawImage(softDot,f.x+Math.sin(f.p*.7)*12-d/2,f.y-d/2,d,d)}

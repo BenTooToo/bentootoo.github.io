@@ -25,7 +25,7 @@ select option{background:var(--deep)}
 h1{margin:0;font:400 clamp(2.5rem,min(12.5vw,8svh),4.4rem)/1.2 'Noel Title','Noel Text',serif;letter-spacing:.24em;margin-right:-.24em;color:var(--gold);filter:drop-shadow(0 0 16px #e6cf8b4d)}
 :root:not(:lang(zh)) h1{font:400 clamp(1.5rem,min(7.4vw,6.4svh),3.5rem)/1.25 'Noel Caps','Bodoni MT',Didot,Georgia,serif;text-transform:uppercase;letter-spacing:.12em;margin-right:-.12em;white-space:nowrap}
 @supports(background-clip:text){h1{color:transparent!important;background:linear-gradient(100deg,#a98f4f,#f7ecc0 28%,#c9ad62 55%,#fbf3d2 78%,#a98f4f);background-clip:text;-webkit-background-clip:text}}
-.tree-stage{height:min(62svh,640px);aspect-ratio:840/1200;max-width:100%;margin:-14px 0 6px}
+.tree-stage{height:min(62svh,640px);aspect-ratio:840/1200;max-width:100%;margin:2px 0 0}
 .tree-stage canvas{display:block;width:100%;height:100%;object-fit:contain}
 #start{margin-top:22px}
 .start{min-height:54px;padding:10px 34px;border-radius:27px;border:1px solid #e6cf8b8c;background:#04161399;color:var(--cream);font-size:1.0625rem;letter-spacing:.06em;box-shadow:0 0 34px #2fd1a01f;transition:background .25s,border-color .25s}
@@ -109,14 +109,9 @@ dialog::backdrop{background:#020a0ae0}
 @keyframes turn{to{transform:rotate(1turn)}}
 @keyframes bit{0%{transform:none;opacity:1}55%{opacity:1}100%{transform:translate(var(--x),calc(var(--y) + 190px)) rotate(var(--r));opacity:0}}
 
-@media(min-width:760px){
- .started .cover .tree-stage{position:fixed;z-index:3;right:6px;bottom:78px;height:132px;margin:0;pointer-events:none}
-}
 @media(min-width:900px){
- .started .cover .tree-stage{right:max(20px,calc(50% - 620px));bottom:36px;height:230px}
  .album-photo:nth-child(odd) button{margin-right:auto}.album-photo:nth-child(even) button{margin-left:auto}
  .album-photo{margin-bottom:10px}
- .album{padding-right:130px;padding-left:16px}.ending{margin-right:-114px}
 }
 @media(max-width:600px){
  .start{padding-left:22px;padding-right:22px}
@@ -124,13 +119,11 @@ dialog::backdrop{background:#020a0ae0}
  .player button{padding:0 18px}
 }
 @media(min-width:760px){
- .started .cover .tree-stage{z-index:3;pointer-events:none}
  .with-video .player{left:auto;right:20px;bottom:20px;width:300px;transform:none;padding:8px;border-radius:18px;background:var(--deep);display:grid;grid-template:200px auto/1fr 1fr;gap:6px 0;white-space:normal}
  .with-video .player button{padding:4px 6px;min-height:46px;justify-content:center;font-size:.9375rem;line-height:1.25}
  .with-video .video{grid-area:1/1/2/3}
  .with-video .player #sound{grid-area:2/1}
  .with-video .player #motion{grid-area:2/2;border:0;border-left:1px solid #e6cf8b2e}
- .started.with-video .cover .tree-stage{right:70px;bottom:300px;height:min(230px,100svh - 380px)}
  .with-video .album{width:auto;max-width:980px;margin:0 340px 0 max(0px,calc(50vw - 660px));padding:70px 16px 150px}
  .with-video .album-photo button{--w:min(100%,calc(74svh*var(--ratio)))}
  .with-video .ending{margin-right:0}
@@ -140,7 +133,7 @@ dialog::backdrop{background:#020a0ae0}
 /* 还没开始时，整个页面都能点；cursor 也让 iPhone 认出这里可以点 */
 body:not(.started){cursor:pointer}
 .trying #start,.begun #start{visibility:hidden}
-/* 手机：圣诞树留在开头，不缩到角落；播放器只留一小块视频 */
+/* 手机：播放器只留一小块视频 */
 @media(max-width:759px){
  .with-video .player{left:auto;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));transform:none;align-items:flex-end;gap:8px;border-radius:0;background:none;box-shadow:none}
  .with-video .video{order:2;width:150px;height:85px;border-radius:8px;box-shadow:0 6px 22px #000706b3}

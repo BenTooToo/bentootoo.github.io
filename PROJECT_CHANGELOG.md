@@ -68,6 +68,9 @@
 - 用户决定：手机版一打开就要看到圣诞树，视频缩小、只保留视频画面。AI 实现：手机上圣诞树留在第一屏，音乐响起后停留 5 秒再翻相册；播放器改为右下角的小视频，去掉底条和按钮，停手 6 秒后自动继续翻。
 - User decision: on phones the Christmas tree should be right at the start, with a smaller player showing only the video. AI implementation: on phones the tree stays on the first screen for five seconds after the music starts; the player is now a small video in the bottom-right corner without its bar or buttons, and the album resumes after six seconds without a touch.
 - Décision utilisateur : sur téléphone, le sapin doit apparaître dès l’ouverture et le lecteur être réduit à la seule vidéo. Réalisation IA : sur téléphone, le sapin reste cinq secondes sur le premier écran après le début de la musique ; le lecteur devient une petite vidéo en bas à droite, sans barre ni boutons, et l’album reprend après six secondes sans toucher l’écran.
+- 用户决定：旋转的圣诞树放在“圣诞快乐”标题下面，不要一直停在视频上方。AI 实现：手机和电脑都改为标题在上、圣诞树在下，去掉跟随屏幕的小树；电脑上点击后也先停留 5 秒再翻相册。
+- User decision: the turning tree sits below the “Merry Christmas” title instead of staying above the video. AI implementation: on phones and computers the title is now on top with the tree under it, and the small tree that followed the screen is gone; on computers the page also stays there for five seconds after a click before the album opens.
+- Décision utilisateur : le sapin tournant se place sous le titre « Joyeux Noël » au lieu de rester au-dessus de la vidéo. Réalisation IA : sur téléphone et ordinateur, le titre est en haut et le sapin en dessous, et le petit sapin qui suivait l’écran disparaît ; sur ordinateur aussi, la page y reste cinq secondes après un clic avant d’ouvrir l’album.
 
 ## 2026-12-18
 
