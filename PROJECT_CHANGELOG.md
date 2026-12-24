@@ -23,6 +23,12 @@
 - Added the standalone `squishy/` static page: a real-time two-player soft-body launching game, played face to face with fingers on a phone, with mouse and keyboard on a computer, or against the computer, on three maps; music and sound effects are all CC0, credited in `squishy/audio/CREDITS.md`. Added a noindex page directive, with no main-site navigation or project-library entry, homepage version increment or public development-log entry.
 - Ajout de la page statique autonome `squishy/` : un jeu de lancer de personnages mous à deux en temps réel, face à face au doigt sur téléphone, à la souris et au clavier sur ordinateur, ou contre l’ordinateur, sur trois cartes ; musiques et effets sonores tous en CC0, crédités dans `squishy/audio/CREDITS.md`. Ajout d’une directive noindex, sans entrée dans la navigation principale ni dans la bibliothèque de projets, ni nouveau numéro de version du site principal, ni entrée dans le journal public.
 
+**后续更新 / Follow-up update / Mise à jour complémentaire**
+
+- 用户决定：支持多根手指同时拉动多个角色，并尽量避免误触系统手势。AI 实现：每根手指各拉一只，同队也能几只一起弹；安卓手机开局时进入全屏；手势被系统打断时全部松开而不弹出。
+- User decision: support several fingers pulling several characters at once, and avoid triggering system gestures as far as possible. AI implementation: each finger pulls its own character, so one team can launch a few together; Android phones go full screen when a match starts; when the system interrupts a gesture, every character is released without being launched.
+- Décision utilisateur : permettre à plusieurs doigts de tirer plusieurs personnages à la fois et éviter autant que possible les gestes système. Réalisation IA : chaque doigt tire son propre personnage, une équipe peut donc en lancer plusieurs ensemble ; les téléphones Android passent en plein écran au début du match ; si le système interrompt un geste, tous les personnages sont relâchés sans être lancés.
+
 ## 2026-12-23
 
 ### 圣诞网站 / Christmas website / Site de Noël
