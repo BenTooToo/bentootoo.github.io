@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Squishy Bounce Battle</title>
+<meta name="description" content="Fling soft, bouncy animals into the gift box. A real-time Christmas game for two on one phone.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#a9cbcc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='9' cy='9' r='5' fill='%23b67d55'/%3E%3Ccircle cx='23' cy='9' r='5' fill='%23b67d55'/%3E%3Cellipse cx='16' cy='18' rx='13' ry='11' fill='%23b67d55'/%3E%3Cellipse cx='16' cy='22' rx='5' ry='4' fill='%23f0d6b2'/%3E%3Ccircle cx='11' cy='17' r='1.8' fill='%2333352f'/%3E%3Ccircle cx='21' cy='17' r='1.8' fill='%2333352f'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#294944;--cream:#fff1d4;--edge:#d9c39a;--coral:#dc6a50;--coral2:#b4452f;--teal:#3f8f8a;--gold:#ffe2a6;--gold2:#cfa75c;--f:"Nunito","Avenir Next","Segoe UI",sans-serif;--h:"Fredoka","Arial Rounded MT Bold",var(--f)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:linear-gradient(#a9cbcc,#dbe6da 70%) fixed}
+body{font:600 17px/1.5 var(--f);color:var(--ink);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#gl,#cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.hud{position:fixed;inset:0 0 auto;height:56px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none}
+.hud button{pointer-events:auto;width:44px;height:44px;border-radius:50%;background:var(--cream);box-shadow:0 4px 0 var(--edge),0 7px 0 #29494426;display:grid;place-items:center;flex:none}
+.hud button:active,.big:active{transform:translateY(4px);box-shadow:none}
+.hud svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#turn{padding:6px 22px;border-radius:14px;color:#fff;font-size:18px;font-weight:700;white-space:nowrap;box-shadow:0 4px 0 #29494440}
+#hint{position:fixed;inset:auto auto 6px 50%;transform:translateX(-50%);padding:2px 16px;border-radius:12px;background:#294944d9;color:var(--cream);font-size:15px;text-align:center;pointer-events:none;width:max-content;max-width:calc(100vw - 12px);line-height:1.4}
+/* 即时模式：上下两条比分一样大；面对面时上面那条转过去 */
+.rt #hint{bottom:max(8px,env(safe-area-inset-bottom));padding:6px 20px;border-radius:14px;background:var(--coral);color:#fff;font-size:18px;font-weight:700;box-shadow:0 4px 0 #29494440;white-space:nowrap}
+.face #turn{transform:rotate(180deg);box-shadow:0 -4px 0 #29494440}
+#title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding:max(5vh,14px) 16px;text-align:center;pointer-events:none;color:var(--cream)}
+#title p{margin:0 0 6px;font-size:clamp(17px,2.6vh,22px);font-weight:700;color:var(--ink);background:var(--cream);border-radius:12px;padding:3px 18px;box-shadow:0 4px 0 var(--edge)}
+h1{font:700 clamp(44px,min(14vw,11vh),100px)/1.02 var(--h);margin:.12em 0 .38em;-webkit-text-stroke:.035em var(--cream);text-shadow:0.011em 0.013em 0 #dc6a50,0.022em 0.026em 0 #dc6a50,0.033em 0.039em 0 #dc6a50,0.044em 0.052em 0 #c9573f,0.055em 0.065em 0 #c9573f,0.066em 0.078em 0 #c9573f,0.077em 0.091em 0 #c9573f,0.088em 0.104em 0 #c9573f,0.099em 0.117em 0 #c9573f}
+h1 span{display:inline-block}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;pointer-events:auto}
+.big{min-height:52px;padding:8px 26px;border-radius:16px;background:var(--cream);color:var(--ink);font-size:19px;font-weight:700;box-shadow:0 5px 0 var(--edge),0 9px 0 #29494422}
+.big.go{background:var(--gold);box-shadow:0 5px 0 var(--gold2),0 9px 0 #29494422}
+dialog{border:0;border-radius:24px;padding:22px 20px;width:min(560px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;background:var(--cream);color:var(--ink);box-shadow:0 8px 0 var(--edge),0 14px 0 #2949442e;touch-action:pan-y}
+dialog::backdrop{background:#1d2b2999}
+dialog h2{font-family:var(--h);font-weight:700;margin:0 0 8px;font-size:28px;text-align:center;line-height:1.2}
+dialog p{margin:0 0 14px;text-wrap:balance;text-align:center}
+#maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 18px}
+#maps button{align-self:stretch;background:#fffaf0;display:flex;flex-direction:column;align-items:center;border-radius:18px;padding:8px 8px 12px;box-shadow:0 5px 0 var(--edge);text-align:center;font-size:14px;line-height:1.3}
+#maps button:active{transform:translateY(4px);box-shadow:none}
+#maps img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px;margin-bottom:8px}
+#maps b{display:block;font:600 18px/1.2 var(--h);margin-bottom:3px}
+#mus{font-size:14px;margin:0 0 10px;color:#6b6f5c}
+#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;margin-bottom:16px}
+#cards div{display:flex;align-items:center;gap:8px;line-height:1.25;font-size:15px}
+#cards canvas{width:74px;height:74px;flex:none}
+#cards b{display:block;font-weight:700;font-size:17px}
+#cards .A b{color:var(--coral2)}#cards .B b{color:#24635f}
+dialog .big{background:#fffaf0}dialog .big.go{background:var(--gold)}
+#nogl{position:fixed;inset:auto 16px 20%;text-align:center;padding:14px;border-radius:16px;background:var(--cream)}
+@media(max-height:460px){#maps{margin:8px 0 14px}#maps button{padding:6px 6px 10px;font-size:13px}#maps img{aspect-ratio:2;margin-bottom:5px}#maps b{font-size:16px}dialog{padding:14px 18px}.rt #hint{height:auto;font-size:15px;padding:2px 16px;bottom:4px}dialog h2{font-size:24px;margin-bottom:4px}#title{padding-top:8px}#title p{font-size:17px}h1{font-size:38px;margin-bottom:.2em}.big{min-height:44px;font-size:18px;padding:5px 20px}.hud{height:50px}#hint{height:26px;font-size:14px}}
+@media(max-width:480px){#maps{grid-template-columns:1fr;gap:10px}#maps button{flex-direction:row;gap:12px;text-align:left;padding:8px}#maps img{width:104px;margin:0;flex:none}dialog{padding:18px 14px}#cards{gap:6px}#cards div{gap:4px;font-size:14px}#cards canvas{width:62px;height:62px}#cards b{font-size:16px}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas><canvas id="cv" aria-label="Game board"></canvas>
+<section id="title">
+  <p>Merry Christmas, Sophia!</p>
+  <h1><span>Squishy</span> <span>Bounce Battle</span></h1>
+  <div class="row"><button class="big go" id="b2p">2 Players</button><button class="big" id="b1p">Vs Computer</button><button class="big" id="bwho">Characters</button></div>
+</section>
+<header class="hud" id="hud" hidden>
+  <button id="bmenu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+  <div id="turn" role="status"></div>
+  <button id="bsnd" aria-label="Sound on or off"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path id="son" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path id="soff" d="M17 9.5l5 5m0-5l-5 5"/></svg></button>
+</header>
+<div id="hint" hidden></div>
+<dialog id="dlg"><h2 id="dh"></h2><p id="dp"></p><div id="maps" hidden></div><div id="cards"></div><p id="mus" hidden></p><div class="row" id="db"></div></dialog>
+<p id="nogl" hidden>This browser can't show 3D graphics. Please try a recent version of Safari or Chrome.</p>
+<script src="three.min.js"></script>
+<script src="models.js?v=7d8734"></script>
+<script src="game.js?v=7d8734"></script>
+</body>
+</html>
