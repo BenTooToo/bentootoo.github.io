@@ -59,6 +59,9 @@
 - 用户反馈：手机上的 YouTube 音乐打不开。AI 实现：减轻圣诞树和雪花在手机上的绘制负担；YouTube 连接慢时不再移除播放器，先放《平安夜》，连上后自动换回。
 - User report: the YouTube music would not open on phones. AI implementation: made the tree and snow lighter to draw on phones; a slow YouTube player is no longer removed, and “Silent Night” plays until it connects.
 - Signalement utilisateur : la musique YouTube ne se lançait pas sur téléphone. Réalisation IA : dessin du sapin et de la neige allégé sur téléphone ; un lecteur YouTube lent n’est plus retiré, et « Douce nuit » joue en attendant sa connexion.
+- 用户决定：手机版一打开就要看到圣诞树，视频缩小、只保留视频画面。AI 实现：手机上圣诞树留在第一屏，音乐响起后停留 5 秒再翻相册；播放器改为右下角的小视频，去掉底条和按钮，停手 6 秒后自动继续翻。
+- User decision: on phones the Christmas tree should be right at the start, with a smaller player showing only the video. AI implementation: on phones the tree stays on the first screen for five seconds after the music starts; the player is now a small video in the bottom-right corner without its bar or buttons, and the album resumes after six seconds without a touch.
+- Décision utilisateur : sur téléphone, le sapin doit apparaître dès l’ouverture et le lecteur être réduit à la seule vidéo. Réalisation IA : sur téléphone, le sapin reste cinq secondes sur le premier écran après le début de la musique ; le lecteur devient une petite vidéo en bas à droite, sans barre ni boutons, et l’album reprend après six secondes sans toucher l’écran.
 
 ## 2026-12-18
 

@@ -1,6 +1,7 @@
 const $=id=>document.getElementById(id);
 const SECONDS_PER_PHOTO=5;   // 自动翻相册时，每张照片大约停留几秒
-const COVER_MS=5000;         // 能自动播放时，封面停留多久再翻开相册
+const COVER_MS=5000;         // 音乐响起后，在圣诞树这一屏停留多久再翻开相册
+const RESUME_MS=6000;        // 手机上碰过屏幕后，多久没动作就继续自动翻
 const GIFT_DELAY_MS=3500;    // 读到信的结尾后，过多久弹出礼物
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let lang=(navigator.languages||[navigator.language||'zh']).map(l=>l.slice(0,2).toLowerCase()).find(l=>TEXT[l])||'zh';try{const s=localStorage.getItem('noel-language');if(TEXT[s])lang=s}catch{}
@@ -22,6 +23,7 @@ function localize(){
  controls();
 }
 function controls(){
+ document.body.classList.toggle('local-audio',Music.mode==='audio');
  $('motion').textContent=t(running?'pauseAlbum':'playAlbum');
  const on=Music.playing();$('sound').classList.toggle('playing',on);$('soundLabel').textContent=Music.mode==='audio'?t('song'):t(on?'soundOff':'soundOn');
  $('sound').setAttribute('aria-label',`${t(on?'soundOff':'soundOn')} ${Music.mode==='audio'?t('song'):''}`.trim());
@@ -30,7 +32,7 @@ function controls(){
 $('language').onchange=e=>{lang=e.target.value;try{localStorage.setItem('noel-language',lang)}catch{}localize()};
 
 // 照片墙和相册都来自 photos.json。照片只在快要看到时才下载，省流量
-const narrow=matchMedia('(max-width:600px)');
+const narrow=matchMedia('(max-width:600px)'),phone=matchMedia('(max-width:759px)');
 const nearby=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){nearby.unobserve(e.target);setSrc(e.target,e.target.photo)}}),{rootMargin:'1800px 0px'});
 function wall(){
  const cols=narrow.matches?3:5,rows=6,total=cols*rows;$('photoWall').replaceChildren();
@@ -62,10 +64,11 @@ function run(wait=0){
 }
 const waiting=()=>intro&&performance.now()<intro.at; // 音乐已响，还停在封面上
 function begin(auto){
- if(started)return;started=true;$('start').hidden=true;$('album').hidden=false;$('player').hidden=false;
+ if(started)return;started=true;document.body.classList.add('begun');$('album').hidden=false;$('player').hidden=false;
  Music.start();
- if(!auto)document.body.classList.add('started');
- if(!reduced)run(auto?COVER_MS:0);else if(!auto)$('album').scrollIntoView();
+ const stay=auto||phone.matches; // 手机上先看一会儿圣诞树；再点一下就直接翻开
+ if(!stay)document.body.classList.add('started');
+ if(!reduced)run(stay?COVER_MS:0);else if(!stay)$('album').scrollIntoView();
  controls();
 }
 // 先试着自动播放；浏览器不许的话，第一次点屏幕任意位置就开始（选语言除外）
@@ -85,18 +88,24 @@ Music.onchange=()=>{controls();progress()};
 $('sound').onclick=()=>Music.toggle();
 $('motion').onclick=()=>{if(running)pause();else{if(finale)scrollTo(0,$('album').offsetTop);run()}};
 addEventListener('wheel',()=>{if(running)pause()},{passive:true});
-addEventListener('touchmove',()=>{if(intro)pause()},{passive:true});
+addEventListener('touchmove',e=>{if(running&&!e.target.closest('dialog'))pause()},{passive:true});
+// 手机上没有“继续”按钮：停手一会儿就接着翻。翻到过结尾就不再自动翻
+let idle=0,ended=false;
+function resumeLater(){clearTimeout(idle);if(!started||reduced||ended||running||!phone.matches)return;idle=setTimeout(()=>{if(running||ended||!document.body.classList.contains('with-video'))return;if(document.hidden||document.querySelector('dialog[open]'))resumeLater();else run()},RESUME_MS)}
+for(const n of ['touchstart','touchmove','touchend','scroll'])addEventListener(n,()=>{if(!running)resumeLater()},{passive:true});
 addEventListener('touchstart',e=>{if(running&&!intro&&!e.target.closest('button,select,dialog'))pause()},{passive:true});
 addEventListener('keydown',e=>{if(running&&['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key)&&!e.target.closest('button,select'))pause()});
 
 // 手机上播放器占住底部一条，内容要停在它上方
-const dockSpace=()=>{const r=$('player').getBoundingClientRect();return r.width>innerWidth*.6?innerHeight-r.top:70};
+const dockSpace=()=>{const r=$('player').getBoundingClientRect();return phone.matches?innerHeight-r.top:70};
 
 // 翻到结尾：树回到中央并全部点亮，信出现，然后弹出礼物
 function progress(){
  if(!started)return;
+ if(scrollY>innerHeight*.4)document.body.classList.add('started');
  const a=$('albumPhotos').getBoundingClientRect(),e=$('ending').getBoundingClientRect(),end=e.top<innerHeight*.72;
- Tree.setLevel(end||!document.body.classList.contains('started')?1:Math.max(.001,Math.min(.99,(innerHeight*.6-a.top)/a.height)));
+ if(end)ended=true;
+ Tree.setLevel(end||!document.body.classList.contains('started')||phone.matches&&scrollY<innerHeight?1:Math.max(.001,Math.min(.99,(innerHeight*.6-a.top)/a.height)));
  if(end!==finale){finale=end;document.body.classList.toggle('finale',end);if(end)$('endingTree').append($('treeStage'));else $('cover').prepend($('treeStage'))}
  const read=document.querySelector('.signature').getBoundingClientRect().top<innerHeight-dockSpace();
  if(read&&!giftSeen&&!giftTimer)giftTimer=setTimeout(()=>{giftTimer=0;if(!giftSeen&&!$('photoView').open)showGift()},GIFT_DELAY_MS);
@@ -111,7 +120,7 @@ function showPhoto(i){
 }
 $('previousPhoto').onclick=()=>showPhoto(index-1);$('nextPhoto').onclick=()=>showPhoto(index+1);
 $('photoView').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')showPhoto(index-1);if(e.key==='ArrowRight')showPhoto(index+1)});
-$('photoView').addEventListener('close',progress);
+$('photoView').addEventListener('close',()=>{progress();resumeLater()});
 document.querySelectorAll('[data-close]').forEach(b=>{b.onclick=()=>b.closest('dialog').close()});
 $('photoView').addEventListener('click',e=>{if(e.target===$('photoView'))$('photoView').close()});
 
@@ -152,7 +161,8 @@ function frame(now){
   }
  }
  // 手机慢时少画几次树，把时间留给滚动
- if(now-treeAt>Math.max(canvas.clientHeight<300?100:narrow.matches?45:33,Math.min(160,treeCost*5))){treeAt=now;const at=performance.now();Tree.draw(ctx,reduced?0:now/1000);treeCost+=(performance.now()-at-treeCost)*.1}
+ const unseen=phone.matches&&!finale&&scrollY>innerHeight; // 树不在屏幕上就不画
+ if(!unseen&&now-treeAt>Math.max(canvas.clientHeight<300?100:narrow.matches?45:33,Math.min(160,treeCost*5))){treeAt=now;const at=performance.now();Tree.draw(ctx,reduced?0:now/1000);treeCost+=(performance.now()-at-treeCost)*.1}
  if(flakes.length){
   sc.clearRect(0,0,innerWidth,innerHeight);
   for(const f of flakes){f.y+=f.s*dt;f.p+=dt;if(f.y>innerHeight+5){f.y=-5;f.x=Math.random()*innerWidth}const d=f.r*4;sc.globalAlpha=f.r>4?.16:.62;sc.drawImage(softDot,f.x+Math.sin(f.p*.7)*12-d/2,f.y-d/2,d,d)}
@@ -163,4 +173,5 @@ function frame(now){
  requestAnimationFrame(frame);
 }
 function confetti(n){const s=$('giftScene');for(let i=0;i<n;i++){const e=document.createElement('i');e.className='bit';const a=Math.PI*(1.12+Math.random()*.76),d=120+Math.random()*230;e.style.cssText=`--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;--r:${Math.random()*900-450}deg;background:${['#ffd46e','#d6484f','#fff1e0','#3f9472','#f0a7a0'][i%5]};animation-delay:${Math.random()*.12}s`;s.append(e);setTimeout(()=>e.remove(),2300)}}
+history.scrollRestoration='manual'; // 刷新后也从圣诞树开始
 localize();requestAnimationFrame(frame);tryAuto();

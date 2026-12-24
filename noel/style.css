@@ -32,7 +32,6 @@ h1{margin:0;font:400 clamp(2.5rem,min(12.5vw,8svh),4.4rem)/1.2 'Noel Title','Noe
 .start:hover{background:#0c3a30cc;border-color:var(--gold)}
 .start:active{background:#e6cf8b;color:var(--ink)}
 
-.started .cover .tree-stage{position:fixed;z-index:3;right:6px;bottom:78px;height:132px;margin:0;pointer-events:none}
 .album{width:min(100%,980px);margin:auto;padding:70px 16px 150px}
 .album-photo{margin:0 0 34px;display:flex;flex-direction:column;align-items:center}
 .album-photo button{--w:min(100%,calc(74svh*var(--ratio)));width:var(--w);padding:clamp(7px,1.4vw,13px);background:#f8f5ec;border-radius:2px;box-shadow:0 16px 50px #00070699;transform:rotate(-1.1deg)}
@@ -56,19 +55,10 @@ h1{margin:0;font:400 clamp(2.5rem,min(12.5vw,8svh),4.4rem)/1.2 'Noel Title','Noe
 .sound i{width:0;height:0;border:7px solid transparent;border-left:12px solid var(--gold);border-right:0}
 .sound.playing i{width:12px;height:14px;border:solid var(--gold);border-width:0 4px}
 
-/* 有 YouTube 播放器时：手机上固定在底部一条，宽屏上固定在右侧一列，都不盖住照片。YouTube 要求播放器至少 200px 见方。 */
+/* 有 YouTube 播放器时：手机上只留右下角一小块视频（文件末尾），宽屏上固定在右侧一列，不盖住照片。 */
 .video{display:none}
 .with-video .video{display:block;height:200px;border-radius:10px;overflow:hidden;background:#000}
 .video iframe{display:block;width:100%;height:100%;border:0}
-.with-video .player{left:0;right:0;bottom:0;transform:none;padding:8px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));border-radius:16px 16px 0 0;background:var(--deep);display:grid;grid-template:1fr auto auto/minmax(200px,1fr) 112px;column-gap:8px;white-space:normal}
-.with-video .video{grid-row:1/4}
-.with-video .player button{padding:4px 6px;min-height:46px;justify-content:center;font-size:.9375rem;line-height:1.25}
-.with-video .player #sound{grid-area:2/2}
-.with-video .player #motion{grid-area:3/2;border:0;border-top:1px solid #e6cf8b2e}
-.started.with-video .cover .tree-stage{z-index:6;right:20px;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 98px);height:100px}
-.with-video .album{padding-bottom:300px}
-.with-video .album-photo button{--w:min(100%,calc(min(74svh,100svh - 270px)*var(--ratio)))}
-.with-video .ending-tree{height:min(48svh,440px)}
 
 dialog{color:inherit;border:0;overscroll-behavior:contain}
 dialog::backdrop{background:#020a0ae0}
@@ -119,6 +109,9 @@ dialog::backdrop{background:#020a0ae0}
 @keyframes turn{to{transform:rotate(1turn)}}
 @keyframes bit{0%{transform:none;opacity:1}55%{opacity:1}100%{transform:translate(var(--x),calc(var(--y) + 190px)) rotate(var(--r));opacity:0}}
 
+@media(min-width:760px){
+ .started .cover .tree-stage{position:fixed;z-index:3;right:6px;bottom:78px;height:132px;margin:0;pointer-events:none}
+}
 @media(min-width:900px){
  .started .cover .tree-stage{right:max(20px,calc(50% - 620px));bottom:36px;height:230px}
  .album-photo:nth-child(odd) button{margin-right:auto}.album-photo:nth-child(even) button{margin-left:auto}
@@ -131,7 +124,9 @@ dialog::backdrop{background:#020a0ae0}
  .player button{padding:0 18px}
 }
 @media(min-width:760px){
- .with-video .player{left:auto;right:20px;bottom:20px;width:300px;padding:8px;border-radius:18px;grid-template:200px auto/1fr 1fr;row-gap:6px}
+ .started .cover .tree-stage{z-index:3;pointer-events:none}
+ .with-video .player{left:auto;right:20px;bottom:20px;width:300px;transform:none;padding:8px;border-radius:18px;background:var(--deep);display:grid;grid-template:200px auto/1fr 1fr;gap:6px 0;white-space:normal}
+ .with-video .player button{padding:4px 6px;min-height:46px;justify-content:center;font-size:.9375rem;line-height:1.25}
  .with-video .video{grid-area:1/1/2/3}
  .with-video .player #sound{grid-area:2/1}
  .with-video .player #motion{grid-area:2/2;border:0;border-left:1px solid #e6cf8b2e}
@@ -144,11 +139,15 @@ dialog::backdrop{background:#020a0ae0}
 @media(prefers-reduced-motion:reduce){*,#giftView[open],.box{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}}
 /* 还没开始时，整个页面都能点；cursor 也让 iPhone 认出这里可以点 */
 body:not(.started){cursor:pointer}
-.trying #start{visibility:hidden}
-/* 音乐已自动响起、还停在封面时：给底部播放器让出位置，圣诞树不被挡住 */
+.trying #start,.begun #start{visibility:hidden}
+/* 手机：圣诞树留在开头，不缩到角落；播放器只留一小块视频 */
 @media(max-width:759px){
- .with-video:not(.started) .cover{padding-bottom:226px}
- .with-video:not(.started) .cover .tree-stage{height:min(56svh,100svh - 400px);margin-bottom:0}
+ .with-video .player{left:auto;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));transform:none;align-items:flex-end;gap:8px;border-radius:0;background:none;box-shadow:none}
+ .with-video .video{order:2;width:150px;height:85px;border-radius:8px;box-shadow:0 6px 22px #000706b3}
+ .with-video .player button{display:none}
+ .with-video.local-audio .player #sound{display:grid;place-content:center;width:44px;min-height:44px;padding:0;border-radius:50%;background:#061a18e6}
+ .with-video #soundLabel{display:none}
+ .with-video .album{padding-bottom:140px}
 }
 
     .gate{position:fixed;inset:0;z-index:20;display:grid;place-content:center;padding:24px;text-align:center;background:var(--wine);font-size:1.125rem;line-height:1.9}
