@@ -53,6 +53,9 @@
 - 用户决定：打开圣诞网站就自动播放音乐，不用点按钮。AI 实现：打开时先尝试自动播放，成功则封面停留 5 秒后自动翻开相册；浏览器拦截时，第一次点击页面任意位置（语言菜单除外）就开始播放并翻相册。
 - User decision: the Christmas website plays its music on opening, without a button press. AI implementation: the page first tries to play automatically and, if allowed, opens the album after five seconds on the cover; if the browser blocks it, the first tap anywhere except the language menu starts the music and the album.
 - Décision utilisateur : la musique du site de Noël démarre dès l’ouverture, sans appuyer sur un bouton. Réalisation IA : la page tente d’abord la lecture automatique et, si elle est autorisée, ouvre l’album après cinq secondes sur la couverture ; si le navigateur la bloque, le premier toucher n’importe où, sauf sur le menu des langues, lance la musique et l’album.
+- 用户决定：圣诞树和背景按提供的参考视频重做，保留照片背景，要有高端感。AI 实现：`noel/tree.js` 改为缓慢旋转的光点圣诞树，翻相册时从树底往上点亮；配色改为墨绿与金色，标题换成金色衬线字，照片墙保留。
+- User decision: redo the Christmas tree and background after a supplied reference video, keeping the photo background and giving it a premium feel. AI implementation: `noel/tree.js` now draws a slowly turning tree of light points that lights up from the base as the album scrolls; the palette is now deep green and gold with a gold serif title, and the photo wall stays.
+- Décision utilisateur : refaire le sapin et le fond d’après une vidéo de référence fournie, en gardant le fond de photos et en visant un rendu haut de gamme. Réalisation IA : `noel/tree.js` dessine désormais un sapin de points lumineux qui tourne lentement et s’allume depuis la base au fil de l’album ; la palette passe au vert profond et à l’or, avec un titre doré à empattements, et le mur de photos est conservé.
 
 ## 2026-12-18
 

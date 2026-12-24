@@ -85,8 +85,8 @@ Music.onchange=()=>{controls();progress()};
 $('sound').onclick=()=>Music.toggle();
 $('motion').onclick=()=>{if(running)pause();else{if(finale)scrollTo(0,$('album').offsetTop);run()}};
 addEventListener('wheel',()=>{if(running)pause()},{passive:true});
-addEventListener('touchmove',()=>{if(waiting())pause()},{passive:true});
-addEventListener('touchstart',e=>{if(running&&!waiting()&&!e.target.closest('button,select,dialog'))pause()},{passive:true});
+addEventListener('touchmove',()=>{if(intro)pause()},{passive:true});
+addEventListener('touchstart',e=>{if(running&&!intro&&!e.target.closest('button,select,dialog'))pause()},{passive:true});
 addEventListener('keydown',e=>{if(running&&['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key)&&!e.target.closest('button,select'))pause()});
 
 // 手机上播放器占住底部一条，内容要停在它上方
@@ -96,8 +96,8 @@ const dockSpace=()=>{const r=$('player').getBoundingClientRect();return r.width>
 function progress(){
  if(!started)return;
  const a=$('albumPhotos').getBoundingClientRect(),e=$('ending').getBoundingClientRect(),end=e.top<innerHeight*.72;
- Tree.setLevel(end?1:Math.max(.001,Math.min(.99,(innerHeight*.6-a.top)/a.height)));
- if(end!==finale){finale=end;document.body.classList.toggle('finale',end);if(end)$('endingTree').append($('treeStage'));else $('cover').insertBefore($('treeStage'),$('start'))}
+ Tree.setLevel(end||!document.body.classList.contains('started')?1:Math.max(.001,Math.min(.99,(innerHeight*.6-a.top)/a.height)));
+ if(end!==finale){finale=end;document.body.classList.toggle('finale',end);if(end)$('endingTree').append($('treeStage'));else $('cover').prepend($('treeStage'))}
  const read=document.querySelector('.signature').getBoundingClientRect().top<innerHeight-dockSpace();
  if(read&&!giftSeen&&!giftTimer)giftTimer=setTimeout(()=>{giftTimer=0;if(!giftSeen&&!$('photoView').open)showGift()},GIFT_DELAY_MS);
  if(!read&&giftTimer){clearTimeout(giftTimer);giftTimer=0}
@@ -127,10 +127,19 @@ $('giftAgain').onclick=showGift;$('openGift').onclick=$('box').onclick=openGift;
 const canvas=$('tree'),ctx=canvas.getContext('2d');
 
 const snow=$('snow'),sc=snow.getContext('2d');let flakes=[],burst=0;
-function fit(){const d=Math.min(devicePixelRatio||1,2);snow.width=innerWidth*d;snow.height=innerHeight*d;sc.setTransform(d,0,0,d,0,0);const n=reduced?0:Math.min(90,Math.round(innerWidth*innerHeight/11000));flakes=Array.from({length:n},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2.4,s:14+Math.random()*26,p:Math.random()*6}))}
+// 柔和的雪点，近处的大而虚
+const softDot=document.createElement('canvas');softDot.width=softDot.height=64;{const c=softDot.getContext('2d'),g=c.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#f2fff9');g.addColorStop(.25,'#d5f5e8b0');g.addColorStop(1,'#a8e6d000');c.fillStyle=g;c.fillRect(0,0,64,64)}
+// 封面上偶尔划过一颗流星
+let meteorAt=performance.now()+3500;
+function meteor(now){
+ const p=(now-meteorAt)/1100;if(p<0)return;if(p>1||scrollY>innerHeight*.5){meteorAt=now+7000+Math.random()*6000;return}
+ const x=innerWidth*(.58+.34*p),y=innerHeight*(.1+.1*p),l=90*Math.sin(p*Math.PI),g=sc.createLinearGradient(x,y,x-l,y-l*.4);g.addColorStop(0,'#f4fff9');g.addColorStop(1,'#8fe0c500');
+ sc.globalAlpha=Math.sin(p*Math.PI)*.8;sc.strokeStyle=g;sc.lineWidth=1.6;sc.lineCap='round';sc.beginPath();sc.moveTo(x,y);sc.lineTo(x-l,y-l*.4);sc.stroke();
+}
+function fit(){const d=Math.min(devicePixelRatio||1,2);snow.width=innerWidth*d;snow.height=innerHeight*d;sc.setTransform(d,0,0,d,0,0);const n=reduced?0:Math.min(90,Math.round(innerWidth*innerHeight/11000));flakes=Array.from({length:n},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()<.16?5+Math.random()*6:1.2+Math.random()*2,s:7+Math.random()*15,p:Math.random()*6}))}
 let fitWidth=0;addEventListener('resize',()=>{if(innerWidth!==fitWidth||Math.abs(innerHeight-snow.clientHeight)>140){fitWidth=innerWidth;fit()}});fitWidth=innerWidth;fit();
 
-let before=performance.now(),treeAt=0;
+let before=performance.now(),treeAt=0,treeCost=0;
 function frame(now){
  const dt=Math.min((now-before)/1000,.1);before=now;
  if(running&&!document.hidden){
@@ -142,10 +151,12 @@ function frame(now){
    position+=dt*$('albumPhotos').offsetHeight/(photos.length*SECONDS_PER_PHOTO);scrollTo(0,Math.min(end,position));if(position>=end)pause();
   }
  }
- if(now-treeAt>33){treeAt=now;Tree.draw(ctx,reduced?0:now/1000)}
+ // 手机慢时少画几次树，把时间留给滚动
+ if(now-treeAt>Math.max(33,Math.min(120,treeCost*4))){treeAt=now;const at=performance.now();Tree.draw(ctx,reduced?0:now/1000);treeCost+=(performance.now()-at-treeCost)*.1}
  if(flakes.length){
-  sc.clearRect(0,0,innerWidth,innerHeight);sc.fillStyle='#fff8f0';
-  for(const f of flakes){f.y+=f.s*dt;f.p+=dt;if(f.y>innerHeight+5){f.y=-5;f.x=Math.random()*innerWidth}sc.globalAlpha=.3+f.r*.17;sc.beginPath();sc.arc(f.x+Math.sin(f.p*.7)*12,f.y,f.r,0,7);sc.fill()}
+  sc.clearRect(0,0,innerWidth,innerHeight);
+  for(const f of flakes){f.y+=f.s*dt;f.p+=dt;if(f.y>innerHeight+5){f.y=-5;f.x=Math.random()*innerWidth}const d=f.r*4;sc.globalAlpha=f.r>4?.16:.62;sc.drawImage(softDot,f.x+Math.sin(f.p*.7)*12-d/2,f.y-d/2,d,d)}
+  meteor(now);
   sc.globalAlpha=1;
  }
  if(burst){const n=burst;burst=0;confetti(n)}
